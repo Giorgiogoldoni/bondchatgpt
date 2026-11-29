@@ -29,7 +29,7 @@ jobs:
           python -m json.tool data/ohlcv.json >/dev/null
           python -m json.tool data/quality.json >/dev/null
           python -m json.tool data/signals.json >/dev/null
-          python -m json.tool data/backtest.json >/dev/null
+          if test -f data/backtest.json; then python -m json.tool data/backtest.json >/dev/null; else echo 'Backtest data not generated yet; data workflow will trigger deployment'; fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
