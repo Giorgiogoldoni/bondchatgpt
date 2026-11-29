@@ -1,181 +1,225 @@
 {
-  "generated_at": "2026-11-29T20:35:52+00:00",
+  "generated_at": "2026-11-29T20:47:07+00:00",
   "checks": [
     {
       "ticker": "XEON.DE",
       "rows": 1275,
+      "ohlcv_rows": 1275,
       "first": "2021-11-29",
       "last": "2026-11-27",
       "stale_days": 2,
-      "duplicate_dates": 0
+      "duplicate_dates": 0,
+      "missing_ohlc": 0
     },
     {
       "ticker": "IUSU.DE",
       "rows": 1273,
+      "ohlcv_rows": 1273,
       "first": "2021-11-29",
       "last": "2026-11-27",
       "stale_days": 2,
-      "duplicate_dates": 0
+      "duplicate_dates": 0,
+      "missing_ohlc": 0
     },
     {
       "ticker": "IBCI.DE",
       "rows": 1273,
+      "ohlcv_rows": 1273,
       "first": "2021-11-29",
       "last": "2026-11-27",
       "stale_days": 2,
-      "duplicate_dates": 0
+      "duplicate_dates": 0,
+      "missing_ohlc": 0
     },
     {
       "ticker": "EUNA.DE",
       "rows": 1275,
+      "ohlcv_rows": 1275,
       "first": "2021-11-29",
       "last": "2026-11-27",
       "stale_days": 2,
-      "duplicate_dates": 0
+      "duplicate_dates": 0,
+      "missing_ohlc": 0
     },
     {
       "ticker": "IS3M.DE",
       "rows": 1273,
+      "ohlcv_rows": 1273,
       "first": "2021-11-29",
       "last": "2026-11-27",
       "stale_days": 2,
-      "duplicate_dates": 0
+      "duplicate_dates": 0,
+      "missing_ohlc": 0
     },
     {
       "ticker": "FLOT.L",
       "rows": 1262,
+      "ohlcv_rows": 1262,
       "first": "2021-11-29",
       "last": "2026-11-27",
       "stale_days": 2,
-      "duplicate_dates": 0
+      "duplicate_dates": 0,
+      "missing_ohlc": 0
     },
     {
       "ticker": "COVR.DE",
       "rows": 1274,
+      "ohlcv_rows": 1274,
       "first": "2021-11-29",
       "last": "2026-11-27",
       "stale_days": 2,
-      "duplicate_dates": 0
+      "duplicate_dates": 0,
+      "missing_ohlc": 0
     },
     {
       "ticker": "EMLB.MI",
       "rows": 309,
+      "ohlcv_rows": 309,
       "first": "2025-09-09",
       "last": "2026-11-27",
       "stale_days": 2,
-      "duplicate_dates": 0
+      "duplicate_dates": 0,
+      "missing_ohlc": 0
     },
     {
       "ticker": "EMLI.MI",
       "rows": 1269,
+      "ohlcv_rows": 1269,
       "first": "2021-11-29",
       "last": "2026-11-27",
       "stale_days": 2,
-      "duplicate_dates": 0
+      "duplicate_dates": 0,
+      "missing_ohlc": 0
     },
     {
       "ticker": "EUGO.MI",
       "rows": 188,
+      "ohlcv_rows": 188,
       "first": "2026-01-05",
       "last": "2026-11-27",
       "stale_days": 2,
-      "duplicate_dates": 0
+      "duplicate_dates": 0,
+      "missing_ohlc": 0
     },
     {
       "ticker": "EUHA.DE",
       "rows": 1274,
+      "ohlcv_rows": 1274,
       "first": "2021-11-29",
       "last": "2026-11-27",
       "stale_days": 2,
-      "duplicate_dates": 0
+      "duplicate_dates": 0,
+      "missing_ohlc": 0
     },
     {
       "ticker": "EUHI.MI",
       "rows": 1269,
+      "ohlcv_rows": 1269,
       "first": "2021-11-29",
       "last": "2026-11-27",
       "stale_days": 2,
-      "duplicate_dates": 0
+      "duplicate_dates": 0,
+      "missing_ohlc": 0
     },
     {
       "ticker": "GOVB.MI",
       "rows": 137,
+      "ohlcv_rows": 137,
       "first": "2026-05-21",
       "last": "2026-11-27",
       "stale_days": 2,
-      "duplicate_dates": 0
+      "duplicate_dates": 0,
+      "missing_ohlc": 0
     },
     {
       "ticker": "LDCE.MI",
       "rows": 1269,
+      "ohlcv_rows": 1269,
       "first": "2021-11-29",
       "last": "2026-11-27",
       "stale_days": 2,
-      "duplicate_dates": 0
+      "duplicate_dates": 0,
+      "missing_ohlc": 0
     },
     {
       "ticker": "LDCU.MI",
       "rows": 1269,
+      "ohlcv_rows": 1269,
       "first": "2021-11-29",
       "last": "2026-11-27",
       "stale_days": 2,
-      "duplicate_dates": 0
+      "duplicate_dates": 0,
+      "missing_ohlc": 0
     },
     {
       "ticker": "LDIG.MI",
       "rows": 173,
+      "ohlcv_rows": 173,
       "first": "2026-03-27",
       "last": "2026-11-27",
       "stale_days": 2,
-      "duplicate_dates": 0
+      "duplicate_dates": 0,
+      "missing_ohlc": 0
     },
     {
       "ticker": "MINT.MI",
       "rows": 1269,
+      "ohlcv_rows": 1269,
       "first": "2021-11-29",
       "last": "2026-11-27",
       "stale_days": 2,
-      "duplicate_dates": 0
+      "duplicate_dates": 0,
+      "missing_ohlc": 0
     },
     {
       "ticker": "PJS1.MI",
       "rows": 1269,
+      "ohlcv_rows": 1269,
       "first": "2021-11-29",
       "last": "2026-11-27",
       "stale_days": 2,
-      "duplicate_dates": 0
+      "duplicate_dates": 0,
+      "missing_ohlc": 0
     },
     {
       "ticker": "PJSR.MI",
       "rows": 313,
+      "ohlcv_rows": 313,
       "first": "2025-09-03",
       "last": "2026-11-27",
       "stale_days": 2,
-      "duplicate_dates": 0
+      "duplicate_dates": 0,
+      "missing_ohlc": 0
     },
     {
       "ticker": "STHE.MI",
       "rows": 1269,
+      "ohlcv_rows": 1269,
       "first": "2021-11-29",
       "last": "2026-11-27",
       "stale_days": 2,
-      "duplicate_dates": 0
+      "duplicate_dates": 0,
+      "missing_ohlc": 0
     },
     {
       "ticker": "STHY.MI",
       "rows": 1269,
+      "ohlcv_rows": 1269,
       "first": "2021-11-29",
       "last": "2026-11-27",
       "stale_days": 2,
-      "duplicate_dates": 0
+      "duplicate_dates": 0,
+      "missing_ohlc": 0
     },
     {
       "ticker": "STUS.DE",
       "rows": 138,
+      "ohlcv_rows": 138,
       "first": "2026-05-20",
       "last": "2026-11-27",
       "stale_days": 2,
-      "duplicate_dates": 0
+      "duplicate_dates": 0,
+      "missing_ohlc": 0
     }
   ],
   "failures": [
