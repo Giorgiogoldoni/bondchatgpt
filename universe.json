@@ -109,20 +109,30 @@
     ],
     "pimco_eur_listed": [
       {
-        "ticker": "PJS1.MI",
-        "name": "PIMCO Euro Short Maturity UCITS ETF Dist",
-        "isin": "IE00B5ZR2157",
+        "ticker": "COVR.DE",
+        "name": "PIMCO Covered Bond UCITS ETF Dist",
+        "isin": "IE00BF8HV717",
         "currency": "EUR",
         "share_class": "Distributing",
-        "source_listing": "Borsa Italiana"
+        "source_listing": "Xetra"
       },
       {
-        "ticker": "PJSR.MI",
-        "name": "PIMCO Euro Short Maturity UCITS ETF Acc",
-        "isin": "IE00BVZ6SP04",
+        "ticker": "EMLB.MI",
+        "name": "PIMCO Advantage Emerging Markets Local Bond UCITS ETF Acc",
+        "isin": "IE00B4P11460",
         "currency": "EUR",
         "share_class": "Accumulating",
-        "source_listing": "Borsa Italiana"
+        "source_listing": "Borsa Italiana",
+        "note": "Fund denomination USD; listing trading currency EUR"
+      },
+      {
+        "ticker": "EMLI.MI",
+        "name": "PIMCO Advantage Emerging Markets Local Bond UCITS ETF Dist",
+        "isin": "IE00BH3X8336",
+        "currency": "EUR",
+        "share_class": "Distributing",
+        "source_listing": "Borsa Italiana; LSE; SIX; gettex",
+        "note": "Fund denomination USD; listing trading currency EUR"
       },
       {
         "ticker": "EUGO.MI",
@@ -130,6 +140,22 @@
         "isin": "IE000HDPAH09",
         "currency": "EUR",
         "share_class": "Accumulating",
+        "source_listing": "Borsa Italiana"
+      },
+      {
+        "ticker": "EUHA.DE",
+        "name": "PIMCO Advantage Euro Short-Term High Yield Corporate Bond UCITS ETF Acc",
+        "isin": "IE00BD8D5G25",
+        "currency": "EUR",
+        "share_class": "Accumulating",
+        "source_listing": "Borsa Italiana; Xetra; Stuttgart; gettex; SIX"
+      },
+      {
+        "ticker": "EUHI.MI",
+        "name": "PIMCO Advantage Euro Short-Term High Yield Corporate Bond UCITS ETF Dist",
+        "isin": "IE00BD8D5H32",
+        "currency": "EUR",
+        "share_class": "Distributing",
         "source_listing": "Borsa Italiana"
       },
       {
@@ -142,81 +168,12 @@
         "source_listing": "Borsa Italiana"
       },
       {
-        "ticker": "EUHI.MI",
-        "name": "PIMCO Advantage Euro Short-Term High Yield Corporate Bond UCITS ETF Dist",
-        "isin": "IE00BD8D5H32",
-        "currency": "EUR",
-        "share_class": "Distributing",
-        "source_listing": "Borsa Italiana"
-      },
-      {
-        "ticker": "EUHA.DE",
-        "name": "PIMCO Advantage Euro Short-Term High Yield Corporate Bond UCITS ETF Acc",
-        "isin": "IE00BD8D5G25",
-        "currency": "EUR",
-        "share_class": "Accumulating",
-        "source_listing": "Xetra"
-      },
-      {
         "ticker": "LDCE.MI",
         "name": "PIMCO Advantage Euro Low Duration Corporate Bond UCITS ETF Dist",
         "isin": "IE00BP9F2J32",
         "currency": "EUR",
         "share_class": "Distributing",
         "source_listing": "Borsa Italiana"
-      },
-      {
-        "ticker": "COVR.DE",
-        "name": "PIMCO Covered Bond UCITS ETF Dist",
-        "isin": "IE00BF8HV717",
-        "currency": "EUR",
-        "share_class": "Distributing",
-        "source_listing": "Xetra"
-      },
-      {
-        "ticker": "STHE.MI",
-        "name": "PIMCO US Short-Term High Yield Corporate Bond UCITS ETF EUR Hedged Dist",
-        "isin": "IE00BF8HV600",
-        "currency": "EUR",
-        "share_class": "Distributing",
-        "hedged": true,
-        "source_listing": "Borsa Italiana"
-      },
-      {
-        "ticker": "STHY.MI",
-        "name": "PIMCO US Short-Term High Yield Corporate Bond UCITS ETF Dist",
-        "isin": "IE00B7N3YW49",
-        "currency": "EUR",
-        "share_class": "Distributing",
-        "source_listing": "Borsa Italiana"
-      },
-      {
-        "ticker": "EMLI.MI",
-        "name": "PIMCO Advantage Emerging Markets Local Bond UCITS ETF Dist",
-        "isin": "IE00BH3X8336",
-        "currency": "EUR",
-        "share_class": "Distributing",
-        "source_listing": "Borsa Italiana",
-        "note": "Fund denomination USD; listing trading currency EUR"
-      },
-      {
-        "ticker": "EMLB.MI",
-        "name": "PIMCO Advantage Emerging Markets Local Bond UCITS ETF Acc",
-        "isin": "IE00B4P11460",
-        "currency": "EUR",
-        "share_class": "Accumulating",
-        "source_listing": "Borsa Italiana",
-        "note": "Fund denomination USD; listing trading currency EUR"
-      },
-      {
-        "ticker": "LDIG.MI",
-        "name": "PIMCO Advantage Euro Low Duration Corporate Bond UCITS ETF Acc",
-        "isin": "IE000FDU4IY8",
-        "currency": "EUR",
-        "share_class": "Accumulating",
-        "source_listing": "Borsa Italiana; Xetra",
-        "ter": 0.25,
-        "note": "Nuova classe Acc; stessa strategia del LDCE Dist"
       },
       {
         "ticker": "LDCU.MI",
@@ -229,6 +186,16 @@
         "ter": 0.25
       },
       {
+        "ticker": "LDIG.MI",
+        "name": "PIMCO Advantage Euro Low Duration Corporate Bond UCITS ETF Acc",
+        "isin": "IE000FDU4IY8",
+        "currency": "EUR",
+        "share_class": "Accumulating",
+        "source_listing": "Borsa Italiana; Xetra",
+        "ter": 0.25,
+        "note": "Nuova classe Acc; stessa strategia del LDCE Dist"
+      },
+      {
         "ticker": "MINT.MI",
         "name": "PIMCO US Dollar Short Maturity UCITS ETF Dist",
         "isin": "IE00B67B7N93",
@@ -237,7 +204,52 @@
         "source_listing": "Borsa Italiana",
         "fund_currency": "USD",
         "ter": 0.35
+      },
+      {
+        "ticker": "PJS1.MI",
+        "name": "PIMCO Euro Short Maturity UCITS ETF Dist",
+        "isin": "IE00B5ZR2157",
+        "currency": "EUR",
+        "share_class": "Distributing",
+        "source_listing": "Borsa Italiana; Xetra; Stuttgart; gettex; SIX"
+      },
+      {
+        "ticker": "PJSR.MI",
+        "name": "PIMCO Euro Short Maturity UCITS ETF Acc",
+        "isin": "IE00BVZ6SP04",
+        "currency": "EUR",
+        "share_class": "Accumulating",
+        "source_listing": "Borsa Italiana; Xetra; Stuttgart; gettex; SIX"
+      },
+      {
+        "ticker": "STHE.MI",
+        "name": "PIMCO US Short-Term High Yield Corporate Bond UCITS ETF EUR Hedged Dist",
+        "isin": "IE00BF8HV600",
+        "currency": "EUR",
+        "share_class": "Distributing",
+        "hedged": true,
+        "source_listing": "Borsa Italiana; LSE; SIX; gettex"
+      },
+      {
+        "ticker": "STHY.MI",
+        "name": "PIMCO US Short-Term High Yield Corporate Bond UCITS ETF Dist",
+        "isin": "IE00B7N3YW49",
+        "currency": "EUR",
+        "share_class": "Distributing",
+        "source_listing": "Borsa Italiana; LSE; SIX; gettex"
+      },
+      {
+        "ticker": "STUS.DE",
+        "name": "PIMCO US Short-Term High Yield Corporate Bond UCITS ETF EUR Hedged Acc",
+        "isin": "IE00BD26N851",
+        "currency": "EUR",
+        "share_class": "Accumulating",
+        "hedged": true,
+        "source_listing": "Xetra",
+        "ter": 0.6,
+        "note": "Ticker Xetra STUS; ticker .DE per data feed mapping"
       }
     ]
-  }
+  },
+  "pimco_census_note": "Census based on issuer and exchange listings sources; EUR trading/listing focus. Multiple tickers may refer to same ISIN across venues. Candidate mappings in this array still require feed verification. Current list includes 16 ISIN share classes; excluded non-EUR trading classes (e.g. GBP/CHF) and unconfirmed RUGA reference."
 }
