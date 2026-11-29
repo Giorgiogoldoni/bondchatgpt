@@ -1,4 +1,4 @@
-name: BONDCHATGPT data update
+name: BONDCHATGPT data update # signal and backtest pipeline
 on:
   push:
     branches: [main]
