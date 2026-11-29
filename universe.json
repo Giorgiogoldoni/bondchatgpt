@@ -106,6 +106,73 @@
         "name": "iShares Floating Rate Bond ETF (candidate listing)",
         "currency": "USD"
       }
+    ],
+    "pimco_eur_listed": [
+      {
+        "ticker": "PJS1.MI",
+        "name": "PIMCO Euro Short Maturity UCITS ETF Dist",
+        "isin": "IE00B5ZR2157",
+        "currency": "EUR",
+        "share_class": "Distributing",
+        "source_listing": "Borsa Italiana"
+      },
+      {
+        "ticker": "PJSR.MI",
+        "name": "PIMCO Euro Short Maturity UCITS ETF Acc",
+        "isin": "IE00BVZ6SP04",
+        "currency": "EUR",
+        "share_class": "Accumulating",
+        "source_listing": "Borsa Italiana"
+      },
+      {
+        "ticker": "EUGO.MI",
+        "name": "PIMCO Advantage Euro Government Bond UCITS ETF Acc",
+        "isin": "IE000HDPAH09",
+        "currency": "EUR",
+        "share_class": "Accumulating",
+        "source_listing": "Borsa Italiana"
+      },
+      {
+        "ticker": "GOVB.MI",
+        "name": "PIMCO Advantage Global Government Bond UCITS ETF EUR Hedged Acc",
+        "isin": "IE000UDUSCI9",
+        "currency": "EUR",
+        "share_class": "Accumulating",
+        "hedged": true,
+        "source_listing": "Borsa Italiana"
+      },
+      {
+        "ticker": "EUHI.MI",
+        "name": "PIMCO Advantage Euro Short-Term High Yield Corporate Bond UCITS ETF Dist",
+        "isin": "IE00BD8D5H32",
+        "currency": "EUR",
+        "share_class": "Distributing",
+        "source_listing": "Borsa Italiana"
+      },
+      {
+        "ticker": "EUHA.DE",
+        "name": "PIMCO Advantage Euro Short-Term High Yield Corporate Bond UCITS ETF Acc",
+        "isin": "IE00BD8D5G25",
+        "currency": "EUR",
+        "share_class": "Accumulating",
+        "source_listing": "Xetra"
+      },
+      {
+        "ticker": "LDCE.MI",
+        "name": "PIMCO Advantage Euro Low Duration Corporate Bond UCITS ETF Dist",
+        "isin": "IE00BP9F2J32",
+        "currency": "EUR",
+        "share_class": "Distributing",
+        "source_listing": "Borsa Italiana"
+      },
+      {
+        "ticker": "COVR.DE",
+        "name": "PIMCO Covered Bond UCITS ETF Dist",
+        "isin": "IE00BF8HV717",
+        "currency": "EUR",
+        "share_class": "Distributing",
+        "source_listing": "Xetra"
+      }
     ]
   }
 }
