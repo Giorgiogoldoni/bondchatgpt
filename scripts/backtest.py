@@ -68,6 +68,19 @@ def summarize(vals):
  worst=monthly.min()
  return {"start":str(s.index[0].date()),"end":str(s.index[-1].date()),"observations":len(s),"total_return":round(float(eq.iloc[-1]-1),6),"cagr":round(cagr,6) if cagr is not None else None,"max_drawdown":round(dd,6),"volatility":round(vol,6),"sharpe_rf0":round(sharpe,4) if sharpe is not None else None,"annual_returns":annual,"worst_month_return":round(float(worst),6),"equity_curve":[{"date":str(d.date()),"value":round(float(v),6)} for d,v in eq.items()],"monthly_returns":[{"date":str(d.date()),"return":round(float(v),6)} for d,v in monthly.items()]}
 results={s:summarize(daily[s]) for s in strats}
+def period_summary(monthly_rows):
+ rows=[x for x in monthly_rows if x["return"] is not None]
+ if not rows:return {}
+ vals=[x["return"] for x in rows];eq=1;peak=1;dd=0
+ for v in vals:eq*=1+v;peak=max(peak,eq);dd=min(dd,eq/peak-1)
+ days=(pd.Timestamp(rows[-1]["date"])-pd.Timestamp(rows[0]["date"])).days
+ cagr=eq**(365.25/days)-1 if days>0 and eq>0 else None
+ avg=float(np.mean(vals));sd=float(np.std(vals,ddof=1)) if len(vals)>1 else 0
+ return {"months":len(rows),"total_return":round(eq-1,6),"cagr":round(cagr,6) if cagr is not None else None,"max_drawdown":round(dd,6),"volatility":round(sd*math.sqrt(12),6),"sharpe_rf0":round(avg/sd*math.sqrt(12),4) if sd else None}
+robustness_periods={}
+for strat,detail in results.items():
+ m=detail.get("monthly_returns",[])
+ robustness_periods[strat]={"2022-2024":period_summary([x for x in m if "2022-01"<=x["date"]<="2024-12"]),"2025-2026":period_summary([x for x in m if "2025-01"<=x["date"]<="2026-11"])}
 allocation_history={s:[{"date":str(d.date()),"weights":targets[d][s]} for d in monthends] for s in strats}
 turnover={}; switches={}; cash_months={}; avg_holdings={}
 for s in strats:
@@ -77,7 +90,7 @@ for s in strats:
  cash_months[s]=sum(1 for w in hist if list(w)==[cash] or (cash in w and w[cash]>=.999))
  avg_holdings[s]=round(float(np.mean([sum(1 for t,w in x.items() if t!=cash and w>0) for x in hist])),2)
 method={"Antonacci Dual Momentum (adapted)":"Single strongest 12-month asset only if its 12m return beats both zero and XEON; otherwise XEON.","Faber 10M SMA":"Equal-weight assets above 210-session SMA; otherwise XEON.","Momentum 3/6/12 Top1":"Best positive 40/35/25 blended momentum asset above MA200; otherwise XEON.","Momentum 3/6/12 Top2":"Top two positive blended momentum assets above MA200; equal weight; otherwise XEON.","Momentum 3/6/12 Top3":"Top three positive blended momentum assets above MA200; equal weight; otherwise XEON.","Trend MA200":"Equal-weight all bond ETFs above 200-session SMA; otherwise XEON.","Category rotation Top2":"Top two categories by average positive blended score; strongest eligible ETF in each; otherwise XEON.","XEON buy&hold":"100% XEON throughout."}
-payload={"generated_at":json.loads((DATA/"latest.json").read_text()).get("generated_at"),"period":"2022-01-03 to latest data","rebalancing":"monthly; signal at month-end close applied next trading session","methods":method,"universe":{"symbols_in_price_file":len(prices),"excluded_lse_fallbacks":excluded,"tested_assets":len(assets),"cash_benchmark":cash,"currency_note":"LSE fallback symbols excluded pending listing currency validation; USD fund exposure may remain unhedged for EUR-listed shares."},"metrics_definition":"CAGR based on actual calendar days; total return; annualized volatility; max drawdown; Sharpe ratio with 0% risk-free. No costs, taxes or slippage. Adjusted-close proxy. Month-end signals applied next session. Worst month and monthly returns included.","results":results,"monthly_switch_count":switches,"cumulative_half_turnover":turnover,"months_in_cash":cash_months,"average_risk_asset_count":avg_holdings,"allocation_history":allocation_history,"latest_allocations":targets[monthends[-1]] if len(monthends) else {}}
+payload={"generated_at":json.loads((DATA/"latest.json").read_text()).get("generated_at"),"period":"2022-01-03 to latest data","rebalancing":"monthly; signal at month-end close applied next trading session","methods":method,"universe":{"symbols_in_price_file":len(prices),"excluded_lse_fallbacks":excluded,"tested_assets":len(assets),"cash_benchmark":cash,"currency_note":"LSE fallback symbols excluded pending listing currency validation; USD fund exposure may remain unhedged for EUR-listed shares."},"metrics_definition":"CAGR based on actual calendar days; total return; annualized volatility; max drawdown; Sharpe ratio with 0% risk-free. No costs, taxes or slippage. Adjusted-close proxy. Month-end signals applied next session. Worst month and monthly returns included.","results":results,"robustness_periods":robustness_periods,"monthly_switch_count":switches,"cumulative_half_turnover":turnover,"months_in_cash":cash_months,"average_risk_asset_count":avg_holdings,"allocation_history":allocation_history,"latest_allocations":targets[monthends[-1]] if len(monthends) else {}}
 (DATA/"backtest.json").write_text(json.dumps(payload,indent=2),encoding="utf-8")
 print("Backtest audit generated; assets",len(assets),"strategies",len(strats),"excluded LSE",len(excluded))
 print(json.dumps({s:{k:v for k,v in x.items() if k not in ("equity_curve","monthly_returns")} for s,x in results.items()},indent=2))
