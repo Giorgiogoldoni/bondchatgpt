@@ -172,6 +172,32 @@
         "currency": "EUR",
         "share_class": "Distributing",
         "source_listing": "Xetra"
+      },
+      {
+        "ticker": "STHE.MI",
+        "name": "PIMCO US Short-Term High Yield Corporate Bond UCITS ETF EUR Hedged Dist",
+        "isin": "IE00BF8HV600",
+        "currency": "EUR",
+        "share_class": "Distributing",
+        "hedged": true,
+        "source_listing": "Borsa Italiana"
+      },
+      {
+        "ticker": "STHY.MI",
+        "name": "PIMCO US Short-Term High Yield Corporate Bond UCITS ETF Dist",
+        "isin": "IE00B7N3YW49",
+        "currency": "EUR",
+        "share_class": "Distributing",
+        "source_listing": "Borsa Italiana"
+      },
+      {
+        "ticker": "EMLI.MI",
+        "name": "PIMCO Advantage Emerging Markets Local Bond UCITS ETF Dist",
+        "isin": "IE00BH3X8336",
+        "currency": "EUR",
+        "share_class": "Distributing",
+        "source_listing": "Borsa Italiana",
+        "note": "Fund denomination USD; listing trading currency EUR"
       }
     ]
   }
