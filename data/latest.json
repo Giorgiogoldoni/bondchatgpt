@@ -1,53 +1,144 @@
 {
-  "generated_at": "2026-11-29T20:47:07+00:00",
+  "generated_at": "2026-11-29T20:54:31+00:00",
   "provider": "Yahoo Finance via yfinance",
   "price_basis": "auto_adjust=True (adjusted OHLC; volume as reported)",
   "symbols_requested": 32,
-  "symbols_ok": 22,
-  "symbols_ohlcv_ok": 22,
-  "symbols_failed": 10,
-  "latest_common_date": "2026-11-27",
-  "data_status": "WARN",
-  "failures": [
+  "symbols_ok": 32,
+  "symbols_ohlcv_ok": 32,
+  "symbols_failed": 0,
+  "fallback_symbols": [
     {
       "ticker": "IBGS.DE",
-      "reason": "empty_response"
+      "feed_ticker": "IBGS.L",
+      "fallback_used": true,
+      "feed_venue": "LSE alternate",
+      "rows": 1260,
+      "ohlcv_rows": 1260,
+      "first": "2021-11-29",
+      "last": "2026-11-27",
+      "stale_days": 2,
+      "duplicate_dates": 0,
+      "missing_ohlc": 0
     },
     {
       "ticker": "IEGA.DE",
-      "reason": "empty_response"
+      "feed_ticker": "EUNH.DE",
+      "fallback_used": true,
+      "feed_venue": "primary mapping",
+      "rows": 1275,
+      "ohlcv_rows": 1275,
+      "first": "2021-11-29",
+      "last": "2026-11-27",
+      "stale_days": 2,
+      "duplicate_dates": 0,
+      "missing_ohlc": 0
     },
     {
       "ticker": "IBTM.DE",
-      "reason": "empty_response"
+      "feed_ticker": "IBTM.L",
+      "fallback_used": true,
+      "feed_venue": "LSE alternate",
+      "rows": 1260,
+      "ohlcv_rows": 1260,
+      "first": "2021-11-29",
+      "last": "2026-11-27",
+      "stale_days": 2,
+      "duplicate_dates": 0,
+      "missing_ohlc": 0
     },
     {
       "ticker": "IDTL.DE",
-      "reason": "empty_response"
+      "feed_ticker": "IDTL.L",
+      "fallback_used": true,
+      "feed_venue": "LSE alternate",
+      "rows": 1262,
+      "ohlcv_rows": 1262,
+      "first": "2021-11-29",
+      "last": "2026-11-27",
+      "stale_days": 2,
+      "duplicate_dates": 0,
+      "missing_ohlc": 0
     },
     {
       "ticker": "ITPS.DE",
-      "reason": "empty_response"
+      "feed_ticker": "ITPS.L",
+      "fallback_used": true,
+      "feed_venue": "LSE alternate",
+      "rows": 1260,
+      "ohlcv_rows": 1260,
+      "first": "2021-11-29",
+      "last": "2026-11-27",
+      "stale_days": 2,
+      "duplicate_dates": 0,
+      "missing_ohlc": 0
     },
     {
       "ticker": "IEAC.DE",
-      "reason": "empty_response"
+      "feed_ticker": "IEAC.L",
+      "fallback_used": true,
+      "feed_venue": "LSE alternate",
+      "rows": 1262,
+      "ohlcv_rows": 1262,
+      "first": "2021-11-29",
+      "last": "2026-11-27",
+      "stale_days": 2,
+      "duplicate_dates": 0,
+      "missing_ohlc": 0
     },
     {
       "ticker": "LQDE.DE",
-      "reason": "empty_response"
+      "feed_ticker": "LQDE.L",
+      "fallback_used": true,
+      "feed_venue": "LSE alternate",
+      "rows": 1262,
+      "ohlcv_rows": 1262,
+      "first": "2021-11-29",
+      "last": "2026-11-27",
+      "stale_days": 2,
+      "duplicate_dates": 0,
+      "missing_ohlc": 0
     },
     {
       "ticker": "IHYG.DE",
-      "reason": "empty_response"
+      "feed_ticker": "IHYG.L",
+      "fallback_used": true,
+      "feed_venue": "LSE alternate",
+      "rows": 1262,
+      "ohlcv_rows": 1262,
+      "first": "2021-11-29",
+      "last": "2026-11-27",
+      "stale_days": 2,
+      "duplicate_dates": 0,
+      "missing_ohlc": 0
     },
     {
       "ticker": "IHYU.DE",
-      "reason": "empty_response"
+      "feed_ticker": "IHYU.L",
+      "fallback_used": true,
+      "feed_venue": "LSE alternate",
+      "rows": 1262,
+      "ohlcv_rows": 1262,
+      "first": "2021-11-29",
+      "last": "2026-11-27",
+      "stale_days": 2,
+      "duplicate_dates": 0,
+      "missing_ohlc": 0
     },
     {
       "ticker": "EMBE.DE",
-      "reason": "empty_response"
+      "feed_ticker": "EMBE.L",
+      "fallback_used": true,
+      "feed_venue": "LSE alternate",
+      "rows": 1262,
+      "ohlcv_rows": 1262,
+      "first": "2021-11-29",
+      "last": "2026-11-27",
+      "stale_days": 2,
+      "duplicate_dates": 0,
+      "missing_ohlc": 0
     }
-  ]
+  ],
+  "latest_common_date": "2026-11-27",
+  "data_status": "PASS",
+  "failures": []
 }
