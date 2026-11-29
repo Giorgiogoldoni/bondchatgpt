@@ -1,10 +1,51 @@
 {
-  "generated_at": null,
+  "generated_at": "2026-11-29T20:20:16+00:00",
   "provider": "Yahoo Finance via yfinance",
-  "symbols_requested": 0,
-  "symbols_ok": 0,
-  "symbols_failed": 0,
-  "latest_common_date": null,
-  "data_status": "NOT_RUN",
-  "failures": []
+  "symbols_requested": 16,
+  "symbols_ok": 6,
+  "symbols_failed": 10,
+  "latest_common_date": "2026-11-27",
+  "data_status": "WARN",
+  "failures": [
+    {
+      "ticker": "IBGS.DE",
+      "reason": "empty_response"
+    },
+    {
+      "ticker": "IEGA.DE",
+      "reason": "empty_response"
+    },
+    {
+      "ticker": "IBTM.DE",
+      "reason": "empty_response"
+    },
+    {
+      "ticker": "IDTL.DE",
+      "reason": "empty_response"
+    },
+    {
+      "ticker": "ITPS.DE",
+      "reason": "empty_response"
+    },
+    {
+      "ticker": "IEAC.DE",
+      "reason": "empty_response"
+    },
+    {
+      "ticker": "LQDE.DE",
+      "reason": "empty_response"
+    },
+    {
+      "ticker": "IHYG.DE",
+      "reason": "empty_response"
+    },
+    {
+      "ticker": "IHYU.DE",
+      "reason": "empty_response"
+    },
+    {
+      "ticker": "EMBE.DE",
+      "reason": "empty_response"
+    }
+  ]
 }
