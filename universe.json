@@ -1,0 +1,111 @@
+{
+  "as_of": null,
+  "stage": "candidate_universe",
+  "note": "Working list only. Validate instrument identity, listing, currency, duration and availability before signals.",
+  "categories": {
+    "cash": [
+      {
+        "ticker": "XEON.DE",
+        "name": "Xtrackers II EUR Overnight Rate Swap UCITS ETF",
+        "currency": "EUR",
+        "hedged": false
+      }
+    ],
+    "short_government": [
+      {
+        "ticker": "IBGS.DE",
+        "name": "iShares € Govt Bond 1-3yr UCITS ETF",
+        "currency": "EUR"
+      },
+      {
+        "ticker": "IUSU.DE",
+        "name": "iShares USD Treasury Bond 1-3yr UCITS ETF",
+        "currency": "USD"
+      }
+    ],
+    "intermediate_government": [
+      {
+        "ticker": "IEGA.DE",
+        "name": "iShares Core € Govt Bond UCITS ETF",
+        "currency": "EUR"
+      },
+      {
+        "ticker": "IBTM.DE",
+        "name": "iShares USD Treasury Bond 7-10yr UCITS ETF",
+        "currency": "USD"
+      }
+    ],
+    "long_government": [
+      {
+        "ticker": "IDTL.DE",
+        "name": "iShares USD Treasury Bond 20+yr UCITS ETF",
+        "currency": "USD"
+      }
+    ],
+    "inflation_linked": [
+      {
+        "ticker": "IBCI.DE",
+        "name": "iShares € Inflation Linked Govt Bond UCITS ETF",
+        "currency": "EUR"
+      },
+      {
+        "ticker": "ITPS.DE",
+        "name": "iShares US TIPS UCITS ETF",
+        "currency": "USD"
+      }
+    ],
+    "aggregate": [
+      {
+        "ticker": "EUNA.DE",
+        "name": "iShares Core Global Aggregate Bond EUR Hedged UCITS ETF",
+        "currency": "EUR",
+        "hedged": true
+      }
+    ],
+    "investment_grade": [
+      {
+        "ticker": "IEAC.DE",
+        "name": "iShares Core € Corp Bond UCITS ETF",
+        "currency": "EUR"
+      },
+      {
+        "ticker": "LQDE.DE",
+        "name": "iShares USD Corp Bond UCITS ETF",
+        "currency": "USD"
+      }
+    ],
+    "high_yield": [
+      {
+        "ticker": "IHYG.DE",
+        "name": "iShares € High Yield Corp Bond UCITS ETF",
+        "currency": "EUR"
+      },
+      {
+        "ticker": "IHYU.DE",
+        "name": "iShares USD High Yield Corp Bond EUR Hedged UCITS ETF",
+        "currency": "EUR",
+        "hedged": true
+      }
+    ],
+    "emerging_markets": [
+      {
+        "ticker": "IS3M.DE",
+        "name": "iShares JPMorgan USD EM Bond UCITS ETF",
+        "currency": "USD"
+      },
+      {
+        "ticker": "EMBE.DE",
+        "name": "iShares J.P. Morgan EM Bond EUR Hedged UCITS ETF",
+        "currency": "EUR",
+        "hedged": true
+      }
+    ],
+    "floating_rate": [
+      {
+        "ticker": "FLOT.L",
+        "name": "iShares Floating Rate Bond ETF (candidate listing)",
+        "currency": "USD"
+      }
+    ]
+  }
+}
