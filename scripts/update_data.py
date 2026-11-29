@@ -9,7 +9,7 @@ import yfinance as yf
 ROOT=Path(__file__).resolve().parents[1]; OUT=ROOT/"data"; OUT.mkdir(exist_ok=True)
 CATALOG=json.loads((ROOT/"universe.json").read_text(encoding="utf-8"))
 symbols=list(dict.fromkeys(x["ticker"] for g in CATALOG.get("categories",{}).values() for x in g))
-FALLBACKS={"IBGS.DE":["IBGS.L"],"IEGA.DE":["IEGA.L"],"IBTM.DE":["IBTM.L"],"IDTL.DE":["IDTL.L"],"ITPS.DE":["ITPS.L"],"IEAC.DE":["IEAC.L"],"LQDE.DE":["LQDE.L"],"IHYG.DE":["IHYG.L"],"IHYU.DE":["IHYU.L"],"EMBE.DE":["EMBE.L"]}
+FALLBACKS={"IBGS.DE":["IBGS.L"],"IEGA.DE":["EUNH.DE","IEGA.AS","SEGA.MI"],"IBTM.DE":["IBTM.L"],"IDTL.DE":["IDTL.L"],"ITPS.DE":["ITPS.L"],"IEAC.DE":["IEAC.L"],"LQDE.DE":["LQDE.L"],"IHYG.DE":["IHYG.L"],"IHYU.DE":["IHYU.L"],"EMBE.DE":["EMBE.L"]}
 now=datetime.now(timezone.utc).isoformat(timespec="seconds")
 close_series,ohlcv_series,quality,failed={}, {}, [], []
 def field_series(frame,field):
