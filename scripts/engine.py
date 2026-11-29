@@ -27,11 +27,11 @@ for ticker,s in series.items():
     predictor="N/A"
     if r1 is not None and ret(s,42) is not None:
         short=ret(s,21); prior=ret(s,42); predictor="UP" if short>0 and short>prior else ("DOWN" if short<0 and short<prior else "NEUTRAL")
-    out.append({"ticker":ticker,"name":meta.get(ticker,{}).get("name",ticker),"category":groups.get(ticker,"other"),"date":s.index[-1],"price":round(float(s.iloc[-1]),6),"mom_1m":r1,"mom_3m":r3,"mom_6m":r6,"mom_12m":r12,"momentum_score":score,"momentum":momentum,"ma50":ma50,"ma200":ma200,"trend":trend,"signal":signal,"predictor_1m":predictor})
+    out.append({"ticker":ticker,"name":meta.get(ticker,{}).get("name",ticker),"category":groups.get(ticker,"other"),"date":s.index[-1],"price":round(float(s.iloc[-1]),6),"mom_1m":r1,"mom_3m":r3,"mom_6m":r6,"mom_12m":r12,"momentum_score":score,"momentum":momentum,"momentum_signal":momentum_signal,"ma50":ma50,"ma200":ma200,"trend":trend,"trend_signal":trend_signal,"signal":signal,"predictor_1m":predictor})
 # category rotation ranks only comparable members that have sufficient history
 eligible=[x for x in out if x["momentum_score"] is not None]
 eligible.sort(key=lambda x:x["momentum_score"],reverse=True)
-for rank,x in enumerate(eligible,1):x["momentum_rank"]=rank
+for rank,x in enumerate(eligible,1):\n    x["momentum_rank"]=rank\n    x["momentum_signal"]="BUY" if rank<=max(1,math.ceil(len(eligible)/3)) and x["momentum_score"]>0 else ("HOLD" if x["momentum_score"]>0 else "SELL")
 cats={}
 for cat in sorted(set(groups.values())):
     members=[x for x in eligible if x["category"]==cat]
