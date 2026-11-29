@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T20:33:11+00:00",
+  "generated_at": "2026-11-29T20:35:52+00:00",
   "checks": [
     {
       "ticker": "XEON.DE",
@@ -50,17 +50,25 @@
       "duplicate_dates": 0
     },
     {
-      "ticker": "PJS1.MI",
-      "rows": 1269,
+      "ticker": "COVR.DE",
+      "rows": 1274,
       "first": "2021-11-29",
       "last": "2026-11-27",
       "stale_days": 2,
       "duplicate_dates": 0
     },
     {
-      "ticker": "PJSR.MI",
-      "rows": 313,
-      "first": "2025-09-03",
+      "ticker": "EMLB.MI",
+      "rows": 309,
+      "first": "2025-09-09",
+      "last": "2026-11-27",
+      "stale_days": 2,
+      "duplicate_dates": 0
+    },
+    {
+      "ticker": "EMLI.MI",
+      "rows": 1269,
+      "first": "2021-11-29",
       "last": "2026-11-27",
       "stale_days": 2,
       "duplicate_dates": 0
@@ -74,9 +82,9 @@
       "duplicate_dates": 0
     },
     {
-      "ticker": "GOVB.MI",
-      "rows": 137,
-      "first": "2026-05-21",
+      "ticker": "EUHA.DE",
+      "rows": 1274,
+      "first": "2021-11-29",
       "last": "2026-11-27",
       "stale_days": 2,
       "duplicate_dates": 0
@@ -90,9 +98,9 @@
       "duplicate_dates": 0
     },
     {
-      "ticker": "EUHA.DE",
-      "rows": 1274,
-      "first": "2021-11-29",
+      "ticker": "GOVB.MI",
+      "rows": 137,
+      "first": "2026-05-21",
       "last": "2026-11-27",
       "stale_days": 2,
       "duplicate_dates": 0
@@ -106,9 +114,41 @@
       "duplicate_dates": 0
     },
     {
-      "ticker": "COVR.DE",
-      "rows": 1274,
+      "ticker": "LDCU.MI",
+      "rows": 1269,
       "first": "2021-11-29",
+      "last": "2026-11-27",
+      "stale_days": 2,
+      "duplicate_dates": 0
+    },
+    {
+      "ticker": "LDIG.MI",
+      "rows": 173,
+      "first": "2026-03-27",
+      "last": "2026-11-27",
+      "stale_days": 2,
+      "duplicate_dates": 0
+    },
+    {
+      "ticker": "MINT.MI",
+      "rows": 1269,
+      "first": "2021-11-29",
+      "last": "2026-11-27",
+      "stale_days": 2,
+      "duplicate_dates": 0
+    },
+    {
+      "ticker": "PJS1.MI",
+      "rows": 1269,
+      "first": "2021-11-29",
+      "last": "2026-11-27",
+      "stale_days": 2,
+      "duplicate_dates": 0
+    },
+    {
+      "ticker": "PJSR.MI",
+      "rows": 313,
+      "first": "2025-09-03",
       "last": "2026-11-27",
       "stale_days": 2,
       "duplicate_dates": 0
@@ -130,41 +170,9 @@
       "duplicate_dates": 0
     },
     {
-      "ticker": "EMLI.MI",
-      "rows": 1269,
-      "first": "2021-11-29",
-      "last": "2026-11-27",
-      "stale_days": 2,
-      "duplicate_dates": 0
-    },
-    {
-      "ticker": "EMLB.MI",
-      "rows": 309,
-      "first": "2025-09-09",
-      "last": "2026-11-27",
-      "stale_days": 2,
-      "duplicate_dates": 0
-    },
-    {
-      "ticker": "LDIG.MI",
-      "rows": 173,
-      "first": "2026-03-27",
-      "last": "2026-11-27",
-      "stale_days": 2,
-      "duplicate_dates": 0
-    },
-    {
-      "ticker": "LDCU.MI",
-      "rows": 1269,
-      "first": "2021-11-29",
-      "last": "2026-11-27",
-      "stale_days": 2,
-      "duplicate_dates": 0
-    },
-    {
-      "ticker": "MINT.MI",
-      "rows": 1269,
-      "first": "2021-11-29",
+      "ticker": "STUS.DE",
+      "rows": 138,
+      "first": "2026-05-20",
       "last": "2026-11-27",
       "stale_days": 2,
       "duplicate_dates": 0
