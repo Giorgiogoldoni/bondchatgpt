@@ -1,87 +1,49 @@
 #!/usr/bin/env python3
-"""Download candidate bond ETF prices and publish transparent data-quality snapshots."""
+"""Download ETF price histories, with explicit Yahoo symbol fallbacks."""
 from __future__ import annotations
-import json, sys
-from datetime import datetime, timezone
+import json,sys
+from datetime import datetime,timezone
 from pathlib import Path
 import pandas as pd
 import yfinance as yf
-
-ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "data"
-OUT.mkdir(exist_ok=True)
-CATALOG = json.loads((ROOT / "universe.json").read_text(encoding="utf-8"))
-symbols = []
-for group in CATALOG.get("categories", {}).values():
-    for item in group:
-        symbols.append(item["ticker"])
-symbols = list(dict.fromkeys(symbols))
-now = datetime.now(timezone.utc).isoformat(timespec="seconds")
-close_series, ohlcv_series, quality, failed = {}, {}, [], []
-
-def field_series(frame, field):
-    if field not in frame.columns.get_level_values(0) if isinstance(frame.columns, pd.MultiIndex) else field not in frame.columns:
-        return None
-    data = frame[field] if isinstance(frame.columns, pd.MultiIndex) else frame[field]
-    if isinstance(data, pd.DataFrame):
-        data = data.iloc[:, 0]
-    return data
-
-for symbol in symbols:
-    try:
-        raw = yf.download(symbol, period="5y", interval="1d", auto_adjust=True, progress=False, threads=False)
-        if raw.empty:
-            failed.append({"ticker": symbol, "reason": "empty_response"})
-            continue
-        close = field_series(raw, "Close")
-        if close is None:
-            failed.append({"ticker": symbol, "reason": "missing_close"})
-            continue
-        close = close.dropna()
-        close_vals = [{"date": str(d.date()), "close": round(float(v), 6)} for d, v in close.items() if pd.notna(v)]
-        if len(close_vals) < 30:
-            failed.append({"ticker": symbol, "reason": "insufficient_history", "rows": len(close_vals)})
-            continue
-        close_series[symbol] = close_vals
-        dates = [x["date"] for x in close_vals]
-
-        bars = []
-        fields = {name: field_series(raw, name) for name in ("Open", "High", "Low", "Close", "Volume")}
-        if any(fields[k] is None for k in ("Open", "High", "Low", "Close")):
-            failed.append({"ticker": symbol, "reason": "missing_ohlc_fields"})
-        else:
-            df = pd.DataFrame(fields)
-            df = df.dropna(subset=["Open", "High", "Low", "Close"])
-            for d, row in df.iterrows():
-                bar = {"date": str(d.date()), "open": round(float(row["Open"]), 6),
-                       "high": round(float(row["High"]), 6), "low": round(float(row["Low"]), 6),
-                       "close": round(float(row["Close"]), 6)}
-                if pd.notna(row.get("Volume")):
-                    bar["volume"] = int(row["Volume"])
-                bars.append(bar)
-            if len(bars) >= 30:
-                ohlcv_series[symbol] = bars
-
-        quality.append({"ticker": symbol, "rows": len(close_vals), "ohlcv_rows": len(bars),
-                       "first": dates[0], "last": dates[-1],
-                       "stale_days": (datetime.now(timezone.utc).date()-pd.Timestamp(dates[-1]).date()).days,
-                       "duplicate_dates": len(dates)-len(set(dates)),
-                       "missing_ohlc": len(close_vals)-len(bars)})
-    except Exception as e:
-        failed.append({"ticker": symbol, "reason": str(e)[:250]})
-
-latest_dates = [q["last"] for q in quality]
-snapshot = {"generated_at": now, "provider": "Yahoo Finance via yfinance",
-            "price_basis": "auto_adjust=True (adjusted OHLC; volume as reported)",
-            "symbols_requested": len(symbols), "symbols_ok": len(close_series),
-            "symbols_ohlcv_ok": len(ohlcv_series), "symbols_failed": len(failed),
-            "latest_common_date": min(latest_dates) if latest_dates else None,
-            "data_status": "PASS" if len(close_series) >= 5 and not failed else "WARN",
-            "failures": failed}
-(OUT/"prices.json").write_text(json.dumps({"generated_at": now, "prices": close_series}, separators=(",", ":")), encoding="utf-8")
-(OUT/"ohlcv.json").write_text(json.dumps({"generated_at": now, "ohlcv": ohlcv_series}, separators=(",", ":")), encoding="utf-8")
-(OUT/"quality.json").write_text(json.dumps({"generated_at": now, "checks": quality, "failures": failed}, indent=2), encoding="utf-8")
-(OUT/"latest.json").write_text(json.dumps(snapshot, indent=2), encoding="utf-8")
-print(json.dumps(snapshot, indent=2))
-if len(close_series) < 5:
-    sys.exit("Pipeline failed quality gate: fewer than five symbols returned valid data.")
+ROOT=Path(__file__).resolve().parents[1]; OUT=ROOT/"data"; OUT.mkdir(exist_ok=True)
+CATALOG=json.loads((ROOT/"universe.json").read_text(encoding="utf-8"))
+symbols=list(dict.fromkeys(x["ticker"] for g in CATALOG.get("categories",{}).values() for x in g))
+FALLBACKS={"IBGS.DE":["IBGS.L"],"IEGA.DE":["IEGA.L"],"IBTM.DE":["IBTM.L"],"IDTL.DE":["IDTL.L"],"ITPS.DE":["ITPS.L"],"IEAC.DE":["IEAC.L"],"LQDE.DE":["LQDE.L"],"IHYG.DE":["IHYG.L"],"IHYU.DE":["IHYU.L"],"EMBE.DE":["EMBE.L"]}
+now=datetime.now(timezone.utc).isoformat(timespec="seconds")
+close_series,ohlcv_series,quality,failed={}, {}, [], []
+def field_series(frame,field):
+    present=field in frame.columns.get_level_values(0) if isinstance(frame.columns,pd.MultiIndex) else field in frame.columns
+    if not present:return None
+    d=frame[field] if isinstance(frame.columns,pd.MultiIndex) else frame[field]
+    return d.iloc[:,0] if isinstance(d,pd.DataFrame) else d
+for requested in symbols:
+    raw=None;used=None;errors=[]
+    for candidate in [requested]+FALLBACKS.get(requested,[]):
+        try:
+            frame=yf.download(candidate,period="5y",interval="1d",auto_adjust=True,progress=False,threads=False)
+            if frame is not None and not frame.empty and field_series(frame,"Close") is not None:raw,used=frame,candidate;break
+            errors.append(candidate+":empty")
+        except Exception as e:errors.append(candidate+":"+str(e)[:100])
+    if raw is None:failed.append({"ticker":requested,"reason":";".join(errors) or "empty_response"});continue
+    close=field_series(raw,"Close").dropna()
+    vals=[{"date":str(d.date()),"close":round(float(v),6)} for d,v in close.items() if pd.notna(v)]
+    if len(vals)<30:failed.append({"ticker":requested,"feed_ticker":used,"reason":"insufficient_history","rows":len(vals)});continue
+    close_series[requested]=vals
+    fields={n:field_series(raw,n) for n in ("Open","High","Low","Close","Volume")};bars=[]
+    if all(fields[n] is not None for n in ("Open","High","Low","Close")):
+        df=pd.DataFrame(fields).dropna(subset=["Open","High","Low","Close"])
+        for d,row in df.iterrows():
+            b={"date":str(d.date()),"open":round(float(row.Open),6),"high":round(float(row.High),6),"low":round(float(row.Low),6),"close":round(float(row.Close),6)}
+            if pd.notna(row.get("Volume")):b["volume"]=int(row.Volume)
+            bars.append(b)
+        if len(bars)>=30:ohlcv_series[requested]=bars
+    quality.append({"ticker":requested,"feed_ticker":used,"fallback_used":used!=requested,"feed_venue":"LSE alternate" if used.endswith(".L") else "primary mapping","rows":len(vals),"ohlcv_rows":len(bars),"first":vals[0]["date"],"last":vals[-1]["date"],"stale_days":(datetime.now(timezone.utc).date()-pd.Timestamp(vals[-1]["date"]).date()).days,"duplicate_dates":len(vals)-len(set(v["date"] for v in vals)),"missing_ohlc":len(vals)-len(bars)})
+latest=[q["last"] for q in quality]
+snapshot={"generated_at":now,"provider":"Yahoo Finance via yfinance","price_basis":"auto_adjust=True (adjusted OHLC; volume as reported)","symbols_requested":len(symbols),"symbols_ok":len(close_series),"symbols_ohlcv_ok":len(ohlcv_series),"symbols_failed":len(failed),"fallback_symbols":[q for q in quality if q["fallback_used"]],"latest_common_date":min(latest) if latest else None,"data_status":"PASS" if len(close_series)>=5 and not failed else "WARN","failures":failed}
+(OUT/"prices.json").write_text(json.dumps({"generated_at":now,"prices":close_series},separators=(",",":")),encoding="utf-8")
+(OUT/"ohlcv.json").write_text(json.dumps({"generated_at":now,"ohlcv":ohlcv_series},separators=(",",":")),encoding="utf-8")
+(OUT/"quality.json").write_text(json.dumps({"generated_at":now,"checks":quality,"failures":failed},indent=2),encoding="utf-8")
+(OUT/"latest.json").write_text(json.dumps(snapshot,indent=2),encoding="utf-8")
+print(json.dumps(snapshot,indent=2))
+if len(close_series)<5:sys.exit("Pipeline failed quality gate: fewer than five symbols valid.")
