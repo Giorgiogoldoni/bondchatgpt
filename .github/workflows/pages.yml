@@ -29,6 +29,7 @@ jobs:
           python -m json.tool data/ohlcv.json >/dev/null
           python -m json.tool data/quality.json >/dev/null
           python -m json.tool data/signals.json >/dev/null
+          python -m json.tool data/backtest.json >/dev/null
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
