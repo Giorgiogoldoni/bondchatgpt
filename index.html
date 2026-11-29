@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BONDCHATGPT</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#14202b;background:#fff}body{margin:0 auto;max-width:980px;padding:16px}header{border-bottom:3px solid #163b64;padding:10px 0 16px}.sub{color:#5d6b79}h1{font-size:1.8rem;margin:.2rem 0}h2{font-size:1.1rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.card{border:1px solid #dce3e9;border-radius:12px;padding:14px;background:#fff}.pill{display:inline-block;border-radius:30px;padding:4px 9px;background:#edf2f7;font-size:.8rem}.warn{color:#9a5b00}.muted{color:#647484;font-size:.9rem}table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{text-align:left;padding:8px;border-bottom:1px solid #e6ebef}footer{margin-top:24px;color:#71808d;font-size:.8rem}
+</style></head><body>
+<header><h1>🧭 BONDCHATGPT</h1><div class="sub">Fixed Income Intelligence & Tactical Allocation</div><p><span class="pill">FASE 1 · Data & Universe audit</span></p></header>
+<section class="grid" style="margin-top:14px">
+<div class="card"><h2>Stato feed</h2><div id="status">Caricamento…</div><p class="muted" id="stamp"></p></div>
+<div class="card"><h2>Universo candidato</h2><div id="count">—</div><p class="muted">Simboli candidati, in verifica. Nessun segnale attivo finché la qualità non è validata.</p></div>
+<div class="card"><h2>Regime macro</h2><strong>N/D</strong><p class="muted">Indicatori macro non ancora integrati: nessuna classificazione fittizia.</p></div>
+</section>
+<section class="card" style="margin-top:14px"><h2>Copertura ETF per segmento</h2><div id="universe">Caricamento universo…</div></section>
+<section class="card" style="margin-top:14px"><h2>Prossimi moduli</h2><table><tbody><tr><td>Rates / duration</td><td>In sviluppo</td></tr><tr><td>Credit / spreads</td><td>In sviluppo</td></tr><tr><td>Momentum & trend filter</td><td>In sviluppo</td></tr><tr><td>RRG vs benchmark</td><td>In sviluppo</td></tr><tr><td>Predictor 1 mese</td><td>Da validare</td></tr><tr><td>Portafogli & backtest dal 2022</td><td>In sviluppo</td></tr></tbody></table></section>
+<footer>Tool di ricerca quantitativa. Dati di mercato soggetti a ritardi, errori e disponibilità del provider. Non è consulenza personalizzata.</footer>
+<script>
+async function load(){try{const [u,l,q]=await Promise.all([fetch('universe.json').then(r=>r.json()),fetch('data/latest.json').then(r=>r.json()).catch(()=>null),fetch('data/quality.json').then(r=>r.json()).catch(()=>null)]);
+let n=0;for(const [k,v] of Object.entries(u.categories)){n+=v.length}
+document.getElementById('count').textContent=n+' ETF candidati · '+Object.keys(u.categories).length+' segmenti';
+document.getElementById('universe').innerHTML='<table><thead><tr><th>Categoria</th><th>ETF candidati</th></tr></thead><tbody>'+Object.entries(u.categories).map(([k,v])=>'<tr><td>'+k.replaceAll('_',' ')+'</td><td>'+v.map(x=>x.ticker).join(', ')+'</td></tr>').join('')+'</tbody></table>';
+if(l){document.getElementById('status').innerHTML='<b class="'+(l.data_status==='PASS'?'':'warn')+'">'+l.data_status+'</b> · '+l.symbols_ok+'/'+l.symbols_requested+' simboli validi';document.getElementById('stamp').textContent='Aggiornato: '+l.generated_at+' · ultima data comune: '+(l.latest_common_date||'n/d')}else{document.getElementById('status').innerHTML='<span class="warn">Feed non ancora eseguito</span>';document.getElementById('stamp').textContent='Il workflow iniziale deve essere lanciato.'}
+}catch(e){document.getElementById('status').textContent='Errore caricamento dati: '+e}}
+load();
+</script></body></html>
