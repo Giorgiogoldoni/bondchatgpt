@@ -30,6 +30,8 @@ jobs:
         run: python scripts/update_data.py
       - name: Build signals
         run: python scripts/engine.py
+      - name: Run historical backtests
+        run: python scripts/backtest.py
       - name: Commit refreshed data and signals
         run: |
           git config user.name "github-actions[bot]"
