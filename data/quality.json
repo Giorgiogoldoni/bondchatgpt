@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T20:20:16+00:00",
+  "generated_at": "2026-11-29T20:24:08+00:00",
   "checks": [
     {
       "ticker": "XEON.DE",
@@ -44,6 +44,70 @@
     {
       "ticker": "FLOT.L",
       "rows": 1262,
+      "first": "2021-11-29",
+      "last": "2026-11-27",
+      "stale_days": 2,
+      "duplicate_dates": 0
+    },
+    {
+      "ticker": "PJS1.MI",
+      "rows": 1269,
+      "first": "2021-11-29",
+      "last": "2026-11-27",
+      "stale_days": 2,
+      "duplicate_dates": 0
+    },
+    {
+      "ticker": "PJSR.MI",
+      "rows": 313,
+      "first": "2025-09-03",
+      "last": "2026-11-27",
+      "stale_days": 2,
+      "duplicate_dates": 0
+    },
+    {
+      "ticker": "EUGO.MI",
+      "rows": 188,
+      "first": "2026-01-05",
+      "last": "2026-11-27",
+      "stale_days": 2,
+      "duplicate_dates": 0
+    },
+    {
+      "ticker": "GOVB.MI",
+      "rows": 137,
+      "first": "2026-05-21",
+      "last": "2026-11-27",
+      "stale_days": 2,
+      "duplicate_dates": 0
+    },
+    {
+      "ticker": "EUHI.MI",
+      "rows": 1269,
+      "first": "2021-11-29",
+      "last": "2026-11-27",
+      "stale_days": 2,
+      "duplicate_dates": 0
+    },
+    {
+      "ticker": "EUHA.DE",
+      "rows": 1274,
+      "first": "2021-11-29",
+      "last": "2026-11-27",
+      "stale_days": 2,
+      "duplicate_dates": 0
+    },
+    {
+      "ticker": "LDCE.MI",
+      "rows": 1269,
+      "first": "2021-11-29",
+      "last": "2026-11-27",
+      "stale_days": 2,
+      "duplicate_dates": 0
+    },
+    {
+      "ticker": "COVR.DE",
+      "rows": 1274,
       "first": "2021-11-29",
       "last": "2026-11-27",
       "stale_days": 2,
