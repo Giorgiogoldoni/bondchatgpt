@@ -31,7 +31,9 @@ for ticker,s in series.items():
 # category rotation ranks only comparable members that have sufficient history
 eligible=[x for x in out if x["momentum_score"] is not None]
 eligible.sort(key=lambda x:x["momentum_score"],reverse=True)
-for rank,x in enumerate(eligible,1):\n    x["momentum_rank"]=rank\n    x["momentum_signal"]="BUY" if rank<=max(1,math.ceil(len(eligible)/3)) and x["momentum_score"]>0 else ("HOLD" if x["momentum_score"]>0 else "SELL")
+for rank,x in enumerate(eligible,1):
+    x["momentum_rank"]=rank
+    x["momentum_signal"]="BUY" if rank<=max(1,math.ceil(len(eligible)/3)) and x["momentum_score"]>0 else ("HOLD" if x["momentum_score"]>0 else "SELL")
 cats={}
 for cat in sorted(set(groups.values())):
     members=[x for x in eligible if x["category"]==cat]
