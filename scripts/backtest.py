@@ -13,7 +13,7 @@ fallback={x["ticker"]:x.get("feed_ticker") for x in quality if x.get("fallback_u
 excluded=[t for t,f in fallback.items() if str(f).endswith(".L")]
 usable={t:rows for t,rows in prices.items() if t not in excluded}
 series={t:pd.Series({r["date"]:r["close"] for r in rows},dtype=float).sort_index() for t,rows in usable.items()}
-px=pd.DataFrame(series).sort_index().ffill().loc[lambda d:d.index>="2022-01-01"].dropna(how="all")
+px=pd.DataFrame(series).sort_index().ffill().dropna(how="all")
 ret=px.pct_change(fill_method=None).replace([np.inf,-np.inf],np.nan).fillna(0)
 cash="XEON.DE"; assets=[t for t in px.columns if t!=cash and groups.get(t)!="floating_rate"]
 monthends=px.groupby(px.index.to_period("M")).tail(1).index
