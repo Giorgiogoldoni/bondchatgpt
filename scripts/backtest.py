@@ -41,7 +41,8 @@ def weights_for(d):
   top=scored[:n];return {t:1/len(top) for t,_ in top} if top else {cash:1}
  top1=topn(1);top2=topn(2);top3=topn(3)
  def scale_cash(w,risk):
-  out={t:v*risk for t,v in w.items() if t!=cash};out[cash]=out.get(cash,0)+risk*(w.get(cash,0))+(1-risk)*(1-w.get(cash,0))
+  if w.get(cash,0)>=.999:return {cash:1}
+  out={t:v*risk for t,v in w.items() if t!=cash};out[cash]=1-sum(out.values())
   return {t:v for t,v in out.items() if v>1e-10}
  def blend(a,b,portion=.5):
   out={}
