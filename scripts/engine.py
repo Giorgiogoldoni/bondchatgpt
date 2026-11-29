@@ -21,9 +21,9 @@ for ticker,s in series.items():
     ma50,ma200=sma(s,50),sma(s,200)
     trend="N/A" if ma200 is None else ("UP" if s.iloc[-1]>ma200 else "DOWN")
     momentum="N/A" if score is None else ("POSITIVE" if score>0 else "NEGATIVE")
-    signal="N/A"
-    if score is not None and ma200 is not None:
-        signal="BUY" if score>0 and s.iloc[-1]>ma200 and (ma50 is None or s.iloc[-1]>ma50) else ("HOLD" if score>0 and s.iloc[-1]>ma200 else "SELL")
+    trend_signal="N/A" if ma200 is None else ("BUY" if ma50 is not None and s.iloc[-1]>ma50 and s.iloc[-1]>ma200 else ("HOLD" if s.iloc[-1]>ma200 else "SELL"))
+    momentum_signal="N/A" if score is None else ("BUY" if score>0 else ("HOLD" if score==0 else "SELL"))
+    signal="N/A" if score is None or ma200 is None else ("BUY" if score>0 and s.iloc[-1]>ma200 and (ma50 is None or s.iloc[-1]>ma50) else ("HOLD" if score>0 and s.iloc[-1]>ma200 else "SELL"))
     predictor="N/A"
     if r1 is not None and ret(s,42) is not None:
         short=ret(s,21); prior=ret(s,42); predictor="UP" if short>0 and short>prior else ("DOWN" if short<0 and short<prior else "NEUTRAL")
