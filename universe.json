@@ -207,6 +207,36 @@
         "share_class": "Accumulating",
         "source_listing": "Borsa Italiana",
         "note": "Fund denomination USD; listing trading currency EUR"
+      },
+      {
+        "ticker": "LDIG.MI",
+        "name": "PIMCO Advantage Euro Low Duration Corporate Bond UCITS ETF Acc",
+        "isin": "IE000FDU4IY8",
+        "currency": "EUR",
+        "share_class": "Accumulating",
+        "source_listing": "Borsa Italiana; Xetra",
+        "ter": 0.25,
+        "note": "Nuova classe Acc; stessa strategia del LDCE Dist"
+      },
+      {
+        "ticker": "LDCU.MI",
+        "name": "PIMCO Advantage US Low Duration Corporate Bond UCITS ETF Dist",
+        "isin": "IE00BP9F2H18",
+        "currency": "EUR",
+        "share_class": "Distributing",
+        "source_listing": "Borsa Italiana",
+        "fund_currency": "USD",
+        "ter": 0.25
+      },
+      {
+        "ticker": "MINT.MI",
+        "name": "PIMCO US Dollar Short Maturity UCITS ETF Dist",
+        "isin": "IE00B67B7N93",
+        "currency": "EUR",
+        "share_class": "Distributing",
+        "source_listing": "Borsa Italiana",
+        "fund_currency": "USD",
+        "ter": 0.35
       }
     ]
   }
