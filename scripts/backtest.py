@@ -80,7 +80,7 @@ def period_summary(monthly_rows):
 robustness_periods={}
 for strat,detail in results.items():
  m=detail.get("monthly_returns",[])
- robustness_periods[strat]={"2022-2024":period_summary([x for x in m if "2022-01"<=x["date"]<="2024-12"]),"2025-2026":period_summary([x for x in m if "2025-01"<=x["date"]<="2026-11"])}
+ robustness_periods[strat]={"2022-2024":period_summary([x for x in m if "2022-01"<=x["date"][:7]<="2024-12"]),"2025-2026":period_summary([x for x in m if "2025-01"<=x["date"][:7]<="2026-11"])}
 allocation_history={s:[{"date":str(d.date()),"weights":targets[d][s]} for d in monthends] for s in strats}
 turnover={}; switches={}; cash_months={}; avg_holdings={}
 for s in strats:
