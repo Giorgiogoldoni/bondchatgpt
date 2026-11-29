@@ -6,6 +6,7 @@ on:
       - universe.json
       - scripts/update_data.py
       - scripts/engine.py
+      - scripts/backtest.py
       - requirements.txt
       - .github/workflows/update-data.yml
   workflow_dispatch:
