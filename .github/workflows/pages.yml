@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_run:
+    workflows: ["BONDCHATGPT data update"]
+    types: [completed]
 permissions:
   contents: read
   pages: write
@@ -12,6 +15,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     environment:
       name: github-pages
     runs-on: ubuntu-latest
@@ -22,7 +26,9 @@ jobs:
           test -f index.html
           python -m json.tool data/latest.json >/dev/null
           python -m json.tool data/prices.json >/dev/null
+          python -m json.tool data/ohlcv.json >/dev/null
           python -m json.tool data/quality.json >/dev/null
+          python -m json.tool data/signals.json >/dev/null
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
