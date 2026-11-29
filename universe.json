@@ -198,6 +198,15 @@
         "share_class": "Distributing",
         "source_listing": "Borsa Italiana",
         "note": "Fund denomination USD; listing trading currency EUR"
+      },
+      {
+        "ticker": "EMLB.MI",
+        "name": "PIMCO Advantage Emerging Markets Local Bond UCITS ETF Acc",
+        "isin": "IE00B4P11460",
+        "currency": "EUR",
+        "share_class": "Accumulating",
+        "source_listing": "Borsa Italiana",
+        "note": "Fund denomination USD; listing trading currency EUR"
       }
     ]
   }
