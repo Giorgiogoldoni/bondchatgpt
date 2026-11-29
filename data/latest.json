@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-11-29T20:29:55+00:00",
+  "generated_at": "2026-11-29T20:33:11+00:00",
   "provider": "Yahoo Finance via yfinance",
-  "symbols_requested": 28,
-  "symbols_ok": 18,
+  "symbols_requested": 31,
+  "symbols_ok": 21,
   "symbols_failed": 10,
   "latest_common_date": "2026-11-27",
   "data_status": "WARN",
