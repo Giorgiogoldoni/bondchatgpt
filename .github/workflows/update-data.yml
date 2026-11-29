@@ -5,6 +5,7 @@ on:
     paths:
       - universe.json
       - scripts/update_data.py
+      - scripts/engine.py
       - requirements.txt
       - .github/workflows/update-data.yml
   workflow_dispatch:
@@ -22,8 +23,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: python scripts/update_data.py
-      - name: Commit refreshed data
+      - name: Refresh prices
+        run: python scripts/update_data.py
+      - name: Build signals
+        run: python scripts/engine.py
+      - name: Commit refreshed data and signals
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -31,6 +35,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No data changes"
           else
-            git commit -m "Update bond ETF data snapshot"
+            git commit -m "Update bond ETF data and signals"
             git push
           fi
