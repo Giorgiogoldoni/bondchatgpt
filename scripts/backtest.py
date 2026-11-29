@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Monthly tactical bond ETF backtests; EUR-listed feeds only."""
+"""Monthly tactical bond ETF backtests and robustness diagnostics."""
 import json, math
 from pathlib import Path
 import numpy as np
@@ -13,10 +13,9 @@ fallback={x["ticker"]:x.get("feed_ticker") for x in quality if x.get("fallback_u
 excluded=[t for t,f in fallback.items() if str(f).endswith(".L")]
 usable={t:rows for t,rows in prices.items() if t not in excluded}
 series={t:pd.Series({r["date"]:r["close"] for r in rows},dtype=float).sort_index() for t,rows in usable.items()}
-px=pd.DataFrame(series).sort_index().ffill().dropna(how="all")
-px.index=pd.to_datetime(px.index)
+px=pd.DataFrame(series).sort_index().ffill().dropna(how="all");px.index=pd.to_datetime(px.index)
 ret=px.pct_change(fill_method=None).replace([np.inf,-np.inf],np.nan).fillna(0)
-cash="XEON.DE"; assets=[t for t in px.columns if t!=cash and groups.get(t)!="floating_rate"]
+cash="XEON.DE";assets=[t for t in px.columns if t!=cash and groups.get(t)!="floating_rate"]
 monthends=px.groupby(px.index.to_period("M")).tail(1).index
 def mom(t,d,n):
  s=px[t].loc[:d].dropna()
@@ -27,7 +26,7 @@ def sma(t,d,n):
 def weights_for(d):
  avail=[t for t in assets if t in px and pd.notna(px.loc[d,t])]
  cashm=mom(cash,d,252) or 0
- r12=[(t,mom(t,d,252)) for t in avail]; r12=[x for x in r12 if x[1] is not None];r12.sort(key=lambda x:x[1],reverse=True)
+ r12=[(t,mom(t,d,252)) for t in avail];r12=[x for x in r12 if x[1] is not None];r12.sort(key=lambda x:x[1],reverse=True)
  antonacci={r12[0][0]:1} if r12 and r12[0][1]>max(0,cashm) else {cash:1}
  faber=[t for t in avail if (m:=sma(t,d,210)) is not None and px.loc[d,t]>m]
  faberw={t:1/len(faber) for t in faber} if faber else {cash:1}
@@ -35,41 +34,50 @@ def weights_for(d):
  for t in avail:
   r3,r6,r12v,m=mom(t,d,63),mom(t,d,126),mom(t,d,252),sma(t,d,200)
   if None not in (r3,r6,r12v,m) and px.loc[d,t]>m:
-   sc=.4*r3+.35*r6+.25*r12v
-   if sc>0:scored.append((t,sc))
- scored.sort(key=lambda x:x[1],reverse=True); top=scored[:3]
- momentum={t:1/len(top) for t,_ in top} if top else {cash:1}
+   score=.4*r3+.35*r6+.25*r12v
+   if score>0:scored.append((t,score))
+ scored.sort(key=lambda x:x[1],reverse=True)
+ def topn(n):
+  top=scored[:n];return {t:1/len(top) for t,_ in top} if top else {cash:1}
  trend=[t for t in avail if (m:=sma(t,d,200)) is not None and px.loc[d,t]>m]
  trendw={t:1/len(trend) for t in trend} if trend else {cash:1}
  categories={}
- for t,s in scored:categories.setdefault(groups.get(t,"other"),[]).append((t,s))
- topcats=sorted([(c,np.mean([s for _,s in v])) for c,v in categories.items()],key=lambda x:x[1],reverse=True)[:2]
+ for t,score in scored:categories.setdefault(groups.get(t,"other"),[]).append((t,score))
+ ranked=sorted([(c,np.mean([s for _,s in v])) for c,v in categories.items()],key=lambda x:x[1],reverse=True)[:2]
  chosen=[]
- for c,_ in topcats:
-  categories[c].sort(key=lambda x:x[1],reverse=True);chosen.append(categories[c][0][0])
+ for c,_ in ranked:categories[c].sort(key=lambda x:x[1],reverse=True);chosen.append(categories[c][0][0])
  rotation={t:1/len(chosen) for t in chosen} if chosen else {cash:1}
- return {"Antonacci Dual Momentum (adapted)":antonacci,"Faber 10M SMA":faberw,"Momentum 3/6/12 Top3":momentum,"Trend MA200":trendw,"Category rotation Top2":rotation,"XEON buy&hold":{cash:1}}
+ return {"Antonacci Dual Momentum (adapted)":antonacci,"Faber 10M SMA":faberw,"Momentum 3/6/12 Top1":topn(1),"Momentum 3/6/12 Top2":topn(2),"Momentum 3/6/12 Top3":topn(3),"Trend MA200":trendw,"Category rotation Top2":rotation,"XEON buy&hold":{cash:1}}
 targets={d:weights_for(d) for d in monthends};strats=list(next(iter(targets.values())).keys())
-# signals at month-end close, applied from the following trading session
+# Month-end signal is executed from the next session; no same-close returns are captured.
 daily={s:[] for s in strats};held={s:{cash:1} for s in strats}
 for i,d in enumerate(px.index):
  if i:
   for s in strats:daily[s].append(sum(w*ret.loc[d,t] for t,w in held[s].items() if t in ret))
- if d in targets:held=targets[d]
+ if d in targets:held={s:targets[d][s] for s in strats}
 dates=px.index[1:]
 def summarize(vals):
  s=pd.Series(vals,index=dates[:len(vals)]).loc[lambda z:z.index>="2022-01-03"]
  if s.empty:return {}
- eq=(1+s).cumprod();years=len(s)/252
- cagr=float(eq.iloc[-1]**(1/years)-1) if years and eq.iloc[-1]>0 else None
+ eq=(1+s).cumprod();years=(s.index[-1]-s.index[0]).days/365.25
+ cagr=float(eq.iloc[-1]**(1/years)-1) if years>0 and eq.iloc[-1]>0 else None
  dd=float((eq/eq.cummax()-1).min());vol=float(s.std(ddof=1)*math.sqrt(252))
- sh=float(s.mean()*252/vol) if vol else None
+ sharpe=float(s.mean()*252/vol) if vol else None
  annual={str(y):round(float((1+s[s.index.year==y]).prod()-1),6) for y in sorted(s.index.year.unique())}
- return {"start":str(s.index[0].date()),"end":str(s.index[-1].date()),"observations":len(s),"total_return":round(float(eq.iloc[-1]-1),6),"cagr":round(cagr,6) if cagr is not None else None,"max_drawdown":round(dd,6),"volatility":round(vol,6),"sharpe_rf0":round(sh,4) if sh is not None else None,"annual_returns":annual,"equity_curve":[{"date":str(d.date()),"value":round(float(v),6)} for d,v in eq.items()]}
+ monthly=s.resample("ME").apply(lambda x:(1+x).prod()-1)
+ worst=monthly.min()
+ return {"start":str(s.index[0].date()),"end":str(s.index[-1].date()),"observations":len(s),"total_return":round(float(eq.iloc[-1]-1),6),"cagr":round(cagr,6) if cagr is not None else None,"max_drawdown":round(dd,6),"volatility":round(vol,6),"sharpe_rf0":round(sharpe,4) if sharpe is not None else None,"annual_returns":annual,"worst_month_return":round(float(worst),6),"equity_curve":[{"date":str(d.date()),"value":round(float(v),6)} for d,v in eq.items()],"monthly_returns":[{"date":str(d.date()),"return":round(float(v),6)} for d,v in monthly.items()]}
 results={s:summarize(daily[s]) for s in strats}
-switches={s:sum(1 for a,b in zip([targets[d][s] for d in monthends],[targets[d][s] for d in list(monthends)[1:]]) if a!=b) for s in strats}
-method={"Antonacci Dual Momentum (adapted)":"Single strongest 12-month return asset only if its 12m return beats zero and XEON; otherwise XEON.","Faber 10M SMA":"Equal-weight assets above 210-session SMA; otherwise XEON.","Momentum 3/6/12 Top3":"Top three positive blended momentum (40/35/25) assets above MA200; equal weight; otherwise XEON.","Trend MA200":"Equal-weight bond ETFs above 200-session SMA; otherwise XEON.","Category rotation Top2":"Top two categories by average positive blended score; strongest eligible ETF in each; otherwise XEON.","XEON buy&hold":"100% XEON throughout."}
-payload={"generated_at":json.loads((DATA/"latest.json").read_text()).get("generated_at"),"period":"2022-01-03 to latest data","rebalancing":"monthly; signal at month-end close applied next trading day","methods":method,"universe":{"symbols_in_price_file":len(prices),"excluded_lse_fallbacks":excluded,"tested_assets":len(assets),"cash_benchmark":cash,"currency_note":"LSE fallback symbols excluded pending listing currency validation; USD fund exposure may remain unhedged on EUR listings."},"metrics_definition":"CAGR, total return, annualized volatility, maximum drawdown and Sharpe with 0% risk-free. No costs, taxes or slippage. Adjusted-close total-return proxy. Signals use month-end close with one-day lag.","results":results,"monthly_switch_count":switches,"latest_allocations":targets[monthends[-1]] if len(monthends) else {}}
+allocation_history={s:[{"date":str(d.date()),"weights":targets[d][s]} for d in monthends] for s in strats}
+turnover={}; switches={}; cash_months={}; avg_holdings={}
+for s in strats:
+ hist=[targets[d][s] for d in monthends]
+ turnover[s]=round(sum(.5*sum(abs(a.get(t,0)-b.get(t,0)) for t in set(a)|set(b)) for a,b in zip(hist,hist[1:])),4)
+ switches[s]=sum(a!=b for a,b in zip(hist,hist[1:]))
+ cash_months[s]=sum(1 for w in hist if list(w)==[cash] or (cash in w and w[cash]>=.999))
+ avg_holdings[s]=round(float(np.mean([sum(1 for t,w in x.items() if t!=cash and w>0) for x in hist])),2)
+method={"Antonacci Dual Momentum (adapted)":"Single strongest 12-month asset only if its 12m return beats both zero and XEON; otherwise XEON.","Faber 10M SMA":"Equal-weight assets above 210-session SMA; otherwise XEON.","Momentum 3/6/12 Top1":"Best positive 40/35/25 blended momentum asset above MA200; otherwise XEON.","Momentum 3/6/12 Top2":"Top two positive blended momentum assets above MA200; equal weight; otherwise XEON.","Momentum 3/6/12 Top3":"Top three positive blended momentum assets above MA200; equal weight; otherwise XEON.","Trend MA200":"Equal-weight all bond ETFs above 200-session SMA; otherwise XEON.","Category rotation Top2":"Top two categories by average positive blended score; strongest eligible ETF in each; otherwise XEON.","XEON buy&hold":"100% XEON throughout."}
+payload={"generated_at":json.loads((DATA/"latest.json").read_text()).get("generated_at"),"period":"2022-01-03 to latest data","rebalancing":"monthly; signal at month-end close applied next trading session","methods":method,"universe":{"symbols_in_price_file":len(prices),"excluded_lse_fallbacks":excluded,"tested_assets":len(assets),"cash_benchmark":cash,"currency_note":"LSE fallback symbols excluded pending listing currency validation; USD fund exposure may remain unhedged for EUR-listed shares."},"metrics_definition":"CAGR based on actual calendar days; total return; annualized volatility; max drawdown; Sharpe ratio with 0% risk-free. No costs, taxes or slippage. Adjusted-close proxy. Month-end signals applied next session. Worst month and monthly returns included.","results":results,"monthly_switch_count":switches,"cumulative_half_turnover":turnover,"months_in_cash":cash_months,"average_risk_asset_count":avg_holdings,"allocation_history":allocation_history,"latest_allocations":targets[monthends[-1]] if len(monthends) else {}}
 (DATA/"backtest.json").write_text(json.dumps(payload,indent=2),encoding="utf-8")
-print("Historical backtest complete",len(strats),"strategies; assets",len(assets),"excluded LSE fallback",len(excluded))
-print(json.dumps({s:{k:v for k,v in x.items() if k not in ("equity_curve","annual_returns")} for s,x in results.items()},indent=2))
+print("Backtest audit generated; assets",len(assets),"strategies",len(strats),"excluded LSE",len(excluded))
+print(json.dumps({s:{k:v for k,v in x.items() if k not in ("equity_curve","monthly_returns")} for s,x in results.items()},indent=2))
