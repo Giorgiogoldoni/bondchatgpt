@@ -24,6 +24,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Sync with latest main before data refresh
+        run: |
+          git fetch origin main
+          git reset --hard origin/main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -43,6 +47,5 @@ jobs:
             echo "No data changes"
           else
             git commit -m "Update bond ETF data and signals"
-            git pull --rebase origin main
             git push
           fi
