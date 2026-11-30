@@ -172,7 +172,72 @@ for i,d in enumerate(px.index):
     else:
         rel=cap_weights(selected,0.45); held={t:risk*w for t,w in rel.items()};held[CASH]=1-risk
     breadth_history.append({"signal_date":str(d.date()),"breadth":round(breadth,4),"risk_exposure":round(risk,4),"weights":held.copy()})
+
 rotation=metrics(pd.Series(dict(daily)))
+
+# Sensitivity analysis: same filters, breadth exposure, drawdown guard and inverse-vol weighting.
+FOCUS=("STHE.MI","STHY.MI","EMLI.MI","IEMB.MI")
+def run_rotation_sensitivity(top_n=3, force_focus=False):
+    held={CASH:1.0}; equity=peak=1.0; daily_s=[]; history_s=[]
+    for i,d in enumerate(px.index):
+        if i:
+            rr=sum(w*returns.loc[d,t] for t,w in held.items() if t in returns.columns)
+            equity*=1+float(rr); peak=max(peak,equity); daily_s.append((d,float(rr)))
+        if d not in monthends: continue
+        frame=px.loc[:d]; snap=score_snapshot(frame,score_groups=score_groups)
+        valid=[]
+        for t in assets:
+            ss=valid_series(t,d)
+            if ss is not None and len(ss)>=252:
+                ma=sma(ss,200)
+                if ma is not None and ss.iloc[-1]>ma: valid.append(t)
+        breadth=len(valid)/max(1,sum(1 for t in assets if (lambda z:z is not None and len(z)>=252)(valid_series(t,d))))
+        regime=exposure_breadth(breadth); cash6=momentum(valid_series(CASH,d),126)
+        candidates=[]
+        for t in valid:
+            ss=valid_series(t,d); x=snap.get(t,{})
+            mom=x.get("momentum_raw"); score=x.get("composite_score"); vol=x.get("volatility_63d"); r6=momentum(ss,126)
+            if None in (mom,score,vol,r6,cash6): continue
+            if mom<=0 or score<55 or r6<=cash6: continue
+            candidates.append((t,float(score),float(vol)))
+        candidates.sort(key=lambda z:z[1],reverse=True)
+        selected=[]; seen=set()
+        if force_focus:
+            # Diagnostic stress test: force every eligible focus ETF, even same-group share classes.
+            by_t={t:(t,vol) for t,sc,vol in candidates}
+            selected=[by_t[t] for t in FOCUS if t in by_t]
+            seen={meta.get(t,{}).get("score_group",t) for t,_ in selected}
+            target_count=len(selected)+top_n
+            for t,sc,vol in candidates:
+                if len(selected)>=target_count: break
+                if t in {z for z,_ in selected}: continue
+                g=meta.get(t,{}).get("score_group",t)
+                if g in seen: continue
+                selected.append((t,vol)); seen.add(g)
+        else:
+            for t,sc,vol in candidates:
+                g=meta.get(t,{}).get("score_group",t)
+                if g in seen: continue
+                selected.append((t,vol)); seen.add(g)
+                if len(selected)>=top_n: break
+        dd=equity/peak-1 if peak else 0
+        risk=regime
+        if dd<=-0.08: risk=0.0
+        elif dd<=-0.05: risk*=0.5
+        if not selected or risk<=0: held={CASH:1.0}
+        else:
+            rel=cap_weights(selected,0.45)
+            held={t:risk*w for t,w in rel.items()}; held[CASH]=1-risk
+        history_s.append({"signal_date":str(d.date()),"weights":held.copy(),"selected":[t for t,_ in selected],"risk_exposure":round(risk,4)})
+    return metrics(pd.Series(dict(daily_s))),history_s
+
+sensitivity={}
+for n in (3,5,7):
+    m,h=run_rotation_sensitivity(n,False)
+    sensitivity[f"Adaptive Bond Rotation Top {n}"]={"metrics":m,"rebalance_count":len(h)}
+forced_metrics,forced_history=run_rotation_sensitivity(3,True)
+sensitivity["4 ETF prioritari + Top 3 complementari"]={"metrics":forced_metrics,"rebalance_count":len(forced_history),
+    "method":"All four focus ETFs are included whenever they pass the same fundamental filters; then up to three further unique score groups are added. STHE and STHY may coexist despite similar exposure. Diagnostic only, not a recommended portfolio."}
 dual4,h4=run_dual(0.04)
 dual6,h6=run_dual(0.06)
 
@@ -216,6 +281,7 @@ def history_with_changes(items, strategy, threshold=0.02):
 
 def standalone_stats(t):
     ss=raw.get(t,pd.Series(dtype=float)).dropna()
+    if cutoff: ss=ss.loc[ss.index<=pd.Timestamp(cutoff)]
     ss=ss.loc[ss.index>=START]
     if len(ss)<2:return {"observations":len(ss),"total_return":None,"cagr":None,"annual_returns":{}}
     eq=ss/ss.iloc[0]
@@ -259,6 +325,7 @@ payload={
   "survivorship_warning":"Retrospective test uses today's ETF catalogue; funds launched after 2018 enter only once their own price history and 252-session lookback are available. Current-universe survivorship bias remains."
  },
  "results":strategies,
+ "sensitivity_analysis":sensitivity,
  "allocation_latest":h4[-1] if h4 else {},
  "allocation_latest_rotation":breadth_history[-1] if breadth_history else {},
  "portfolio_history":portfolio_history,
