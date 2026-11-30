@@ -8,6 +8,7 @@ on:
       - scripts/update_data.py
       - scripts/engine.py
       - scripts/backtest.py
+      - scripts/returns.py
       - requirements.txt
       - .github/workflows/update-data.yml
   workflow_dispatch:
@@ -38,6 +39,8 @@ jobs:
         run: python scripts/engine.py
       - name: Run historical backtests
         run: python scripts/backtest.py
+      - name: Calculate total returns including adjusted distributions
+        run: python scripts/returns.py
       - name: Commit refreshed data and signals
         run: |
           git config user.name "github-actions[bot]"
