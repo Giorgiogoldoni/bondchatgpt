@@ -10,6 +10,8 @@ on:
       - scripts/scoring.py
       - scripts/backtest.py
       - scripts/returns.py
+      - scripts/charts.py
+      - charts.html
       - requirements.txt
       - .github/workflows/update-data.yml
   workflow_dispatch:
@@ -38,6 +40,8 @@ jobs:
         run: python scripts/update_data.py
       - name: Build signals
         run: python scripts/engine.py
+      - name: Generate ETF charts and RRG data
+        run: python scripts/charts.py
       - name: Run historical backtests
         run: python scripts/backtest.py
       - name: Calculate total returns including adjusted distributions
