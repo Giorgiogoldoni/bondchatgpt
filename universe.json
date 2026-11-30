@@ -1,7 +1,7 @@
 {
   "as_of": null,
   "stage": "candidate_universe",
-  "note": "AT1/CoCo ETF share classes added: USD AT1 Acc/Dist and EUR-hedged Dist; EUR-denominated AT1 Acc/Dist. These classes represent different indices/currency exposure and are individually included, subject to Yahoo-feed verification. Corrected 2026-11-30: removed the erroneous IS3M.DE mapping from emerging-markets; IS3M.DE is iShares € Ultrashort Bond (ISIN IE00BCRY6557), not an EM USD bond ETF. The valid Borsa Italiana EM USD distributing class remains IEMB.MI (ISIN IE00B2NPKV68).",
+  "note": "AT1/CoCo ETF share classes added: USD AT1 Acc/Dist and EUR-hedged Dist; EUR-denominated AT1 Acc/Dist. These classes represent different indices/currency exposure and are individually included, subject to Yahoo-feed verification. Corrected 2026-11-30: removed the erroneous IS3M.DE mapping from emerging-markets; IS3M.DE is iShares € Ultrashort Bond (ISIN IE00BCRY6557), not an EM USD bond ETF. The valid Borsa Italiana EM USD distributing class remains IEMB.MI (ISIN IE00B2NPKV68). IS3M.DE reassigned to EUR short-duration government/ultrashort bond classification (ISIN IE00BCRY6557), not emerging markets.",
   "categories": {
     "cash": [
       {
@@ -21,6 +21,15 @@
         "ticker": "IUSU.DE",
         "name": "iShares USD Treasury Bond 1-3yr UCITS ETF",
         "currency": "USD"
+      },
+      {
+        "ticker": "IS3M.DE",
+        "name": "iShares € Ultrashort Bond UCITS ETF",
+        "isin": "IE00BCRY6557",
+        "currency": "EUR",
+        "share_class": "Distributing",
+        "source_listing": "Xetra",
+        "score_group": "EUR_ULTRASHORT_BOND"
       }
     ],
     "intermediate_government": [
