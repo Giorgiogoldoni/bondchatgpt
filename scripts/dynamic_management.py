@@ -15,7 +15,7 @@ universe=json.loads((ROOT/"universe.json").read_text())["categories"]
 meta={x["ticker"]:x for group in universe.values() for x in group}
 groups={x["ticker"]:g for g,items in universe.items() for x in items}
 score_groups={t:meta.get(t,{}).get("score_group",t) for t in prices}
-raw={t:pd.Series({r["date"]:r["close"] for r in rows},dtype=float).sort_index() for t,rows in prices.items()}
+raw={t:pd.Series({pd.Timestamp(r["date"]):r["close"] for r in rows},dtype=float).sort_index() for t,rows in prices.items()}
 px=pd.DataFrame(raw).sort_index()
 px.index=pd.to_datetime(px.index)
 px=px.ffill()
