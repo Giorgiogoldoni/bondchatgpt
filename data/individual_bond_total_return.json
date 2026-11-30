@@ -1,0 +1,5885 @@
+{
+  "generated_at": "2026-11-30T08:47:05+00:00",
+  "isin": "IT0005441883",
+  "source": "Investing.com CSV supplied by user; XEON.DE Yahoo Finance auto_adjust=True repository prices",
+  "method": "BTP daily total-return estimate = clean price + accrued interest (trade date + 2 business days settlement convention) + cumulative coupon cash received, divided by assumed initial dirty purchase cost. Coupons are held as cash, not reinvested. Net series deducts 12.5% withholding from coupons only; capital-gains tax, tax-loss offsets, fees and spreads are excluded. XEON is the repository's auto_adjust=True adjusted-price proxy, rebased to 100 at the last quote on/before purchase date.",
+  "price_basis": "Investing CSV basis not explicitly declared; working assumption clean price. Cross-check: 54.75 on 2026-11-27 matches Borsa Italiana MOT last contract price and the ACT/ACT + T+2 accrued interest of 0.54047.",
+  "purchase": {
+    "date": "2024-08-15",
+    "clean_price": 62.0,
+    "settlement_date": "2024-08-19",
+    "accrued_estimate": 0.999049,
+    "dirty_estimate": 62.999049
+  },
+  "last": {
+    "date": "2026-11-30",
+    "clean_price": 54.81,
+    "settlement_date": "2026-12-02",
+    "accrued_estimate": 0.546409,
+    "dirty_estimate": 55.356409
+  },
+  "coupon_events": [
+    {
+      "coupon_date": "2024-09-01",
+      "payment_date": "2024-09-02",
+      "gross_per_100": 1.075,
+      "net_per_100": 0.940625
+    },
+    {
+      "coupon_date": "2025-03-01",
+      "payment_date": "2025-03-03",
+      "gross_per_100": 1.075,
+      "net_per_100": 0.940625
+    },
+    {
+      "coupon_date": "2025-09-01",
+      "payment_date": "2025-09-01",
+      "gross_per_100": 1.075,
+      "net_per_100": 0.940625
+    },
+    {
+      "coupon_date": "2026-03-01",
+      "payment_date": "2026-03-02",
+      "gross_per_100": 1.075,
+      "net_per_100": 0.940625
+    },
+    {
+      "coupon_date": "2026-09-01",
+      "payment_date": "2026-09-01",
+      "gross_per_100": 1.075,
+      "net_per_100": 0.940625
+    }
+  ],
+  "metrics": {
+    "observations": 580,
+    "days": 837,
+    "gross_total_return_pct": -3.5995,
+    "net_total_return_pct": -4.666,
+    "gross_annualized_pct": -1.587,
+    "net_annualized_pct": -2.0636,
+    "xeon_total_return_pct": 5.5731,
+    "xeon_annualized_pct": 2.3949,
+    "net_excess_vs_xeon_pct": -10.239,
+    "gross_coupons_per_100": 5.375,
+    "net_coupons_per_100": 4.70312
+  },
+  "points": [
+    {
+      "date": "2024-08-15",
+      "clean_price": 62.0,
+      "accrued": 0.9990489130434782,
+      "gross_coupons": 0.0,
+      "net_coupons": 0.0,
+      "btp_gross_index": 100.0,
+      "btp_net_index": 100.0,
+      "xeon_index": 100.0
+    },
+    {
+      "date": "2024-08-16",
+      "clean_price": 62.41,
+      "accrued": 1.004891,
+      "gross_coupons": 0,
+      "net_coupons": 0,
+      "btp_gross_index": 100.660077,
+      "btp_net_index": 100.660077,
+      "xeon_index": 100.004193
+    },
+    {
+      "date": "2024-08-19",
+      "clean_price": 62.46,
+      "accrued": 1.010734,
+      "gross_coupons": 0,
+      "net_coupons": 0,
+      "btp_gross_index": 100.748717,
+      "btp_net_index": 100.748717,
+      "xeon_index": 100.02167
+    },
+    {
+      "date": "2024-08-20",
+      "clean_price": 62.74,
+      "accrued": 1.016576,
+      "gross_coupons": 0,
+      "net_coupons": 0,
+      "btp_gross_index": 101.202442,
+      "btp_net_index": 101.202442,
+      "xeon_index": 100.056635
+    },
+    {
+      "date": "2024-08-21",
+      "clean_price": 62.81,
+      "accrued": 1.022418,
+      "gross_coupons": 0,
+      "net_coupons": 0,
+      "btp_gross_index": 101.322829,
+      "btp_net_index": 101.322829,
+      "xeon_index": 100.054544
+    },
+    {
+      "date": "2024-08-22",
+      "clean_price": 62.41,
+      "accrued": 1.039946,
+      "gross_coupons": 0,
+      "net_coupons": 0,
+      "btp_gross_index": 100.71572,
+      "btp_net_index": 100.71572,
+      "xeon_index": 100.074816
+    },
+    {
+      "date": "2024-08-23",
+      "clean_price": 62.66,
+      "accrued": 1.045788,
+      "gross_coupons": 0,
+      "net_coupons": 0,
+      "btp_gross_index": 101.121825,
+      "btp_net_index": 101.121825,
+      "xeon_index": 100.086703
+    },
+    {
+      "date": "2024-08-26",
+      "clean_price": 62.44,
+      "accrued": 1.05163,
+      "gross_coupons": 0,
+      "net_coupons": 0,
+      "btp_gross_index": 100.781887,
+      "btp_net_index": 100.781887,
+      "xeon_index": 100.100691
+    },
+    {
+      "date": "2024-08-27",
+      "clean_price": 61.52,
+      "accrued": 1.057473,
+      "gross_coupons": 0,
+      "net_coupons": 0,
+      "btp_gross_index": 99.330822,
+      "btp_net_index": 99.330822,
+      "xeon_index": 100.111883
+    },
+    {
+      "date": "2024-08-28",
+      "clean_price": 61.96,
+      "accrued": 1.063315,
+      "gross_coupons": 0,
+      "net_coupons": 0,
+      "btp_gross_index": 100.038519,
+      "btp_net_index": 100.038519,
+      "xeon_index": 100.125861
+    },
+    {
+      "date": "2024-08-29",
+      "clean_price": 61.58,
+      "accrued": 0.005939,
+      "gross_coupons": 0,
+      "net_coupons": 0,
+      "btp_gross_index": 97.756935,
+      "btp_net_index": 97.756935,
+      "xeon_index": 100.140553
+    },
+    {
+      "date": "2024-08-30",
+      "clean_price": 61.31,
+      "accrued": 0.011878,
+      "gross_coupons": 0,
+      "net_coupons": 0,
+      "btp_gross_index": 97.337784,
+      "btp_net_index": 97.337784,
+      "xeon_index": 100.148235
+    },
+    {
+      "date": "2024-09-02",
+      "clean_price": 61.12,
+      "accrued": 0.017818,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 98.751995,
+      "btp_net_index": 98.538698,
+      "xeon_index": 100.165019
+    },
+    {
+      "date": "2024-09-03",
+      "clean_price": 61.42,
+      "accrued": 0.023757,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 99.23762,
+      "btp_net_index": 99.024323,
+      "xeon_index": 100.179007
+    },
+    {
+      "date": "2024-09-04",
+      "clean_price": 62.24,
+      "accrued": 0.029696,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 100.548655,
+      "btp_net_index": 100.335358,
+      "xeon_index": 100.191598
+    },
+    {
+      "date": "2024-09-05",
+      "clean_price": 62.25,
+      "accrued": 0.047514,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 100.59281,
+      "btp_net_index": 100.379514,
+      "xeon_index": 100.213972
+    },
+    {
+      "date": "2024-09-06",
+      "clean_price": 62.32,
+      "accrued": 0.053453,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 100.713351,
+      "btp_net_index": 100.500054,
+      "xeon_index": 100.230051
+    },
+    {
+      "date": "2024-09-09",
+      "clean_price": 62.19,
+      "accrued": 0.059392,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 100.516426,
+      "btp_net_index": 100.303129,
+      "xeon_index": 100.239142
+    },
+    {
+      "date": "2024-09-10",
+      "clean_price": 62.17,
+      "accrued": 0.065331,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 100.494107,
+      "btp_net_index": 100.28081,
+      "xeon_index": 100.251028
+    },
+    {
+      "date": "2024-09-11",
+      "clean_price": 62.6,
+      "accrued": 0.071271,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 101.186084,
+      "btp_net_index": 100.972787,
+      "xeon_index": 100.260823
+    },
+    {
+      "date": "2024-09-12",
+      "clean_price": 62.57,
+      "accrued": 0.089088,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 101.166747,
+      "btp_net_index": 100.95345,
+      "xeon_index": 100.283891
+    },
+    {
+      "date": "2024-09-13",
+      "clean_price": 62.74,
+      "accrued": 0.095028,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 101.44602,
+      "btp_net_index": 101.232723,
+      "xeon_index": 100.292982
+    },
+    {
+      "date": "2024-09-16",
+      "clean_price": 63.18,
+      "accrued": 0.100967,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 102.153871,
+      "btp_net_index": 101.940574,
+      "xeon_index": 100.305572
+    },
+    {
+      "date": "2024-09-17",
+      "clean_price": 63.41,
+      "accrued": 0.106906,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 102.528383,
+      "btp_net_index": 102.315086,
+      "xeon_index": 100.320958
+    },
+    {
+      "date": "2024-09-18",
+      "clean_price": 62.54,
+      "accrued": 0.112845,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 101.156837,
+      "btp_net_index": 100.94354,
+      "xeon_index": 100.321652
+    },
+    {
+      "date": "2024-09-19",
+      "clean_price": 62.11,
+      "accrued": 0.130663,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 100.50257,
+      "btp_net_index": 100.289273,
+      "xeon_index": 100.348924
+    },
+    {
+      "date": "2024-09-20",
+      "clean_price": 62.32,
+      "accrued": 0.136602,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 100.845335,
+      "btp_net_index": 100.632039,
+      "xeon_index": 100.361514
+    },
+    {
+      "date": "2024-09-23",
+      "clean_price": 62.49,
+      "accrued": 0.142541,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 101.124608,
+      "btp_net_index": 100.911311,
+      "xeon_index": 100.376196
+    },
+    {
+      "date": "2024-09-24",
+      "clean_price": 62.76,
+      "accrued": 0.148481,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 101.562614,
+      "btp_net_index": 101.349317,
+      "xeon_index": 100.374798
+    },
+    {
+      "date": "2024-09-25",
+      "clean_price": 62.5,
+      "accrued": 0.15442,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 101.159337,
+      "btp_net_index": 100.94604,
+      "xeon_index": 100.394377
+    },
+    {
+      "date": "2024-09-26",
+      "clean_price": 63.11,
+      "accrued": 0.172238,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 102.155888,
+      "btp_net_index": 101.942591,
+      "xeon_index": 100.41815
+    },
+    {
+      "date": "2024-09-27",
+      "clean_price": 63.3,
+      "accrued": 0.178177,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 102.466907,
+      "btp_net_index": 102.25361,
+      "xeon_index": 100.43983
+    },
+    {
+      "date": "2024-09-30",
+      "clean_price": 63.32,
+      "accrued": 0.184116,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 102.508081,
+      "btp_net_index": 102.294784,
+      "xeon_index": 100.446126
+    },
+    {
+      "date": "2024-10-01",
+      "clean_price": 64.2,
+      "accrued": 0.190055,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 103.914355,
+      "btp_net_index": 103.701058,
+      "xeon_index": 100.474091
+    },
+    {
+      "date": "2024-10-02",
+      "clean_price": 63.42,
+      "accrued": 0.195994,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 102.685668,
+      "btp_net_index": 102.472372,
+      "xeon_index": 100.455217
+    },
+    {
+      "date": "2024-10-03",
+      "clean_price": 63.2,
+      "accrued": 0.213812,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 102.364739,
+      "btp_net_index": 102.151442,
+      "xeon_index": 100.49158
+    },
+    {
+      "date": "2024-10-04",
+      "clean_price": 63.26,
+      "accrued": 0.219751,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 102.469406,
+      "btp_net_index": 102.256109,
+      "xeon_index": 100.495068
+    },
+    {
+      "date": "2024-10-07",
+      "clean_price": 62.89,
+      "accrued": 0.225691,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 101.891523,
+      "btp_net_index": 101.678226,
+      "xeon_index": 100.511158
+    },
+    {
+      "date": "2024-10-08",
+      "clean_price": 62.85,
+      "accrued": 0.23163,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 101.837458,
+      "btp_net_index": 101.624161,
+      "xeon_index": 100.527237
+    },
+    {
+      "date": "2024-10-09",
+      "clean_price": 62.79,
+      "accrued": 0.237569,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 101.751646,
+      "btp_net_index": 101.538349,
+      "xeon_index": 100.532829
+    },
+    {
+      "date": "2024-10-10",
+      "clean_price": 63.02,
+      "accrued": 0.255387,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 102.145013,
+      "btp_net_index": 101.931716,
+      "xeon_index": 100.562203
+    },
+    {
+      "date": "2024-10-11",
+      "clean_price": 62.9,
+      "accrued": 0.261326,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 101.963961,
+      "btp_net_index": 101.750665,
+      "xeon_index": 100.566396
+    },
+    {
+      "date": "2024-10-14",
+      "clean_price": 63.09,
+      "accrued": 0.267265,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 102.274981,
+      "btp_net_index": 102.061684,
+      "xeon_index": 100.595066
+    },
+    {
+      "date": "2024-10-15",
+      "clean_price": 63.7,
+      "accrued": 0.273204,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 103.252677,
+      "btp_net_index": 103.03938,
+      "xeon_index": 100.609054
+    },
+    {
+      "date": "2024-10-16",
+      "clean_price": 64.11,
+      "accrued": 0.279144,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 103.912908,
+      "btp_net_index": 103.699611,
+      "xeon_index": 100.595066
+    },
+    {
+      "date": "2024-10-17",
+      "clean_price": 63.93,
+      "accrued": 0.296961,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 103.655472,
+      "btp_net_index": 103.442175,
+      "xeon_index": 100.626531
+    },
+    {
+      "date": "2024-10-18",
+      "clean_price": 64.22,
+      "accrued": 0.302901,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 104.125224,
+      "btp_net_index": 103.911927,
+      "xeon_index": 100.637723
+    },
+    {
+      "date": "2024-10-21",
+      "clean_price": 62.81,
+      "accrued": 0.30884,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 101.896522,
+      "btp_net_index": 101.683225,
+      "xeon_index": 100.637019
+    },
+    {
+      "date": "2024-10-22",
+      "clean_price": 62.26,
+      "accrued": 0.314779,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 101.032921,
+      "btp_net_index": 100.819624,
+      "xeon_index": 100.655905
+    },
+    {
+      "date": "2024-10-23",
+      "clean_price": 62.49,
+      "accrued": 0.320718,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 101.407433,
+      "btp_net_index": 101.194136,
+      "xeon_index": 100.660098
+    },
+    {
+      "date": "2024-10-24",
+      "clean_price": 63.35,
+      "accrued": 0.338536,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 102.800815,
+      "btp_net_index": 102.587518,
+      "xeon_index": 100.678973
+    },
+    {
+      "date": "2024-10-25",
+      "clean_price": 63.06,
+      "accrued": 0.344475,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 102.349918,
+      "btp_net_index": 102.136622,
+      "xeon_index": 100.702052
+    },
+    {
+      "date": "2024-10-28",
+      "clean_price": 63.15,
+      "accrued": 0.350414,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 102.502205,
+      "btp_net_index": 102.288908,
+      "xeon_index": 100.701347
+    },
+    {
+      "date": "2024-10-29",
+      "clean_price": 62.75,
+      "accrued": 0.356354,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 101.876702,
+      "btp_net_index": 101.663406,
+      "xeon_index": 100.715336
+    },
+    {
+      "date": "2024-10-30",
+      "clean_price": 62.7,
+      "accrued": 0.362293,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 101.806764,
+      "btp_net_index": 101.593467,
+      "xeon_index": 100.720233
+    },
+    {
+      "date": "2024-10-31",
+      "clean_price": 62.99,
+      "accrued": 0.38011,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 102.295371,
+      "btp_net_index": 102.082074,
+      "xeon_index": 100.746108
+    },
+    {
+      "date": "2024-11-01",
+      "clean_price": 62.45,
+      "accrued": 0.38605,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 101.447642,
+      "btp_net_index": 101.234345,
+      "xeon_index": 100.755199
+    },
+    {
+      "date": "2024-11-04",
+      "clean_price": 62.91,
+      "accrued": 0.391989,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 102.187239,
+      "btp_net_index": 101.973943,
+      "xeon_index": 100.762891
+    },
+    {
+      "date": "2024-11-05",
+      "clean_price": 62.88,
+      "accrued": 0.397928,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 102.149047,
+      "btp_net_index": 101.93575,
+      "xeon_index": 100.788755
+    },
+    {
+      "date": "2024-11-06",
+      "clean_price": 61.7,
+      "accrued": 0.403867,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 100.28543,
+      "btp_net_index": 100.072134,
+      "xeon_index": 100.771278
+    },
+    {
+      "date": "2024-11-07",
+      "clean_price": 61.5,
+      "accrued": 0.421685,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 99.996248,
+      "btp_net_index": 99.782951,
+      "xeon_index": 100.81114
+    },
+    {
+      "date": "2024-11-08",
+      "clean_price": 62.62,
+      "accrued": 0.427624,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 101.78348,
+      "btp_net_index": 101.570183,
+      "xeon_index": 100.832811
+    },
+    {
+      "date": "2024-11-11",
+      "clean_price": 63.25,
+      "accrued": 0.433564,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 102.792923,
+      "btp_net_index": 102.579626,
+      "xeon_index": 100.825821
+    },
+    {
+      "date": "2024-11-12",
+      "clean_price": 63.0,
+      "accrued": 0.439503,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 102.405519,
+      "btp_net_index": 102.192222,
+      "xeon_index": 100.832117
+    },
+    {
+      "date": "2024-11-13",
+      "clean_price": 63.06,
+      "accrued": 0.445442,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 102.510186,
+      "btp_net_index": 102.296889,
+      "xeon_index": 100.844696
+    },
+    {
+      "date": "2024-11-14",
+      "clean_price": 63.46,
+      "accrued": 0.46326,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 103.173398,
+      "btp_net_index": 102.960101,
+      "xeon_index": 100.869173
+    },
+    {
+      "date": "2024-11-15",
+      "clean_price": 63.65,
+      "accrued": 0.469199,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 103.484418,
+      "btp_net_index": 103.271121,
+      "xeon_index": 100.878968
+    },
+    {
+      "date": "2024-11-18",
+      "clean_price": 63.43,
+      "accrued": 0.475138,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 103.144634,
+      "btp_net_index": 102.931337,
+      "xeon_index": 100.881763
+    },
+    {
+      "date": "2024-11-19",
+      "clean_price": 63.87,
+      "accrued": 0.481077,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 103.852484,
+      "btp_net_index": 103.639187,
+      "xeon_index": 100.904138
+    },
+    {
+      "date": "2024-11-20",
+      "clean_price": 63.7,
+      "accrued": 0.487017,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 103.592066,
+      "btp_net_index": 103.37877,
+      "xeon_index": 100.911831
+    },
+    {
+      "date": "2024-11-21",
+      "clean_price": 63.66,
+      "accrued": 0.504834,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 103.556856,
+      "btp_net_index": 103.343559,
+      "xeon_index": 100.925809
+    },
+    {
+      "date": "2024-11-22",
+      "clean_price": 63.93,
+      "accrued": 0.510773,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 103.994861,
+      "btp_net_index": 103.781564,
+      "xeon_index": 100.973364
+    },
+    {
+      "date": "2024-11-25",
+      "clean_price": 64.47,
+      "accrued": 0.516713,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 104.861444,
+      "btp_net_index": 104.648148,
+      "xeon_index": 100.944694
+    },
+    {
+      "date": "2024-11-26",
+      "clean_price": 64.59,
+      "accrued": 0.522652,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 105.061351,
+      "btp_net_index": 104.848054,
+      "xeon_index": 100.962172
+    },
+    {
+      "date": "2024-11-27",
+      "clean_price": 65.2,
+      "accrued": 0.528591,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 106.039047,
+      "btp_net_index": 105.82575,
+      "xeon_index": 100.980352
+    },
+    {
+      "date": "2024-11-28",
+      "clean_price": 65.61,
+      "accrued": 0.546409,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 106.718133,
+      "btp_net_index": 106.504836,
+      "xeon_index": 101.007625
+    },
+    {
+      "date": "2024-11-29",
+      "clean_price": 66.35,
+      "accrued": 0.552348,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 107.902181,
+      "btp_net_index": 107.688885,
+      "xeon_index": 101.01042
+    },
+    {
+      "date": "2024-12-02",
+      "clean_price": 66.74,
+      "accrued": 0.558287,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 108.530666,
+      "btp_net_index": 108.317369,
+      "xeon_index": 101.016715
+    },
+    {
+      "date": "2024-12-03",
+      "clean_price": 66.98,
+      "accrued": 0.564227,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 108.921052,
+      "btp_net_index": 108.707755,
+      "xeon_index": 101.018113
+    },
+    {
+      "date": "2024-12-04",
+      "clean_price": 67.18,
+      "accrued": 0.570166,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 109.247944,
+      "btp_net_index": 109.034647,
+      "xeon_index": 101.04259
+    },
+    {
+      "date": "2024-12-05",
+      "clean_price": 67.89,
+      "accrued": 0.587983,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 110.403228,
+      "btp_net_index": 110.189931,
+      "xeon_index": 101.05518
+    },
+    {
+      "date": "2024-12-06",
+      "clean_price": 67.91,
+      "accrued": 0.593923,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 110.444402,
+      "btp_net_index": 110.231105,
+      "xeon_index": 101.068464
+    },
+    {
+      "date": "2024-12-09",
+      "clean_price": 67.85,
+      "accrued": 0.599862,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 110.35859,
+      "btp_net_index": 110.145293,
+      "xeon_index": 101.071963
+    },
+    {
+      "date": "2024-12-10",
+      "clean_price": 67.73,
+      "accrued": 0.605801,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 110.177538,
+      "btp_net_index": 109.964241,
+      "xeon_index": 101.090134
+    },
+    {
+      "date": "2024-12-11",
+      "clean_price": 67.6,
+      "accrued": 0.61174,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 109.980613,
+      "btp_net_index": 109.767316,
+      "xeon_index": 101.098532
+    },
+    {
+      "date": "2024-12-12",
+      "clean_price": 66.5,
+      "accrued": 0.629558,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 108.262838,
+      "btp_net_index": 108.049541,
+      "xeon_index": 101.119509
+    },
+    {
+      "date": "2024-12-13",
+      "clean_price": 66.05,
+      "accrued": 0.635497,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 107.557969,
+      "btp_net_index": 107.344672,
+      "xeon_index": 101.125803
+    },
+    {
+      "date": "2024-12-16",
+      "clean_price": 65.93,
+      "accrued": 0.641436,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 107.376917,
+      "btp_net_index": 107.16362,
+      "xeon_index": 101.140485
+    },
+    {
+      "date": "2024-12-17",
+      "clean_price": 66.01,
+      "accrued": 0.647376,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 107.513331,
+      "btp_net_index": 107.300034,
+      "xeon_index": 101.136986
+    },
+    {
+      "date": "2024-12-18",
+      "clean_price": 65.6,
+      "accrued": 0.653315,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 106.871955,
+      "btp_net_index": 106.658658,
+      "xeon_index": 101.171951
+    },
+    {
+      "date": "2024-12-19",
+      "clean_price": 64.76,
+      "accrued": 0.671133,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 105.566884,
+      "btp_net_index": 105.353587,
+      "xeon_index": 101.189438
+    },
+    {
+      "date": "2024-12-20",
+      "clean_price": 64.87,
+      "accrued": 0.677072,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 105.750917,
+      "btp_net_index": 105.53762,
+      "xeon_index": 101.206916
+    },
+    {
+      "date": "2024-12-23",
+      "clean_price": 64.31,
+      "accrued": 0.683011,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 104.871442,
+      "btp_net_index": 104.658145,
+      "xeon_index": 101.227892
+    },
+    {
+      "date": "2024-12-27",
+      "clean_price": 63.55,
+      "accrued": 0.718646,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 103.72164,
+      "btp_net_index": 103.508343,
+      "xeon_index": 101.256562
+    },
+    {
+      "date": "2024-12-30",
+      "clean_price": 63.8,
+      "accrued": 0.724586,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 104.127898,
+      "btp_net_index": 103.914602,
+      "xeon_index": 101.278936
+    },
+    {
+      "date": "2025-01-02",
+      "clean_price": 63.75,
+      "accrued": 0.754282,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 104.09567,
+      "btp_net_index": 103.882373,
+      "xeon_index": 101.318095
+    },
+    {
+      "date": "2025-01-03",
+      "clean_price": 63.28,
+      "accrued": 0.760221,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 103.359054,
+      "btp_net_index": 103.145757,
+      "xeon_index": 101.316697
+    },
+    {
+      "date": "2025-01-06",
+      "clean_price": 63.49,
+      "accrued": 0.76616,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 103.70182,
+      "btp_net_index": 103.488523,
+      "xeon_index": 101.32439
+    },
+    {
+      "date": "2025-01-07",
+      "clean_price": 62.92,
+      "accrued": 0.772099,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 102.806472,
+      "btp_net_index": 102.593175,
+      "xeon_index": 101.339776
+    },
+    {
+      "date": "2025-01-08",
+      "clean_price": 62.2,
+      "accrued": 0.778039,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 101.673025,
+      "btp_net_index": 101.459728,
+      "xeon_index": 101.358651
+    },
+    {
+      "date": "2025-01-09",
+      "clean_price": 61.99,
+      "accrued": 0.795856,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 101.367969,
+      "btp_net_index": 101.154672,
+      "xeon_index": 101.357253
+    },
+    {
+      "date": "2025-01-10",
+      "clean_price": 61.67,
+      "accrued": 0.801796,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 100.869452,
+      "btp_net_index": 100.656155,
+      "xeon_index": 101.363548
+    },
+    {
+      "date": "2025-01-13",
+      "clean_price": 61.16,
+      "accrued": 0.807735,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 100.069344,
+      "btp_net_index": 99.856047,
+      "xeon_index": 101.373343
+    },
+    {
+      "date": "2025-01-14",
+      "clean_price": 60.68,
+      "accrued": 0.813674,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 99.316855,
+      "btp_net_index": 99.103558,
+      "xeon_index": 101.378934
+    },
+    {
+      "date": "2025-01-15",
+      "clean_price": 62.32,
+      "accrued": 0.819613,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 101.929496,
+      "btp_net_index": 101.716199,
+      "xeon_index": 101.4069
+    },
+    {
+      "date": "2025-01-16",
+      "clean_price": 62.5,
+      "accrued": 0.837431,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 102.243497,
+      "btp_net_index": 102.030201,
+      "xeon_index": 101.398513
+    },
+    {
+      "date": "2025-01-17",
+      "clean_price": 63.16,
+      "accrued": 0.84337,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 103.30056,
+      "btp_net_index": 103.087263,
+      "xeon_index": 101.414593
+    },
+    {
+      "date": "2025-01-20",
+      "clean_price": 63.09,
+      "accrued": 0.849309,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 103.198874,
+      "btp_net_index": 102.985578,
+      "xeon_index": 101.443262
+    },
+    {
+      "date": "2025-01-21",
+      "clean_price": 63.2,
+      "accrued": 0.855249,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 103.382908,
+      "btp_net_index": 103.169611,
+      "xeon_index": 101.443966
+    },
+    {
+      "date": "2025-01-22",
+      "clean_price": 63.05,
+      "accrued": 0.861188,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 103.154236,
+      "btp_net_index": 102.94094,
+      "xeon_index": 101.438365
+    },
+    {
+      "date": "2025-01-23",
+      "clean_price": 62.44,
+      "accrued": 0.879006,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 102.21425,
+      "btp_net_index": 102.000953,
+      "xeon_index": 101.467035
+    },
+    {
+      "date": "2025-01-24",
+      "clean_price": 62.2,
+      "accrued": 0.884945,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 101.84272,
+      "btp_net_index": 101.629423,
+      "xeon_index": 101.476125
+    },
+    {
+      "date": "2025-01-27",
+      "clean_price": 62.3,
+      "accrued": 0.890884,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 102.01088,
+      "btp_net_index": 101.797583,
+      "xeon_index": 101.490113
+    },
+    {
+      "date": "2025-01-28",
+      "clean_price": 62.02,
+      "accrued": 0.896823,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 101.575856,
+      "btp_net_index": 101.362559,
+      "xeon_index": 101.518079
+    },
+    {
+      "date": "2025-01-29",
+      "clean_price": 61.97,
+      "accrued": 0.902762,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 101.505917,
+      "btp_net_index": 101.29262,
+      "xeon_index": 101.519488
+    },
+    {
+      "date": "2025-01-30",
+      "clean_price": 62.32,
+      "accrued": 0.92058,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 102.089764,
+      "btp_net_index": 101.876467,
+      "xeon_index": 101.523681
+    },
+    {
+      "date": "2025-01-31",
+      "clean_price": 62.57,
+      "accrued": 0.926519,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 102.496022,
+      "btp_net_index": 102.282726,
+      "xeon_index": 101.533465
+    },
+    {
+      "date": "2025-02-03",
+      "clean_price": 63.6,
+      "accrued": 0.932459,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 104.140395,
+      "btp_net_index": 103.927098,
+      "xeon_index": 101.536965
+    },
+    {
+      "date": "2025-02-04",
+      "clean_price": 63.67,
+      "accrued": 0.938398,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 104.260936,
+      "btp_net_index": 104.047639,
+      "xeon_index": 101.551646
+    },
+    {
+      "date": "2025-02-05",
+      "clean_price": 64.62,
+      "accrued": 0.944337,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 105.778322,
+      "btp_net_index": 105.565025,
+      "xeon_index": 101.567032
+    },
+    {
+      "date": "2025-02-06",
+      "clean_price": 64.55,
+      "accrued": 0.962155,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 105.695492,
+      "btp_net_index": 105.482195,
+      "xeon_index": 101.584509
+    },
+    {
+      "date": "2025-02-07",
+      "clean_price": 63.91,
+      "accrued": 0.968094,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 104.689031,
+      "btp_net_index": 104.475734,
+      "xeon_index": 101.583112
+    },
+    {
+      "date": "2025-02-10",
+      "clean_price": 64.1,
+      "accrued": 0.974033,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 105.00005,
+      "btp_net_index": 104.786754,
+      "xeon_index": 101.594997
+    },
+    {
+      "date": "2025-02-11",
+      "clean_price": 62.86,
+      "accrued": 0.979972,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 103.041194,
+      "btp_net_index": 102.827897,
+      "xeon_index": 101.601997
+    },
+    {
+      "date": "2025-02-12",
+      "clean_price": 62.56,
+      "accrued": 0.985912,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 102.574424,
+      "btp_net_index": 102.361127,
+      "xeon_index": 101.619474
+    },
+    {
+      "date": "2025-02-13",
+      "clean_price": 63.37,
+      "accrued": 1.003729,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 103.88844,
+      "btp_net_index": 103.675143,
+      "xeon_index": 101.63486
+    },
+    {
+      "date": "2025-02-14",
+      "clean_price": 63.07,
+      "accrued": 1.009669,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 103.42167,
+      "btp_net_index": 103.208373,
+      "xeon_index": 101.641849
+    },
+    {
+      "date": "2025-02-17",
+      "clean_price": 62.36,
+      "accrued": 1.015608,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 102.304096,
+      "btp_net_index": 102.0908,
+      "xeon_index": 101.652337
+    },
+    {
+      "date": "2025-02-18",
+      "clean_price": 62.36,
+      "accrued": 1.021547,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 102.313524,
+      "btp_net_index": 102.100227,
+      "xeon_index": 101.657939
+    },
+    {
+      "date": "2025-02-19",
+      "clean_price": 61.1,
+      "accrued": 1.027486,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 100.322921,
+      "btp_net_index": 100.109624,
+      "xeon_index": 101.671916
+    },
+    {
+      "date": "2025-02-20",
+      "clean_price": 61.22,
+      "accrued": 1.045304,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 100.541683,
+      "btp_net_index": 100.328386,
+      "xeon_index": 101.685211
+    },
+    {
+      "date": "2025-02-21",
+      "clean_price": 61.98,
+      "accrued": 1.051243,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 101.757478,
+      "btp_net_index": 101.544181,
+      "xeon_index": 101.672621
+    },
+    {
+      "date": "2025-02-24",
+      "clean_price": 61.84,
+      "accrued": 1.057182,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 101.54468,
+      "btp_net_index": 101.331383,
+      "xeon_index": 101.700586
+    },
+    {
+      "date": "2025-02-25",
+      "clean_price": 62.1,
+      "accrued": 1.063122,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 101.966812,
+      "btp_net_index": 101.753515,
+      "xeon_index": 101.705484
+    },
+    {
+      "date": "2025-02-26",
+      "clean_price": 62.66,
+      "accrued": 1.069061,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 102.865141,
+      "btp_net_index": 102.651845,
+      "xeon_index": 101.722971
+    },
+    {
+      "date": "2025-02-27",
+      "clean_price": 62.39,
+      "accrued": 0.011685,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 100.758164,
+      "btp_net_index": 100.544867,
+      "xeon_index": 101.735551
+    },
+    {
+      "date": "2025-02-28",
+      "clean_price": 62.48,
+      "accrued": 0.017527,
+      "gross_coupons": 1.075,
+      "net_coupons": 0.940625,
+      "btp_gross_index": 100.910297,
+      "btp_net_index": 100.697,
+      "xeon_index": 101.748835
+    },
+    {
+      "date": "2025-03-03",
+      "clean_price": 61.28,
+      "accrued": 0.02337,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 100.721155,
+      "btp_net_index": 100.294561,
+      "xeon_index": 101.75863
+    },
+    {
+      "date": "2025-03-04",
+      "clean_price": 60.54,
+      "accrued": 0.029212,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 99.555808,
+      "btp_net_index": 99.129214,
+      "xeon_index": 101.767016
+    },
+    {
+      "date": "2025-03-05",
+      "clean_price": 58.18,
+      "accrued": 0.035054,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 95.818993,
+      "btp_net_index": 95.392399,
+      "xeon_index": 101.785197
+    },
+    {
+      "date": "2025-03-06",
+      "clean_price": 57.8,
+      "accrued": 0.052582,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 95.243631,
+      "btp_net_index": 94.817037,
+      "xeon_index": 101.782402
+    },
+    {
+      "date": "2025-03-07",
+      "clean_price": 58.09,
+      "accrued": 0.058424,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 95.713229,
+      "btp_net_index": 95.286635,
+      "xeon_index": 101.801982
+    },
+    {
+      "date": "2025-03-10",
+      "clean_price": 57.5,
+      "accrued": 0.064266,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 94.785981,
+      "btp_net_index": 94.359387,
+      "xeon_index": 101.806174
+    },
+    {
+      "date": "2025-03-11",
+      "clean_price": 56.96,
+      "accrued": 0.070109,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 93.938099,
+      "btp_net_index": 93.511505,
+      "xeon_index": 101.831355
+    },
+    {
+      "date": "2025-03-12",
+      "clean_price": 57.2,
+      "accrued": 0.075951,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 94.328331,
+      "btp_net_index": 93.901737,
+      "xeon_index": 101.817367
+    },
+    {
+      "date": "2025-03-13",
+      "clean_price": 56.78,
+      "accrued": 0.093478,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 93.689475,
+      "btp_net_index": 93.262881,
+      "xeon_index": 101.836947
+    },
+    {
+      "date": "2025-03-14",
+      "clean_price": 56.7,
+      "accrued": 0.099321,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 93.571763,
+      "btp_net_index": 93.145169,
+      "xeon_index": 101.855821
+    },
+    {
+      "date": "2025-03-17",
+      "clean_price": 58.03,
+      "accrued": 0.105163,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 95.69218,
+      "btp_net_index": 95.265586,
+      "xeon_index": 101.846037
+    },
+    {
+      "date": "2025-03-18",
+      "clean_price": 57.63,
+      "accrued": 0.111005,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 95.066523,
+      "btp_net_index": 94.639929,
+      "xeon_index": 101.858627
+    },
+    {
+      "date": "2025-03-19",
+      "clean_price": 58.1,
+      "accrued": 0.116848,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 95.82184,
+      "btp_net_index": 95.395246,
+      "xeon_index": 101.881696
+    },
+    {
+      "date": "2025-03-20",
+      "clean_price": 57.96,
+      "accrued": 0.134375,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 95.627436,
+      "btp_net_index": 95.200842,
+      "xeon_index": 101.890093
+    },
+    {
+      "date": "2025-03-21",
+      "clean_price": 57.85,
+      "accrued": 0.140217,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 95.462104,
+      "btp_net_index": 95.03551,
+      "xeon_index": 101.904774
+    },
+    {
+      "date": "2025-03-24",
+      "clean_price": 57.59,
+      "accrued": 0.14606,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 95.058673,
+      "btp_net_index": 94.632079,
+      "xeon_index": 101.903377
+    },
+    {
+      "date": "2025-03-25",
+      "clean_price": 57.54,
+      "accrued": 0.151902,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 94.98858,
+      "btp_net_index": 94.561987,
+      "xeon_index": 101.895683
+    },
+    {
+      "date": "2025-03-26",
+      "clean_price": 57.34,
+      "accrued": 0.157745,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 94.680389,
+      "btp_net_index": 94.253795,
+      "xeon_index": 101.94183
+    },
+    {
+      "date": "2025-03-27",
+      "clean_price": 57.48,
+      "accrued": 0.175272,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 94.930436,
+      "btp_net_index": 94.503842,
+      "xeon_index": 101.951625
+    },
+    {
+      "date": "2025-03-28",
+      "clean_price": 57.86,
+      "accrued": 0.181114,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 95.542893,
+      "btp_net_index": 95.1163,
+      "xeon_index": 101.946034
+    },
+    {
+      "date": "2025-03-31",
+      "clean_price": 57.8,
+      "accrued": 0.186957,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 95.456928,
+      "btp_net_index": 95.030334,
+      "xeon_index": 101.94883
+    },
+    {
+      "date": "2025-04-01",
+      "clean_price": 58.81,
+      "accrued": 0.192799,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 97.0694,
+      "btp_net_index": 96.642806,
+      "xeon_index": 101.955115
+    },
+    {
+      "date": "2025-04-02",
+      "clean_price": 58.41,
+      "accrued": 0.198641,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 96.443744,
+      "btp_net_index": 96.01715,
+      "xeon_index": 101.98659
+    },
+    {
+      "date": "2025-04-03",
+      "clean_price": 58.18,
+      "accrued": 0.216168,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 96.10648,
+      "btp_net_index": 95.679886,
+      "xeon_index": 101.992875
+    },
+    {
+      "date": "2025-04-04",
+      "clean_price": 58.5,
+      "accrued": 0.222011,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 96.623698,
+      "btp_net_index": 96.197104,
+      "xeon_index": 101.976102
+    },
+    {
+      "date": "2025-04-07",
+      "clean_price": 57.3,
+      "accrued": 0.227853,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 94.728181,
+      "btp_net_index": 94.301588,
+      "xeon_index": 102.039726
+    },
+    {
+      "date": "2025-04-08",
+      "clean_price": 57.81,
+      "accrued": 0.233696,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 95.546991,
+      "btp_net_index": 95.120397,
+      "xeon_index": 101.99917
+    },
+    {
+      "date": "2025-04-09",
+      "clean_price": 57.84,
+      "accrued": 0.239538,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 95.603885,
+      "btp_net_index": 95.177291,
+      "xeon_index": 102.036931
+    },
+    {
+      "date": "2025-04-10",
+      "clean_price": 58.6,
+      "accrued": 0.257065,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 96.838073,
+      "btp_net_index": 96.41148,
+      "xeon_index": 102.04043
+    },
+    {
+      "date": "2025-04-11",
+      "clean_price": 59.31,
+      "accrued": 0.262908,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 97.974348,
+      "btp_net_index": 97.547755,
+      "xeon_index": 102.053714
+    },
+    {
+      "date": "2025-04-14",
+      "clean_price": 60.3,
+      "accrued": 0.26875,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 99.555074,
+      "btp_net_index": 99.128481,
+      "xeon_index": 102.0726
+    },
+    {
+      "date": "2025-04-15",
+      "clean_price": 59.5,
+      "accrued": 0.274592,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 98.294488,
+      "btp_net_index": 97.867894,
+      "xeon_index": 101.98659
+    },
+    {
+      "date": "2025-04-16",
+      "clean_price": 59.48,
+      "accrued": 0.280435,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 98.272015,
+      "btp_net_index": 97.845421,
+      "xeon_index": 102.090077
+    },
+    {
+      "date": "2025-04-17",
+      "clean_price": 59.52,
+      "accrued": 0.297962,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 98.363329,
+      "btp_net_index": 97.936736,
+      "xeon_index": 102.084486
+    },
+    {
+      "date": "2025-04-22",
+      "clean_price": 59.98,
+      "accrued": 0.315489,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 99.12132,
+      "btp_net_index": 98.694727,
+      "xeon_index": 102.095668
+    },
+    {
+      "date": "2025-04-23",
+      "clean_price": 59.96,
+      "accrued": 0.321332,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 99.098848,
+      "btp_net_index": 98.672254,
+      "xeon_index": 102.099861
+    },
+    {
+      "date": "2025-04-24",
+      "clean_price": 60.7,
+      "accrued": 0.338859,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 100.30129,
+      "btp_net_index": 99.874696,
+      "xeon_index": 102.150916
+    },
+    {
+      "date": "2025-04-25",
+      "clean_price": 60.45,
+      "accrued": 0.344701,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 99.913732,
+      "btp_net_index": 99.487139,
+      "xeon_index": 102.120144
+    },
+    {
+      "date": "2025-04-28",
+      "clean_price": 60.04,
+      "accrued": 0.350543,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 99.272203,
+      "btp_net_index": 98.845609,
+      "xeon_index": 102.154405
+    },
+    {
+      "date": "2025-04-29",
+      "clean_price": 59.9,
+      "accrued": 0.356386,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 99.059251,
+      "btp_net_index": 98.632657,
+      "xeon_index": 102.150916
+    },
+    {
+      "date": "2025-04-30",
+      "clean_price": 60.48,
+      "accrued": 0.362228,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 99.989173,
+      "btp_net_index": 99.56258,
+      "xeon_index": 102.178178
+    },
+    {
+      "date": "2025-05-02",
+      "clean_price": 59.71,
+      "accrued": 0.385598,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 98.804028,
+      "btp_net_index": 98.377434,
+      "xeon_index": 102.169791
+    },
+    {
+      "date": "2025-05-05",
+      "clean_price": 59.44,
+      "accrued": 0.39144,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 98.384724,
+      "btp_net_index": 97.95813,
+      "xeon_index": 102.182381
+    },
+    {
+      "date": "2025-05-06",
+      "clean_price": 59.3,
+      "accrued": 0.397283,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 98.171772,
+      "btp_net_index": 97.745178,
+      "xeon_index": 102.197063
+    },
+    {
+      "date": "2025-05-07",
+      "clean_price": 60.27,
+      "accrued": 0.403125,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 99.720751,
+      "btp_net_index": 99.294158,
+      "xeon_index": 102.18937
+    },
+    {
+      "date": "2025-05-08",
+      "clean_price": 59.87,
+      "accrued": 0.420652,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 99.113643,
+      "btp_net_index": 98.687049,
+      "xeon_index": 102.201257
+    },
+    {
+      "date": "2025-05-09",
+      "clean_price": 59.46,
+      "accrued": 0.426495,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 98.472113,
+      "btp_net_index": 98.045519,
+      "xeon_index": 102.244608
+    },
+    {
+      "date": "2025-05-12",
+      "clean_price": 59.12,
+      "accrued": 0.432337,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 97.941696,
+      "btp_net_index": 97.515102,
+      "xeon_index": 102.239721
+    },
+    {
+      "date": "2025-05-13",
+      "clean_price": 58.77,
+      "accrued": 0.438179,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 97.395406,
+      "btp_net_index": 96.968812,
+      "xeon_index": 102.217336
+    },
+    {
+      "date": "2025-05-14",
+      "clean_price": 58.7,
+      "accrued": 0.444022,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 97.293567,
+      "btp_net_index": 96.866973,
+      "xeon_index": 102.227835
+    },
+    {
+      "date": "2025-05-15",
+      "clean_price": 59.49,
+      "accrued": 0.461549,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 98.575375,
+      "btp_net_index": 98.148782,
+      "xeon_index": 102.266289
+    },
+    {
+      "date": "2025-05-16",
+      "clean_price": 59.97,
+      "accrued": 0.467391,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 99.346565,
+      "btp_net_index": 98.919972,
+      "xeon_index": 102.2593
+    },
+    {
+      "date": "2025-05-19",
+      "clean_price": 59.85,
+      "accrued": 0.473234,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 99.16536,
+      "btp_net_index": 98.738766,
+      "xeon_index": 102.294254
+    },
+    {
+      "date": "2025-05-20",
+      "clean_price": 59.1,
+      "accrued": 0.479076,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 97.98414,
+      "btp_net_index": 97.557546,
+      "xeon_index": 102.291459
+    },
+    {
+      "date": "2025-05-21",
+      "clean_price": 58.28,
+      "accrued": 0.484918,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 96.691807,
+      "btp_net_index": 96.265213,
+      "xeon_index": 102.30964
+    },
+    {
+      "date": "2025-05-22",
+      "clean_price": 57.9,
+      "accrued": 0.502446,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 96.116444,
+      "btp_net_index": 95.68985,
+      "xeon_index": 102.296356
+    },
+    {
+      "date": "2025-05-23",
+      "clean_price": 58.4,
+      "accrued": 0.508288,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 96.919381,
+      "btp_net_index": 96.492787,
+      "xeon_index": 102.315242
+    },
+    {
+      "date": "2025-05-26",
+      "clean_price": 59.09,
+      "accrued": 0.51413,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 98.023909,
+      "btp_net_index": 97.597315,
+      "xeon_index": 102.288664
+    },
+    {
+      "date": "2025-05-27",
+      "clean_price": 59.8,
+      "accrued": 0.519973,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 99.160184,
+      "btp_net_index": 98.73359,
+      "xeon_index": 102.301254
+    },
+    {
+      "date": "2025-05-28",
+      "clean_price": 59.84,
+      "accrued": 0.525815,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 99.232951,
+      "btp_net_index": 98.806357,
+      "xeon_index": 102.315242
+    },
+    {
+      "date": "2025-05-29",
+      "clean_price": 60.13,
+      "accrued": 0.543342,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 99.721097,
+      "btp_net_index": 99.294503,
+      "xeon_index": 102.369082
+    },
+    {
+      "date": "2025-05-30",
+      "clean_price": 60.01,
+      "accrued": 0.549185,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 99.539891,
+      "btp_net_index": 99.113298,
+      "xeon_index": 102.355798
+    },
+    {
+      "date": "2025-06-02",
+      "clean_price": 59.79,
+      "accrued": 0.555027,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 99.199953,
+      "btp_net_index": 98.77336,
+      "xeon_index": 102.371173
+    },
+    {
+      "date": "2025-06-03",
+      "clean_price": 59.94,
+      "accrued": 0.56087,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 99.447326,
+      "btp_net_index": 99.020732,
+      "xeon_index": 102.365582
+    },
+    {
+      "date": "2025-06-04",
+      "clean_price": 60.11,
+      "accrued": 0.566712,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 99.726445,
+      "btp_net_index": 99.299851,
+      "xeon_index": 102.360685
+    },
+    {
+      "date": "2025-06-05",
+      "clean_price": 59.96,
+      "accrued": 0.584239,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 99.516168,
+      "btp_net_index": 99.089574,
+      "xeon_index": 102.385161
+    },
+    {
+      "date": "2025-06-06",
+      "clean_price": 60.74,
+      "accrued": 0.590082,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 100.763555,
+      "btp_net_index": 100.336962,
+      "xeon_index": 102.397752
+    },
+    {
+      "date": "2025-06-09",
+      "clean_price": 60.55,
+      "accrued": 0.595924,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 100.471237,
+      "btp_net_index": 100.044644,
+      "xeon_index": 102.409638
+    },
+    {
+      "date": "2025-06-10",
+      "clean_price": 61.3,
+      "accrued": 0.601766,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 101.671005,
+      "btp_net_index": 101.244411,
+      "xeon_index": 102.399149
+    },
+    {
+      "date": "2025-06-11",
+      "clean_price": 60.94,
+      "accrued": 0.607609,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 101.108842,
+      "btp_net_index": 100.682248,
+      "xeon_index": 102.412433
+    },
+    {
+      "date": "2025-06-12",
+      "clean_price": 61.6,
+      "accrued": 0.625136,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 102.184298,
+      "btp_net_index": 101.757704,
+      "xeon_index": 102.429911
+    },
+    {
+      "date": "2025-06-13",
+      "clean_price": 60.89,
+      "accrued": 0.630978,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 101.066571,
+      "btp_net_index": 100.639977,
+      "xeon_index": 102.406842
+    },
+    {
+      "date": "2025-06-16",
+      "clean_price": 61.16,
+      "accrued": 0.636821,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 101.504422,
+      "btp_net_index": 101.077829,
+      "xeon_index": 102.434114
+    },
+    {
+      "date": "2025-06-17",
+      "clean_price": 60.86,
+      "accrued": 0.642663,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 101.037498,
+      "btp_net_index": 100.610905,
+      "xeon_index": 102.455091
+    },
+    {
+      "date": "2025-06-18",
+      "clean_price": 61.05,
+      "accrued": 0.648505,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 101.348364,
+      "btp_net_index": 100.92177,
+      "xeon_index": 102.463478
+    },
+    {
+      "date": "2025-06-19",
+      "clean_price": 60.45,
+      "accrued": 0.666033,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 100.42379,
+      "btp_net_index": 99.997196,
+      "xeon_index": 102.463478
+    },
+    {
+      "date": "2025-06-20",
+      "clean_price": 60.48,
+      "accrued": 0.671875,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 100.480684,
+      "btp_net_index": 100.05409,
+      "xeon_index": 102.471874
+    },
+    {
+      "date": "2025-06-23",
+      "clean_price": 60.8,
+      "accrued": 0.677717,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 100.997902,
+      "btp_net_index": 100.571308,
+      "xeon_index": 102.46208
+    },
+    {
+      "date": "2025-06-24",
+      "clean_price": 60.45,
+      "accrued": 0.68356,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 100.451611,
+      "btp_net_index": 100.025018,
+      "xeon_index": 102.476068
+    },
+    {
+      "date": "2025-06-25",
+      "clean_price": 60.01,
+      "accrued": 0.689402,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 99.762462,
+      "btp_net_index": 99.335868,
+      "xeon_index": 102.480965
+    },
+    {
+      "date": "2025-06-26",
+      "clean_price": 59.97,
+      "accrued": 0.706929,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 99.72679,
+      "btp_net_index": 99.300196,
+      "xeon_index": 102.497045
+    },
+    {
+      "date": "2025-06-27",
+      "clean_price": 60.11,
+      "accrued": 0.712772,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 99.95829,
+      "btp_net_index": 99.531696,
+      "xeon_index": 102.50334
+    },
+    {
+      "date": "2025-06-30",
+      "clean_price": 60.1,
+      "accrued": 0.718614,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 99.95169,
+      "btp_net_index": 99.525096,
+      "xeon_index": 102.499841
+    },
+    {
+      "date": "2025-07-01",
+      "clean_price": 60.4,
+      "accrued": 0.724457,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 100.437162,
+      "btp_net_index": 100.010568,
+      "xeon_index": 102.511033
+    },
+    {
+      "date": "2025-07-02",
+      "clean_price": 59.52,
+      "accrued": 0.730299,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 99.049589,
+      "btp_net_index": 98.622995,
+      "xeon_index": 102.511726
+    },
+    {
+      "date": "2025-07-03",
+      "clean_price": 59.91,
+      "accrued": 0.747826,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 99.696467,
+      "btp_net_index": 99.269873,
+      "xeon_index": 102.536896
+    },
+    {
+      "date": "2025-07-04",
+      "clean_price": 59.9,
+      "accrued": 0.753668,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 99.689868,
+      "btp_net_index": 99.263274,
+      "xeon_index": 102.541794
+    },
+    {
+      "date": "2025-07-07",
+      "clean_price": 59.21,
+      "accrued": 0.759511,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 98.603887,
+      "btp_net_index": 98.177293,
+      "xeon_index": 102.552987
+    },
+    {
+      "date": "2025-07-08",
+      "clean_price": 58.76,
+      "accrued": 0.765353,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 97.898864,
+      "btp_net_index": 97.47227,
+      "xeon_index": 102.558577
+    },
+    {
+      "date": "2025-07-09",
+      "clean_price": 58.83,
+      "accrued": 0.771196,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 98.019251,
+      "btp_net_index": 97.592657,
+      "xeon_index": 102.566964
+    },
+    {
+      "date": "2025-07-10",
+      "clean_price": 58.27,
+      "accrued": 0.788723,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 97.15817,
+      "btp_net_index": 96.731576,
+      "xeon_index": 102.555078
+    },
+    {
+      "date": "2025-07-11",
+      "clean_price": 58.1,
+      "accrued": 0.794565,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 96.897598,
+      "btp_net_index": 96.471004,
+      "xeon_index": 102.587952
+    },
+    {
+      "date": "2025-07-14",
+      "clean_price": 57.65,
+      "accrued": 0.800408,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 96.192575,
+      "btp_net_index": 95.765982,
+      "xeon_index": 102.614519
+    },
+    {
+      "date": "2025-07-15",
+      "clean_price": 57.87,
+      "accrued": 0.80625,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 96.551061,
+      "btp_net_index": 96.124467,
+      "xeon_index": 102.608928
+    },
+    {
+      "date": "2025-07-16",
+      "clean_price": 57.94,
+      "accrued": 0.812092,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 96.671447,
+      "btp_net_index": 96.244854,
+      "xeon_index": 102.615917
+    },
+    {
+      "date": "2025-07-17",
+      "clean_price": 58.08,
+      "accrued": 0.82962,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 96.921494,
+      "btp_net_index": 96.494901,
+      "xeon_index": 102.624303
+    },
+    {
+      "date": "2025-07-18",
+      "clean_price": 57.72,
+      "accrued": 0.835462,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 96.359331,
+      "btp_net_index": 95.932737,
+      "xeon_index": 102.634792
+    },
+    {
+      "date": "2025-07-21",
+      "clean_price": 58.74,
+      "accrued": 0.841304,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 97.987677,
+      "btp_net_index": 97.561083,
+      "xeon_index": 102.635496
+    },
+    {
+      "date": "2025-07-22",
+      "clean_price": 58.64,
+      "accrued": 0.847147,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 97.838218,
+      "btp_net_index": 97.411624,
+      "xeon_index": 102.643189
+    },
+    {
+      "date": "2025-07-23",
+      "clean_price": 58.4,
+      "accrued": 0.852989,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 97.466534,
+      "btp_net_index": 97.03994,
+      "xeon_index": 102.657177
+    },
+    {
+      "date": "2025-07-24",
+      "clean_price": 57.75,
+      "accrued": 0.870516,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 96.462593,
+      "btp_net_index": 96.036,
+      "xeon_index": 102.632701
+    },
+    {
+      "date": "2025-07-25",
+      "clean_price": 57.63,
+      "accrued": 0.876359,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 96.281388,
+      "btp_net_index": 95.854794,
+      "xeon_index": 102.667666
+    },
+    {
+      "date": "2025-07-28",
+      "clean_price": 57.96,
+      "accrued": 0.882201,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 96.814479,
+      "btp_net_index": 96.387885,
+      "xeon_index": 102.650882
+    },
+    {
+      "date": "2025-07-29",
+      "clean_price": 58.11,
+      "accrued": 0.888043,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 97.061852,
+      "btp_net_index": 96.635258,
+      "xeon_index": 102.662768
+    },
+    {
+      "date": "2025-07-30",
+      "clean_price": 57.75,
+      "accrued": 0.893886,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 96.499688,
+      "btp_net_index": 96.073095,
+      "xeon_index": 102.655075
+    },
+    {
+      "date": "2025-07-31",
+      "clean_price": 58.36,
+      "accrued": 0.911413,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 97.495778,
+      "btp_net_index": 97.069185,
+      "xeon_index": 102.680949
+    },
+    {
+      "date": "2025-08-01",
+      "clean_price": 58.02,
+      "accrued": 0.917255,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 96.965361,
+      "btp_net_index": 96.538768,
+      "xeon_index": 102.711017
+    },
+    {
+      "date": "2025-08-04",
+      "clean_price": 58.75,
+      "accrued": 0.923098,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 98.133383,
+      "btp_net_index": 97.706789,
+      "xeon_index": 102.720801
+    },
+    {
+      "date": "2025-08-05",
+      "clean_price": 58.81,
+      "accrued": 0.92894,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 98.237896,
+      "btp_net_index": 97.811302,
+      "xeon_index": 102.720108
+    },
+    {
+      "date": "2025-08-06",
+      "clean_price": 58.6,
+      "accrued": 0.934783,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 97.913832,
+      "btp_net_index": 97.487238,
+      "xeon_index": 102.711017
+    },
+    {
+      "date": "2025-08-07",
+      "clean_price": 59.1,
+      "accrued": 0.95231,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 98.735316,
+      "btp_net_index": 98.308722,
+      "xeon_index": 102.734789
+    },
+    {
+      "date": "2025-08-08",
+      "clean_price": 58.7,
+      "accrued": 0.958152,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 98.109659,
+      "btp_net_index": 97.683065,
+      "xeon_index": 102.746675
+    },
+    {
+      "date": "2025-08-11",
+      "clean_price": 58.5,
+      "accrued": 0.963995,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 97.801468,
+      "btp_net_index": 97.374874,
+      "xeon_index": 102.722199
+    },
+    {
+      "date": "2025-08-12",
+      "clean_price": 57.85,
+      "accrued": 0.969837,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 96.77898,
+      "btp_net_index": 96.352386,
+      "xeon_index": 102.734789
+    },
+    {
+      "date": "2025-08-13",
+      "clean_price": 58.63,
+      "accrued": 0.975679,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 98.026368,
+      "btp_net_index": 97.599774,
+      "xeon_index": 102.733392
+    },
+    {
+      "date": "2025-08-14",
+      "clean_price": 58.4,
+      "accrued": 0.993207,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 97.689104,
+      "btp_net_index": 97.26251,
+      "xeon_index": 102.764857
+    },
+    {
+      "date": "2025-08-18",
+      "clean_price": 57.4,
+      "accrued": 1.004891,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 96.120326,
+      "btp_net_index": 95.693732,
+      "xeon_index": 102.780243
+    },
+    {
+      "date": "2025-08-19",
+      "clean_price": 57.52,
+      "accrued": 1.010734,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 96.320079,
+      "btp_net_index": 95.893485,
+      "xeon_index": 102.792129
+    },
+    {
+      "date": "2025-08-20",
+      "clean_price": 57.76,
+      "accrued": 1.016576,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 96.710311,
+      "btp_net_index": 96.283717,
+      "xeon_index": 102.790731
+    },
+    {
+      "date": "2025-08-21",
+      "clean_price": 57.12,
+      "accrued": 1.034103,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 95.722244,
+      "btp_net_index": 95.29565,
+      "xeon_index": 102.801924
+    },
+    {
+      "date": "2025-08-22",
+      "clean_price": 57.49,
+      "accrued": 1.039946,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 96.318828,
+      "btp_net_index": 95.892234,
+      "xeon_index": 102.841082
+    },
+    {
+      "date": "2025-08-25",
+      "clean_price": 56.85,
+      "accrued": 1.045788,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 95.312214,
+      "btp_net_index": 94.88562,
+      "xeon_index": 102.846673
+    },
+    {
+      "date": "2025-08-26",
+      "clean_price": 56.83,
+      "accrued": 1.05163,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 95.289741,
+      "btp_net_index": 94.863147,
+      "xeon_index": 102.836878
+    },
+    {
+      "date": "2025-08-27",
+      "clean_price": 56.79,
+      "accrued": 1.057473,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 95.235522,
+      "btp_net_index": 94.808928,
+      "xeon_index": 102.848071
+    },
+    {
+      "date": "2025-08-28",
+      "clean_price": 57.11,
+      "accrued": 0.0,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 94.064912,
+      "btp_net_index": 93.638318,
+      "xeon_index": 102.852969
+    },
+    {
+      "date": "2025-08-29",
+      "clean_price": 56.64,
+      "accrued": 0.005939,
+      "gross_coupons": 2.15,
+      "net_coupons": 1.88125,
+      "btp_gross_index": 93.328297,
+      "btp_net_index": 92.901703,
+      "xeon_index": 102.852969
+    },
+    {
+      "date": "2025-09-01",
+      "clean_price": 56.43,
+      "accrued": 0.011878,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 94.710761,
+      "btp_net_index": 94.07087,
+      "xeon_index": 102.871149
+    },
+    {
+      "date": "2025-09-02",
+      "clean_price": 55.6,
+      "accrued": 0.017818,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 93.402708,
+      "btp_net_index": 92.762817,
+      "xeon_index": 102.863457
+    },
+    {
+      "date": "2025-09-03",
+      "clean_price": 56.36,
+      "accrued": 0.023757,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 94.618503,
+      "btp_net_index": 93.978612,
+      "xeon_index": 102.878138
+    },
+    {
+      "date": "2025-09-04",
+      "clean_price": 57.0,
+      "accrued": 0.041575,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 95.662674,
+      "btp_net_index": 95.022783,
+      "xeon_index": 102.890024
+    },
+    {
+      "date": "2025-09-05",
+      "clean_price": 57.59,
+      "accrued": 0.047514,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 96.608623,
+      "btp_net_index": 95.968733,
+      "xeon_index": 102.902615
+    },
+    {
+      "date": "2025-09-08",
+      "clean_price": 58.2,
+      "accrued": 0.053453,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 97.586319,
+      "btp_net_index": 96.946429,
+      "xeon_index": 102.874639
+    },
+    {
+      "date": "2025-09-09",
+      "clean_price": 57.94,
+      "accrued": 0.059392,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 97.183042,
+      "btp_net_index": 96.543152,
+      "xeon_index": 102.902615
+    },
+    {
+      "date": "2025-09-10",
+      "clean_price": 58.07,
+      "accrued": 0.065331,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 97.398822,
+      "btp_net_index": 96.758931,
+      "xeon_index": 102.909604
+    },
+    {
+      "date": "2025-09-11",
+      "clean_price": 58.63,
+      "accrued": 0.083149,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 98.316007,
+      "btp_net_index": 97.676116,
+      "xeon_index": 102.927091
+    },
+    {
+      "date": "2025-09-12",
+      "clean_price": 58.3,
+      "accrued": 0.089088,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 97.801617,
+      "btp_net_index": 97.161726,
+      "xeon_index": 102.930581
+    },
+    {
+      "date": "2025-09-15",
+      "clean_price": 58.71,
+      "accrued": 0.095028,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 98.461848,
+      "btp_net_index": 97.821957,
+      "xeon_index": 102.931285
+    },
+    {
+      "date": "2025-09-16",
+      "clean_price": 58.59,
+      "accrued": 0.100967,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 98.280796,
+      "btp_net_index": 97.640906,
+      "xeon_index": 102.942466
+    },
+    {
+      "date": "2025-09-17",
+      "clean_price": 59.1,
+      "accrued": 0.106906,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 99.09976,
+      "btp_net_index": 98.459869,
+      "xeon_index": 102.930581
+    },
+    {
+      "date": "2025-09-18",
+      "clean_price": 58.27,
+      "accrued": 0.124724,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 97.810562,
+      "btp_net_index": 97.170671,
+      "xeon_index": 102.930581
+    },
+    {
+      "date": "2025-09-19",
+      "clean_price": 57.96,
+      "accrued": 0.130663,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 97.327919,
+      "btp_net_index": 96.688028,
+      "xeon_index": 102.962046
+    },
+    {
+      "date": "2025-09-22",
+      "clean_price": 57.79,
+      "accrued": 0.136602,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 97.067501,
+      "btp_net_index": 96.42761,
+      "xeon_index": 102.945966
+    },
+    {
+      "date": "2025-09-23",
+      "clean_price": 57.98,
+      "accrued": 0.142541,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 97.37852,
+      "btp_net_index": 96.738629,
+      "xeon_index": 102.965545
+    },
+    {
+      "date": "2025-09-24",
+      "clean_price": 57.72,
+      "accrued": 0.148481,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 96.975243,
+      "btp_net_index": 96.335352,
+      "xeon_index": 102.95575
+    },
+    {
+      "date": "2025-09-25",
+      "clean_price": 57.77,
+      "accrued": 0.166298,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 97.082892,
+      "btp_net_index": 96.443001,
+      "xeon_index": 102.982329
+    },
+    {
+      "date": "2025-09-26",
+      "clean_price": 57.95,
+      "accrued": 0.172238,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 97.378038,
+      "btp_net_index": 96.738147,
+      "xeon_index": 103.017294
+    },
+    {
+      "date": "2025-09-29",
+      "clean_price": 58.65,
+      "accrued": 0.178177,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 98.498593,
+      "btp_net_index": 97.858702,
+      "xeon_index": 103.01309
+    },
+    {
+      "date": "2025-09-30",
+      "clean_price": 58.51,
+      "accrued": 0.184116,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 98.285795,
+      "btp_net_index": 97.645904,
+      "xeon_index": 103.010999
+    },
+    {
+      "date": "2025-10-01",
+      "clean_price": 58.58,
+      "accrued": 0.190055,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 98.406335,
+      "btp_net_index": 97.766445,
+      "xeon_index": 103.027078
+    },
+    {
+      "date": "2025-10-02",
+      "clean_price": 58.52,
+      "accrued": 0.207873,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 98.339378,
+      "btp_net_index": 97.699488,
+      "xeon_index": 103.039669
+    },
+    {
+      "date": "2025-10-03",
+      "clean_price": 58.74,
+      "accrued": 0.213812,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 98.698017,
+      "btp_net_index": 98.058127,
+      "xeon_index": 103.045259
+    },
+    {
+      "date": "2025-10-06",
+      "clean_price": 58.32,
+      "accrued": 0.219751,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 98.040768,
+      "btp_net_index": 97.400877,
+      "xeon_index": 103.05785
+    },
+    {
+      "date": "2025-10-07",
+      "clean_price": 58.36,
+      "accrued": 0.225691,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 98.113688,
+      "btp_net_index": 97.473798,
+      "xeon_index": 103.04176
+    },
+    {
+      "date": "2025-10-08",
+      "clean_price": 59.2,
+      "accrued": 0.23163,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 99.456469,
+      "btp_net_index": 98.816579,
+      "xeon_index": 103.077429
+    },
+    {
+      "date": "2025-10-09",
+      "clean_price": 58.96,
+      "accrued": 0.249448,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 99.103794,
+      "btp_net_index": 98.463903,
+      "xeon_index": 103.073236
+    },
+    {
+      "date": "2025-10-10",
+      "clean_price": 59.62,
+      "accrued": 0.255387,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.160856,
+      "btp_net_index": 99.520966,
+      "xeon_index": 103.080224
+    },
+    {
+      "date": "2025-10-13",
+      "clean_price": 59.67,
+      "accrued": 0.261326,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.24965,
+      "btp_net_index": 99.609759,
+      "xeon_index": 103.089315
+    },
+    {
+      "date": "2025-10-14",
+      "clean_price": 60.09,
+      "accrued": 0.267265,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.925754,
+      "btp_net_index": 100.285863,
+      "xeon_index": 103.077429
+    },
+    {
+      "date": "2025-10-15",
+      "clean_price": 60.66,
+      "accrued": 0.273204,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 101.839957,
+      "btp_net_index": 101.200067,
+      "xeon_index": 103.090713
+    },
+    {
+      "date": "2025-10-16",
+      "clean_price": 60.53,
+      "accrued": 0.291022,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 101.661887,
+      "btp_net_index": 101.021997,
+      "xeon_index": 103.087917
+    },
+    {
+      "date": "2025-10-17",
+      "clean_price": 60.43,
+      "accrued": 0.296961,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 101.512582,
+      "btp_net_index": 100.872692,
+      "xeon_index": 103.106099
+    },
+    {
+      "date": "2025-10-20",
+      "clean_price": 60.7,
+      "accrued": 0.302901,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 101.950588,
+      "btp_net_index": 101.310697,
+      "xeon_index": 103.123576
+    },
+    {
+      "date": "2025-10-21",
+      "clean_price": 61.3,
+      "accrued": 0.30884,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 102.91241,
+      "btp_net_index": 102.27252,
+      "xeon_index": 103.123576
+    },
+    {
+      "date": "2025-10-22",
+      "clean_price": 61.05,
+      "accrued": 0.314779,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 102.525007,
+      "btp_net_index": 101.885116,
+      "xeon_index": 103.152246
+    },
+    {
+      "date": "2025-10-23",
+      "clean_price": 60.82,
+      "accrued": 0.332597,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 102.188204,
+      "btp_net_index": 101.548313,
+      "xeon_index": 103.151552
+    },
+    {
+      "date": "2025-10-24",
+      "clean_price": 60.23,
+      "accrued": 0.338536,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 101.26111,
+      "btp_net_index": 100.621219,
+      "xeon_index": 103.143859
+    },
+    {
+      "date": "2025-10-27",
+      "clean_price": 60.36,
+      "accrued": 0.344475,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 101.476889,
+      "btp_net_index": 100.836999,
+      "xeon_index": 103.161337
+    },
+    {
+      "date": "2025-10-28",
+      "clean_price": 60.36,
+      "accrued": 0.350414,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 101.486317,
+      "btp_net_index": 100.846426,
+      "xeon_index": 103.183018
+    },
+    {
+      "date": "2025-10-29",
+      "clean_price": 60.43,
+      "accrued": 0.356354,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 101.606857,
+      "btp_net_index": 100.966966,
+      "xeon_index": 103.175325
+    },
+    {
+      "date": "2025-10-30",
+      "clean_price": 60.6,
+      "accrued": 0.374171,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 101.904985,
+      "btp_net_index": 101.265094,
+      "xeon_index": 103.171825
+    },
+    {
+      "date": "2025-10-31",
+      "clean_price": 60.53,
+      "accrued": 0.38011,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 101.8033,
+      "btp_net_index": 101.163409,
+      "xeon_index": 103.202597
+    },
+    {
+      "date": "2025-11-03",
+      "clean_price": 60.39,
+      "accrued": 0.38605,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 101.590501,
+      "btp_net_index": 100.950611,
+      "xeon_index": 103.220073
+    },
+    {
+      "date": "2025-11-04",
+      "clean_price": 60.47,
+      "accrued": 0.391989,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 101.726915,
+      "btp_net_index": 101.087024,
+      "xeon_index": 103.225665
+    },
+    {
+      "date": "2025-11-05",
+      "clean_price": 60.2,
+      "accrued": 0.397928,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 101.307765,
+      "btp_net_index": 100.667874,
+      "xeon_index": 103.220073
+    },
+    {
+      "date": "2025-11-06",
+      "clean_price": 60.13,
+      "accrued": 0.415746,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 101.224934,
+      "btp_net_index": 100.585044,
+      "xeon_index": 103.231266
+    },
+    {
+      "date": "2025-11-07",
+      "clean_price": 59.7,
+      "accrued": 0.421685,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.551812,
+      "btp_net_index": 99.911921,
+      "xeon_index": 103.251539
+    },
+    {
+      "date": "2025-11-10",
+      "clean_price": 60.09,
+      "accrued": 0.427624,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 101.180296,
+      "btp_net_index": 100.540406,
+      "xeon_index": 103.248744
+    },
+    {
+      "date": "2025-11-11",
+      "clean_price": 60.26,
+      "accrued": 0.433564,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 101.459569,
+      "btp_net_index": 100.819678,
+      "xeon_index": 103.250846
+    },
+    {
+      "date": "2025-11-12",
+      "clean_price": 60.53,
+      "accrued": 0.439503,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 101.897574,
+      "btp_net_index": 101.257684,
+      "xeon_index": 103.259232
+    },
+    {
+      "date": "2025-11-13",
+      "clean_price": 60.03,
+      "accrued": 0.45732,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 101.132194,
+      "btp_net_index": 100.492304,
+      "xeon_index": 103.274618
+    },
+    {
+      "date": "2025-11-14",
+      "clean_price": 59.57,
+      "accrued": 0.46326,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.411452,
+      "btp_net_index": 99.771561,
+      "xeon_index": 103.287208
+    },
+    {
+      "date": "2025-11-17",
+      "clean_price": 59.8,
+      "accrued": 0.469199,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.785964,
+      "btp_net_index": 100.146074,
+      "xeon_index": 103.285106
+    },
+    {
+      "date": "2025-11-18",
+      "clean_price": 59.41,
+      "accrued": 0.475138,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.176335,
+      "btp_net_index": 99.536444,
+      "xeon_index": 103.303288
+    },
+    {
+      "date": "2025-11-19",
+      "clean_price": 59.41,
+      "accrued": 0.481077,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.185762,
+      "btp_net_index": 99.545872,
+      "xeon_index": 103.299788
+    },
+    {
+      "date": "2025-11-20",
+      "clean_price": 59.11,
+      "accrued": 0.498895,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 99.737847,
+      "btp_net_index": 99.097956,
+      "xeon_index": 103.303981
+    },
+    {
+      "date": "2025-11-21",
+      "clean_price": 59.12,
+      "accrued": 0.504834,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 99.763148,
+      "btp_net_index": 99.123257,
+      "xeon_index": 103.294197
+    },
+    {
+      "date": "2025-11-24",
+      "clean_price": 59.3,
+      "accrued": 0.510773,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.058294,
+      "btp_net_index": 99.418403,
+      "xeon_index": 103.303288
+    },
+    {
+      "date": "2025-11-25",
+      "clean_price": 59.83,
+      "accrued": 0.516713,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.909004,
+      "btp_net_index": 100.269113,
+      "xeon_index": 103.308185
+    },
+    {
+      "date": "2025-11-26",
+      "clean_price": 59.86,
+      "accrued": 0.522652,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.966051,
+      "btp_net_index": 100.326161,
+      "xeon_index": 103.336855
+    },
+    {
+      "date": "2025-11-27",
+      "clean_price": 59.75,
+      "accrued": 0.54047,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.819728,
+      "btp_net_index": 100.179837,
+      "xeon_index": 103.329855
+    },
+    {
+      "date": "2025-11-28",
+      "clean_price": 59.78,
+      "accrued": 0.546409,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.876775,
+      "btp_net_index": 100.236884,
+      "xeon_index": 103.355036
+    },
+    {
+      "date": "2025-12-01",
+      "clean_price": 59.35,
+      "accrued": 0.552348,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.203653,
+      "btp_net_index": 99.563762,
+      "xeon_index": 103.350832
+    },
+    {
+      "date": "2025-12-02",
+      "clean_price": 59.47,
+      "accrued": 0.558287,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.403559,
+      "btp_net_index": 99.763668,
+      "xeon_index": 103.344547
+    },
+    {
+      "date": "2025-12-03",
+      "clean_price": 59.78,
+      "accrued": 0.564227,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.905057,
+      "btp_net_index": 100.265167,
+      "xeon_index": 103.366218
+    },
+    {
+      "date": "2025-12-04",
+      "clean_price": 59.53,
+      "accrued": 0.582044,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.536509,
+      "btp_net_index": 99.896618,
+      "xeon_index": 103.381604
+    },
+    {
+      "date": "2025-12-05",
+      "clean_price": 59.49,
+      "accrued": 0.587983,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.482443,
+      "btp_net_index": 99.842552,
+      "xeon_index": 103.393491
+    },
+    {
+      "date": "2025-12-08",
+      "clean_price": 59.15,
+      "accrued": 0.593923,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 99.95218,
+      "btp_net_index": 99.312289,
+      "xeon_index": 103.380206
+    },
+    {
+      "date": "2025-12-09",
+      "clean_price": 59.08,
+      "accrued": 0.599862,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 99.850495,
+      "btp_net_index": 99.210604,
+      "xeon_index": 103.399081
+    },
+    {
+      "date": "2025-12-10",
+      "clean_price": 59.34,
+      "accrued": 0.605801,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.272627,
+      "btp_net_index": 99.632736,
+      "xeon_index": 103.407478
+    },
+    {
+      "date": "2025-12-11",
+      "clean_price": 59.31,
+      "accrued": 0.623619,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.253289,
+      "btp_net_index": 99.613399,
+      "xeon_index": 103.430546
+    },
+    {
+      "date": "2025-12-12",
+      "clean_price": 58.89,
+      "accrued": 0.629558,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 99.59604,
+      "btp_net_index": 98.956149,
+      "xeon_index": 103.436842
+    },
+    {
+      "date": "2025-12-15",
+      "clean_price": 59.33,
+      "accrued": 0.635497,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.303891,
+      "btp_net_index": 99.664,
+      "xeon_index": 103.417967
+    },
+    {
+      "date": "2025-12-16",
+      "clean_price": 59.32,
+      "accrued": 0.641436,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.297445,
+      "btp_net_index": 99.657554,
+      "xeon_index": 103.438239
+    },
+    {
+      "date": "2025-12-17",
+      "clean_price": 59.01,
+      "accrued": 0.647376,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 99.814802,
+      "btp_net_index": 99.174911,
+      "xeon_index": 103.435444
+    },
+    {
+      "date": "2025-12-18",
+      "clean_price": 59.25,
+      "accrued": 0.665193,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.224042,
+      "btp_net_index": 99.584152,
+      "xeon_index": 103.455023
+    },
+    {
+      "date": "2025-12-19",
+      "clean_price": 58.69,
+      "accrued": 0.671133,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 99.344567,
+      "btp_net_index": 98.704677,
+      "xeon_index": 103.455023
+    },
+    {
+      "date": "2025-12-22",
+      "clean_price": 58.46,
+      "accrued": 0.677072,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 98.98891,
+      "btp_net_index": 98.349019,
+      "xeon_index": 103.466215
+    },
+    {
+      "date": "2025-12-23",
+      "clean_price": 59.1,
+      "accrued": 0.683011,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.014226,
+      "btp_net_index": 99.374335,
+      "xeon_index": 103.4795
+    },
+    {
+      "date": "2025-12-29",
+      "clean_price": 59.64,
+      "accrued": 0.718646,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.927947,
+      "btp_net_index": 100.288056,
+      "xeon_index": 103.486488
+    },
+    {
+      "date": "2025-12-30",
+      "clean_price": 59.24,
+      "accrued": 0.724586,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.302444,
+      "btp_net_index": 99.662553,
+      "xeon_index": 103.553622
+    },
+    {
+      "date": "2026-01-02",
+      "clean_price": 58.32,
+      "accrued": 0.754282,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 98.889242,
+      "btp_net_index": 98.249351,
+      "xeon_index": 103.563407
+    },
+    {
+      "date": "2026-01-05",
+      "clean_price": 58.74,
+      "accrued": 0.760221,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 99.565346,
+      "btp_net_index": 98.925455,
+      "xeon_index": 103.548726
+    },
+    {
+      "date": "2026-01-06",
+      "clean_price": 59.21,
+      "accrued": 0.76616,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.320816,
+      "btp_net_index": 99.680926,
+      "xeon_index": 103.55152
+    },
+    {
+      "date": "2026-01-07",
+      "clean_price": 59.71,
+      "accrued": 0.772099,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 101.123907,
+      "btp_net_index": 100.484016,
+      "xeon_index": 103.54943
+    },
+    {
+      "date": "2026-01-08",
+      "clean_price": 59.54,
+      "accrued": 0.789917,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.882344,
+      "btp_net_index": 100.242453,
+      "xeon_index": 103.565509
+    },
+    {
+      "date": "2026-01-09",
+      "clean_price": 59.89,
+      "accrued": 0.795856,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 101.447335,
+      "btp_net_index": 100.807445,
+      "xeon_index": 103.594872
+    },
+    {
+      "date": "2026-01-12",
+      "clean_price": 60.45,
+      "accrued": 0.801796,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 102.345665,
+      "btp_net_index": 101.705774,
+      "xeon_index": 103.586485
+    },
+    {
+      "date": "2026-01-13",
+      "clean_price": 59.89,
+      "accrued": 0.807735,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 101.46619,
+      "btp_net_index": 100.8263,
+      "xeon_index": 103.580191
+    },
+    {
+      "date": "2026-01-14",
+      "clean_price": 60.2,
+      "accrued": 0.813674,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 101.967689,
+      "btp_net_index": 101.327798,
+      "xeon_index": 103.601872
+    },
+    {
+      "date": "2026-01-15",
+      "clean_price": 60.58,
+      "accrued": 0.831492,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 102.599155,
+      "btp_net_index": 101.959264,
+      "xeon_index": 103.613054
+    },
+    {
+      "date": "2026-01-16",
+      "clean_price": 60.57,
+      "accrued": 0.837431,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 102.592709,
+      "btp_net_index": 101.952818,
+      "xeon_index": 103.598372
+    },
+    {
+      "date": "2026-01-19",
+      "clean_price": 60.25,
+      "accrued": 0.84337,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 102.094192,
+      "btp_net_index": 101.454302,
+      "xeon_index": 103.62494
+    },
+    {
+      "date": "2026-01-20",
+      "clean_price": 59.63,
+      "accrued": 0.849309,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 101.119478,
+      "btp_net_index": 100.479587,
+      "xeon_index": 103.629837
+    },
+    {
+      "date": "2026-01-21",
+      "clean_price": 59.25,
+      "accrued": 0.855249,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.525722,
+      "btp_net_index": 99.885831,
+      "xeon_index": 103.634735
+    },
+    {
+      "date": "2026-01-22",
+      "clean_price": 59.46,
+      "accrued": 0.873066,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.887343,
+      "btp_net_index": 100.247452,
+      "xeon_index": 103.652212
+    },
+    {
+      "date": "2026-01-23",
+      "clean_price": 59.61,
+      "accrued": 0.879006,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 101.134869,
+      "btp_net_index": 100.494978,
+      "xeon_index": 103.659211
+    },
+    {
+      "date": "2026-01-26",
+      "clean_price": 59.94,
+      "accrued": 0.884945,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 101.668114,
+      "btp_net_index": 101.028223,
+      "xeon_index": 103.650814
+    },
+    {
+      "date": "2026-01-27",
+      "clean_price": 59.7,
+      "accrued": 0.890884,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 101.296583,
+      "btp_net_index": 100.656693,
+      "xeon_index": 103.685085
+    },
+    {
+      "date": "2026-01-28",
+      "clean_price": 59.65,
+      "accrued": 0.896823,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 101.226644,
+      "btp_net_index": 100.586754,
+      "xeon_index": 103.699063
+    },
+    {
+      "date": "2026-01-29",
+      "clean_price": 59.79,
+      "accrued": 0.914641,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 101.477152,
+      "btp_net_index": 100.837262,
+      "xeon_index": 103.6697
+    },
+    {
+      "date": "2026-01-30",
+      "clean_price": 59.52,
+      "accrued": 0.92058,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 101.058002,
+      "btp_net_index": 100.418111,
+      "xeon_index": 103.713755
+    },
+    {
+      "date": "2026-02-02",
+      "clean_price": 59.33,
+      "accrued": 0.926519,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.765838,
+      "btp_net_index": 100.125947,
+      "xeon_index": 103.716551
+    },
+    {
+      "date": "2026-02-03",
+      "clean_price": 58.95,
+      "accrued": 0.932459,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.172081,
+      "btp_net_index": 99.532191,
+      "xeon_index": 103.709551
+    },
+    {
+      "date": "2026-02-04",
+      "clean_price": 59.15,
+      "accrued": 0.938398,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.498974,
+      "btp_net_index": 99.859083,
+      "xeon_index": 103.734732
+    },
+    {
+      "date": "2026-02-05",
+      "clean_price": 59.2,
+      "accrued": 0.956215,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.606623,
+      "btp_net_index": 99.966732,
+      "xeon_index": 103.738925
+    },
+    {
+      "date": "2026-02-06",
+      "clean_price": 59.31,
+      "accrued": 0.962155,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.790656,
+      "btp_net_index": 100.150765,
+      "xeon_index": 103.738221
+    },
+    {
+      "date": "2026-02-09",
+      "clean_price": 59.14,
+      "accrued": 0.968094,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 100.530238,
+      "btp_net_index": 99.890348,
+      "xeon_index": 103.748709
+    },
+    {
+      "date": "2026-02-10",
+      "clean_price": 59.67,
+      "accrued": 0.974033,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 101.380948,
+      "btp_net_index": 100.741058,
+      "xeon_index": 103.759198
+    },
+    {
+      "date": "2026-02-11",
+      "clean_price": 59.78,
+      "accrued": 0.979972,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 101.564982,
+      "btp_net_index": 100.925091,
+      "xeon_index": 103.741721
+    },
+    {
+      "date": "2026-02-12",
+      "clean_price": 59.92,
+      "accrued": 0.99779,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 101.81549,
+      "btp_net_index": 101.175599,
+      "xeon_index": 103.784379
+    },
+    {
+      "date": "2026-02-13",
+      "clean_price": 60.01,
+      "accrued": 1.003729,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 101.967776,
+      "btp_net_index": 101.327886,
+      "xeon_index": 103.774584
+    },
+    {
+      "date": "2026-02-16",
+      "clean_price": 60.08,
+      "accrued": 1.009669,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 102.088317,
+      "btp_net_index": 101.448426,
+      "xeon_index": 103.785072
+    },
+    {
+      "date": "2026-02-17",
+      "clean_price": 60.4,
+      "accrued": 1.015608,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 102.605688,
+      "btp_net_index": 101.965798,
+      "xeon_index": 103.792765
+    },
+    {
+      "date": "2026-02-18",
+      "clean_price": 60.63,
+      "accrued": 1.021547,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 102.980201,
+      "btp_net_index": 102.34031,
+      "xeon_index": 103.801162
+    },
+    {
+      "date": "2026-02-19",
+      "clean_price": 60.75,
+      "accrued": 1.039365,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 103.198962,
+      "btp_net_index": 102.559072,
+      "xeon_index": 103.817241
+    },
+    {
+      "date": "2026-02-20",
+      "clean_price": 61.06,
+      "accrued": 1.045304,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 103.700461,
+      "btp_net_index": 103.06057,
+      "xeon_index": 103.823537
+    },
+    {
+      "date": "2026-02-23",
+      "clean_price": 61.16,
+      "accrued": 1.051243,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 103.868621,
+      "btp_net_index": 103.22873,
+      "xeon_index": 103.832627
+    },
+    {
+      "date": "2026-02-24",
+      "clean_price": 61.34,
+      "accrued": 1.057182,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 104.163767,
+      "btp_net_index": 103.523876,
+      "xeon_index": 103.832627
+    },
+    {
+      "date": "2026-02-25",
+      "clean_price": 61.38,
+      "accrued": 1.063122,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 104.236687,
+      "btp_net_index": 103.596797,
+      "xeon_index": 103.846605
+    },
+    {
+      "date": "2026-02-26",
+      "clean_price": 61.49,
+      "accrued": 0.005842,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 102.733047,
+      "btp_net_index": 102.093156,
+      "xeon_index": 103.855002
+    },
+    {
+      "date": "2026-02-27",
+      "clean_price": 61.72,
+      "accrued": 0.011685,
+      "gross_coupons": 3.225,
+      "net_coupons": 2.821875,
+      "btp_gross_index": 103.107405,
+      "btp_net_index": 102.467515,
+      "xeon_index": 103.863389
+    },
+    {
+      "date": "2026-03-02",
+      "clean_price": 60.95,
+      "accrued": 0.017527,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 103.600814,
+      "btp_net_index": 102.747626,
+      "xeon_index": 103.862695
+    },
+    {
+      "date": "2026-03-03",
+      "clean_price": 59.87,
+      "accrued": 0.02337,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 101.895776,
+      "btp_net_index": 101.042588,
+      "xeon_index": 103.84381
+    },
+    {
+      "date": "2026-03-04",
+      "clean_price": 60.33,
+      "accrued": 0.029212,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 102.635219,
+      "btp_net_index": 101.782032,
+      "xeon_index": 103.867582
+    },
+    {
+      "date": "2026-03-05",
+      "clean_price": 59.55,
+      "accrued": 0.046739,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 101.424927,
+      "btp_net_index": 100.571739,
+      "xeon_index": 103.873877
+    },
+    {
+      "date": "2026-03-06",
+      "clean_price": 59.07,
+      "accrued": 0.052582,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 100.672284,
+      "btp_net_index": 99.819097,
+      "xeon_index": 103.902547
+    },
+    {
+      "date": "2026-03-09",
+      "clean_price": 59.26,
+      "accrued": 0.058424,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 100.98315,
+      "btp_net_index": 100.129962,
+      "xeon_index": 103.914433
+    },
+    {
+      "date": "2026-03-10",
+      "clean_price": 59.84,
+      "accrued": 0.064266,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 101.913072,
+      "btp_net_index": 101.059885,
+      "xeon_index": 103.921432
+    },
+    {
+      "date": "2026-03-11",
+      "clean_price": 58.91,
+      "accrued": 0.070109,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 100.446133,
+      "btp_net_index": 99.592946,
+      "xeon_index": 103.898354
+    },
+    {
+      "date": "2026-03-12",
+      "clean_price": 58.26,
+      "accrued": 0.087636,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.442193,
+      "btp_net_index": 98.589006,
+      "xeon_index": 103.926319
+    },
+    {
+      "date": "2026-03-13",
+      "clean_price": 58.07,
+      "accrued": 0.093478,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.149875,
+      "btp_net_index": 98.296688,
+      "xeon_index": 103.942409
+    },
+    {
+      "date": "2026-03-16",
+      "clean_price": 58.61,
+      "accrued": 0.099321,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 100.016305,
+      "btp_net_index": 99.163117,
+      "xeon_index": 103.938909
+    },
+    {
+      "date": "2026-03-17",
+      "clean_price": 59.36,
+      "accrued": 0.105163,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 101.216073,
+      "btp_net_index": 100.362885,
+      "xeon_index": 103.944501
+    },
+    {
+      "date": "2026-03-18",
+      "clean_price": 58.97,
+      "accrued": 0.111005,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 100.606289,
+      "btp_net_index": 99.753102,
+      "xeon_index": 103.953591
+    },
+    {
+      "date": "2026-03-19",
+      "clean_price": 58.8,
+      "accrued": 0.128533,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 100.364265,
+      "btp_net_index": 99.511078,
+      "xeon_index": 103.948705
+    },
+    {
+      "date": "2026-03-20",
+      "clean_price": 57.33,
+      "accrued": 0.134375,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 98.040171,
+      "btp_net_index": 97.186983,
+      "xeon_index": 103.971079
+    },
+    {
+      "date": "2026-03-23",
+      "clean_price": 57.99,
+      "accrued": 0.140217,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.097079,
+      "btp_net_index": 98.243892,
+      "xeon_index": 103.959886
+    },
+    {
+      "date": "2026-03-24",
+      "clean_price": 57.66,
+      "accrued": 0.14606,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 98.582536,
+      "btp_net_index": 97.729348,
+      "xeon_index": 103.965478
+    },
+    {
+      "date": "2026-03-25",
+      "clean_price": 58.53,
+      "accrued": 0.151902,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.972783,
+      "btp_net_index": 99.119595,
+      "xeon_index": 104.006044
+    },
+    {
+      "date": "2026-03-26",
+      "clean_price": 57.11,
+      "accrued": 0.169429,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 97.746602,
+      "btp_net_index": 96.893414,
+      "xeon_index": 104.009533
+    },
+    {
+      "date": "2026-03-27",
+      "clean_price": 56.7,
+      "accrued": 0.175272,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 97.105072,
+      "btp_net_index": 96.251884,
+      "xeon_index": 104.020726
+    },
+    {
+      "date": "2026-03-30",
+      "clean_price": 57.38,
+      "accrued": 0.181114,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 98.193727,
+      "btp_net_index": 97.34054,
+      "xeon_index": 104.031908
+    },
+    {
+      "date": "2026-03-31",
+      "clean_price": 58.17,
+      "accrued": 0.186957,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.456988,
+      "btp_net_index": 98.603801,
+      "xeon_index": 104.0396
+    },
+    {
+      "date": "2026-04-01",
+      "clean_price": 58.5,
+      "accrued": 0.192799,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.990079,
+      "btp_net_index": 99.136892,
+      "xeon_index": 104.040305
+    },
+    {
+      "date": "2026-04-02",
+      "clean_price": 58.2,
+      "accrued": 0.210326,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.541703,
+      "btp_net_index": 98.688515,
+      "xeon_index": 104.020726
+    },
+    {
+      "date": "2026-04-07",
+      "clean_price": 57.43,
+      "accrued": 0.227853,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 98.347284,
+      "btp_net_index": 97.494096,
+      "xeon_index": 104.073872
+    },
+    {
+      "date": "2026-04-08",
+      "clean_price": 59.19,
+      "accrued": 0.233696,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 101.15025,
+      "btp_net_index": 100.297063,
+      "xeon_index": 104.075963
+    },
+    {
+      "date": "2026-04-09",
+      "clean_price": 58.3,
+      "accrued": 0.251223,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.765352,
+      "btp_net_index": 98.912164,
+      "xeon_index": 104.068975
+    },
+    {
+      "date": "2026-04-10",
+      "clean_price": 57.84,
+      "accrued": 0.257065,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.044456,
+      "btp_net_index": 98.191268,
+      "xeon_index": 104.098338
+    },
+    {
+      "date": "2026-04-13",
+      "clean_price": 57.48,
+      "accrued": 0.262908,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 98.482292,
+      "btp_net_index": 97.629105,
+      "xeon_index": 104.105337
+    },
+    {
+      "date": "2026-04-14",
+      "clean_price": 57.9,
+      "accrued": 0.26875,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.158243,
+      "btp_net_index": 98.305056,
+      "xeon_index": 104.114428
+    },
+    {
+      "date": "2026-04-15",
+      "clean_price": 57.55,
+      "accrued": 0.274592,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 98.611953,
+      "btp_net_index": 97.758765,
+      "xeon_index": 104.112326
+    },
+    {
+      "date": "2026-04-16",
+      "clean_price": 57.6,
+      "accrued": 0.29212,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 98.71914,
+      "btp_net_index": 97.865953,
+      "xeon_index": 104.124917
+    },
+    {
+      "date": "2026-04-17",
+      "clean_price": 58.33,
+      "accrued": 0.297962,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.887162,
+      "btp_net_index": 99.033974,
+      "xeon_index": 104.120713
+    },
+    {
+      "date": "2026-04-20",
+      "clean_price": 58.12,
+      "accrued": 0.303804,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.563097,
+      "btp_net_index": 98.70991,
+      "xeon_index": 104.121417
+    },
+    {
+      "date": "2026-04-21",
+      "clean_price": 57.97,
+      "accrued": 0.309647,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.334272,
+      "btp_net_index": 98.481085,
+      "xeon_index": 104.133303
+    },
+    {
+      "date": "2026-04-22",
+      "clean_price": 58.16,
+      "accrued": 0.315489,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.645138,
+      "btp_net_index": 98.79195,
+      "xeon_index": 104.128405
+    },
+    {
+      "date": "2026-04-23",
+      "clean_price": 58.07,
+      "accrued": 0.333016,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.5301,
+      "btp_net_index": 98.676912,
+      "xeon_index": 104.162677
+    },
+    {
+      "date": "2026-04-24",
+      "clean_price": 58.01,
+      "accrued": 0.338859,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.444134,
+      "btp_net_index": 98.590947,
+      "xeon_index": 104.179449
+    },
+    {
+      "date": "2026-04-27",
+      "clean_price": 57.62,
+      "accrued": 0.344701,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 98.834351,
+      "btp_net_index": 97.981163,
+      "xeon_index": 104.180154
+    },
+    {
+      "date": "2026-04-28",
+      "clean_price": 57.47,
+      "accrued": 0.350543,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 98.605526,
+      "btp_net_index": 97.752338,
+      "xeon_index": 104.187847
+    },
+    {
+      "date": "2026-04-29",
+      "clean_price": 57.33,
+      "accrued": 0.356386,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 98.392574,
+      "btp_net_index": 97.539387,
+      "xeon_index": 104.182949
+    },
+    {
+      "date": "2026-04-30",
+      "clean_price": 57.82,
+      "accrued": 0.373913,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.198185,
+      "btp_net_index": 98.344997,
+      "xeon_index": 104.206028
+    },
+    {
+      "date": "2026-05-04",
+      "clean_price": 57.3,
+      "accrued": 0.385598,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 98.391323,
+      "btp_net_index": 97.538136,
+      "xeon_index": 104.216516
+    },
+    {
+      "date": "2026-05-05",
+      "clean_price": 57.57,
+      "accrued": 0.39144,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 98.829175,
+      "btp_net_index": 97.975987,
+      "xeon_index": 104.22071
+    },
+    {
+      "date": "2026-05-06",
+      "clean_price": 58.51,
+      "accrued": 0.397283,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 100.330535,
+      "btp_net_index": 99.477347,
+      "xeon_index": 104.227005
+    },
+    {
+      "date": "2026-05-07",
+      "clean_price": 58.5,
+      "accrued": 0.41481,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 100.342483,
+      "btp_net_index": 99.489295,
+      "xeon_index": 104.233994
+    },
+    {
+      "date": "2026-05-08",
+      "clean_price": 58.61,
+      "accrued": 0.420652,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 100.526362,
+      "btp_net_index": 99.673175,
+      "xeon_index": 104.252175
+    },
+    {
+      "date": "2026-05-11",
+      "clean_price": 58.24,
+      "accrued": 0.426495,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.948326,
+      "btp_net_index": 99.095138,
+      "xeon_index": 104.262664
+    },
+    {
+      "date": "2026-05-12",
+      "clean_price": 57.72,
+      "accrued": 0.432337,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.13219,
+      "btp_net_index": 98.279003,
+      "xeon_index": 104.266164
+    },
+    {
+      "date": "2026-05-13",
+      "clean_price": 57.66,
+      "accrued": 0.438179,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.046224,
+      "btp_net_index": 98.193037,
+      "xeon_index": 104.27455
+    },
+    {
+      "date": "2026-05-14",
+      "clean_price": 58.08,
+      "accrued": 0.455707,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.740722,
+      "btp_net_index": 98.887535,
+      "xeon_index": 104.278754
+    },
+    {
+      "date": "2026-05-15",
+      "clean_price": 57.17,
+      "accrued": 0.461549,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 98.30553,
+      "btp_net_index": 97.452342,
+      "xeon_index": 104.29064
+    },
+    {
+      "date": "2026-05-18",
+      "clean_price": 57.06,
+      "accrued": 0.467391,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 98.140198,
+      "btp_net_index": 97.28701,
+      "xeon_index": 104.303923
+    },
+    {
+      "date": "2026-05-19",
+      "clean_price": 56.9,
+      "accrued": 0.473234,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 97.8955,
+      "btp_net_index": 97.042312,
+      "xeon_index": 104.296231
+    },
+    {
+      "date": "2026-05-20",
+      "clean_price": 57.75,
+      "accrued": 0.479076,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.254,
+      "btp_net_index": 98.400813,
+      "xeon_index": 104.313014
+    },
+    {
+      "date": "2026-05-21",
+      "clean_price": 57.75,
+      "accrued": 0.496603,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.281821,
+      "btp_net_index": 98.428634,
+      "xeon_index": 104.310219
+    },
+    {
+      "date": "2026-05-22",
+      "clean_price": 58.27,
+      "accrued": 0.502446,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 100.116505,
+      "btp_net_index": 99.263317,
+      "xeon_index": 104.327002
+    },
+    {
+      "date": "2026-05-25",
+      "clean_price": 59.2,
+      "accrued": 0.508288,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 101.601991,
+      "btp_net_index": 100.748804,
+      "xeon_index": 104.327696
+    },
+    {
+      "date": "2026-05-26",
+      "clean_price": 58.9,
+      "accrued": 0.51413,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 101.135067,
+      "btp_net_index": 100.28188,
+      "xeon_index": 104.34448
+    },
+    {
+      "date": "2026-05-27",
+      "clean_price": 58.87,
+      "accrued": 0.519973,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 101.096721,
+      "btp_net_index": 100.243534,
+      "xeon_index": 104.339582
+    },
+    {
+      "date": "2026-05-28",
+      "clean_price": 58.99,
+      "accrued": 0.5375,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 101.315022,
+      "btp_net_index": 100.461834,
+      "xeon_index": 104.350071
+    },
+    {
+      "date": "2026-05-29",
+      "clean_price": 59.3,
+      "accrued": 0.543342,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 101.816366,
+      "btp_net_index": 100.963179,
+      "xeon_index": 104.366161
+    },
+    {
+      "date": "2026-06-01",
+      "clean_price": 58.79,
+      "accrued": 0.549185,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 101.016104,
+      "btp_net_index": 100.162917,
+      "xeon_index": 104.371048
+    },
+    {
+      "date": "2026-06-02",
+      "clean_price": 59.27,
+      "accrued": 0.555027,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 101.787294,
+      "btp_net_index": 100.934107,
+      "xeon_index": 104.373149
+    },
+    {
+      "date": "2026-06-03",
+      "clean_price": 58.62,
+      "accrued": 0.56087,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 100.764806,
+      "btp_net_index": 99.911619,
+      "xeon_index": 104.386434
+    },
+    {
+      "date": "2026-06-04",
+      "clean_price": 58.55,
+      "accrued": 0.578397,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 100.681515,
+      "btp_net_index": 99.828327,
+      "xeon_index": 104.379445
+    },
+    {
+      "date": "2026-06-05",
+      "clean_price": 58.48,
+      "accrued": 0.584239,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 100.579676,
+      "btp_net_index": 99.726488,
+      "xeon_index": 104.406013
+    },
+    {
+      "date": "2026-06-08",
+      "clean_price": 58.11,
+      "accrued": 0.590082,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 100.001639,
+      "btp_net_index": 99.148452,
+      "xeon_index": 104.417205
+    },
+    {
+      "date": "2026-06-09",
+      "clean_price": 57.82,
+      "accrued": 0.595924,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.550588,
+      "btp_net_index": 98.697401,
+      "xeon_index": 104.421399
+    },
+    {
+      "date": "2026-06-10",
+      "clean_price": 57.93,
+      "accrued": 0.601766,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.734468,
+      "btp_net_index": 98.881281,
+      "xeon_index": 104.424898
+    },
+    {
+      "date": "2026-06-11",
+      "clean_price": 58.22,
+      "accrued": 0.619293,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 100.222614,
+      "btp_net_index": 99.369426,
+      "xeon_index": 104.433989
+    },
+    {
+      "date": "2026-06-12",
+      "clean_price": 58.56,
+      "accrued": 0.625136,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 100.771578,
+      "btp_net_index": 99.918391,
+      "xeon_index": 104.444477
+    },
+    {
+      "date": "2026-06-15",
+      "clean_price": 58.86,
+      "accrued": 0.630978,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 101.25705,
+      "btp_net_index": 100.403862,
+      "xeon_index": 104.446568
+    },
+    {
+      "date": "2026-06-16",
+      "clean_price": 59.18,
+      "accrued": 0.636821,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 101.774268,
+      "btp_net_index": 100.92108,
+      "xeon_index": 104.447272
+    },
+    {
+      "date": "2026-06-17",
+      "clean_price": 59.64,
+      "accrued": 0.642663,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 102.513711,
+      "btp_net_index": 101.660524,
+      "xeon_index": 104.44517
+    },
+    {
+      "date": "2026-06-18",
+      "clean_price": 59.82,
+      "accrued": 0.66019,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 102.827251,
+      "btp_net_index": 101.974064,
+      "xeon_index": 104.464056
+    },
+    {
+      "date": "2026-06-19",
+      "clean_price": 59.08,
+      "accrued": 0.666033,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 101.661904,
+      "btp_net_index": 100.808716,
+      "xeon_index": 104.492022
+    },
+    {
+      "date": "2026-06-22",
+      "clean_price": 59.32,
+      "accrued": 0.671875,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 102.052136,
+      "btp_net_index": 101.198948,
+      "xeon_index": 104.496215
+    },
+    {
+      "date": "2026-06-23",
+      "clean_price": 59.37,
+      "accrued": 0.677717,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 102.140776,
+      "btp_net_index": 101.287588,
+      "xeon_index": 104.481533
+    },
+    {
+      "date": "2026-06-24",
+      "clean_price": 59.82,
+      "accrued": 0.68356,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 102.864346,
+      "btp_net_index": 102.011159,
+      "xeon_index": 104.483635
+    },
+    {
+      "date": "2026-06-25",
+      "clean_price": 59.7,
+      "accrued": 0.701087,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 102.701688,
+      "btp_net_index": 101.848501,
+      "xeon_index": 104.496919
+    },
+    {
+      "date": "2026-06-26",
+      "clean_price": 59.62,
+      "accrued": 0.706929,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 102.583976,
+      "btp_net_index": 101.730789,
+      "xeon_index": 104.525589
+    },
+    {
+      "date": "2026-06-29",
+      "clean_price": 59.63,
+      "accrued": 0.712772,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 102.609123,
+      "btp_net_index": 101.755936,
+      "xeon_index": 104.538873
+    },
+    {
+      "date": "2026-06-30",
+      "clean_price": 59.79,
+      "accrued": 0.718614,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 102.872369,
+      "btp_net_index": 102.019182,
+      "xeon_index": 104.550759
+    },
+    {
+      "date": "2026-07-01",
+      "clean_price": 59.3,
+      "accrued": 0.724457,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 102.103853,
+      "btp_net_index": 101.250666,
+      "xeon_index": 104.557054
+    },
+    {
+      "date": "2026-07-02",
+      "clean_price": 59.05,
+      "accrued": 0.741984,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 101.734843,
+      "btp_net_index": 100.881656,
+      "xeon_index": 104.564748
+    },
+    {
+      "date": "2026-07-03",
+      "clean_price": 58.99,
+      "accrued": 0.747826,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 101.648878,
+      "btp_net_index": 100.79569,
+      "xeon_index": 104.581531
+    },
+    {
+      "date": "2026-07-06",
+      "clean_price": 58.95,
+      "accrued": 0.753668,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 101.594658,
+      "btp_net_index": 100.741471,
+      "xeon_index": 104.586418
+    },
+    {
+      "date": "2026-07-07",
+      "clean_price": 58.41,
+      "accrued": 0.759511,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 100.746776,
+      "btp_net_index": 99.893589,
+      "xeon_index": 104.594815
+    },
+    {
+      "date": "2026-07-08",
+      "clean_price": 57.4,
+      "accrued": 0.765353,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.152851,
+      "btp_net_index": 98.299664,
+      "xeon_index": 104.587122
+    },
+    {
+      "date": "2026-07-09",
+      "clean_price": 57.56,
+      "accrued": 0.78288,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.434645,
+      "btp_net_index": 98.581457,
+      "xeon_index": 104.599713
+    },
+    {
+      "date": "2026-07-10",
+      "clean_price": 57.98,
+      "accrued": 0.788723,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 100.110595,
+      "btp_net_index": 99.257408,
+      "xeon_index": 104.612996
+    },
+    {
+      "date": "2026-07-13",
+      "clean_price": 57.7,
+      "accrued": 0.794565,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.675418,
+      "btp_net_index": 98.82223,
+      "xeon_index": 104.621382
+    },
+    {
+      "date": "2026-07-14",
+      "clean_price": 57.78,
+      "accrued": 0.800408,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.811678,
+      "btp_net_index": 98.95849,
+      "xeon_index": 104.63537
+    },
+    {
+      "date": "2026-07-15",
+      "clean_price": 57.39,
+      "accrued": 0.80625,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.201894,
+      "btp_net_index": 98.348707,
+      "xeon_index": 104.646563
+    },
+    {
+      "date": "2026-07-16",
+      "clean_price": 56.99,
+      "accrued": 0.823777,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 98.594786,
+      "btp_net_index": 97.741598,
+      "xeon_index": 104.645155
+    },
+    {
+      "date": "2026-07-17",
+      "clean_price": 57.2,
+      "accrued": 0.82962,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 98.937398,
+      "btp_net_index": 98.08421,
+      "xeon_index": 104.659847
+    },
+    {
+      "date": "2026-07-20",
+      "clean_price": 56.82,
+      "accrued": 0.835462,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 98.343488,
+      "btp_net_index": 97.4903,
+      "xeon_index": 104.671733
+    },
+    {
+      "date": "2026-07-21",
+      "clean_price": 56.56,
+      "accrued": 0.841304,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 97.940057,
+      "btp_net_index": 97.086869,
+      "xeon_index": 104.676631
+    },
+    {
+      "date": "2026-07-22",
+      "clean_price": 56.6,
+      "accrued": 0.847147,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 98.012824,
+      "btp_net_index": 97.159636,
+      "xeon_index": 104.682916
+    },
+    {
+      "date": "2026-07-23",
+      "clean_price": 56.2,
+      "accrued": 0.864674,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 97.405715,
+      "btp_net_index": 96.552527,
+      "xeon_index": 104.694812
+    },
+    {
+      "date": "2026-07-24",
+      "clean_price": 56.7,
+      "accrued": 0.870516,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 98.208651,
+      "btp_net_index": 97.355464,
+      "xeon_index": 104.703199
+    },
+    {
+      "date": "2026-07-27",
+      "clean_price": 57.22,
+      "accrued": 0.876359,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.043334,
+      "btp_net_index": 98.190147,
+      "xeon_index": 104.701801
+    },
+    {
+      "date": "2026-07-28",
+      "clean_price": 57.53,
+      "accrued": 0.882201,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.544679,
+      "btp_net_index": 98.691492,
+      "xeon_index": 104.720676
+    },
+    {
+      "date": "2026-07-29",
+      "clean_price": 57.1,
+      "accrued": 0.888043,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 98.871403,
+      "btp_net_index": 98.018215,
+      "xeon_index": 104.727675
+    },
+    {
+      "date": "2026-07-30",
+      "clean_price": 56.46,
+      "accrued": 0.905571,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 97.883336,
+      "btp_net_index": 97.030148,
+      "xeon_index": 104.736062
+    },
+    {
+      "date": "2026-07-31",
+      "clean_price": 56.2,
+      "accrued": 0.911413,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 97.479905,
+      "btp_net_index": 96.626718,
+      "xeon_index": 104.736766
+    },
+    {
+      "date": "2026-08-03",
+      "clean_price": 56.82,
+      "accrued": 0.917255,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 98.473321,
+      "btp_net_index": 97.620133,
+      "xeon_index": 104.757038
+    },
+    {
+      "date": "2026-08-04",
+      "clean_price": 57.32,
+      "accrued": 0.923098,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.276257,
+      "btp_net_index": 98.42307,
+      "xeon_index": 104.764731
+    },
+    {
+      "date": "2026-08-05",
+      "clean_price": 57.41,
+      "accrued": 0.92894,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 99.42839,
+      "btp_net_index": 98.575203,
+      "xeon_index": 104.773823
+    },
+    {
+      "date": "2026-08-06",
+      "clean_price": 57.12,
+      "accrued": 0.946467,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 98.995887,
+      "btp_net_index": 98.1427,
+      "xeon_index": 104.777322
+    },
+    {
+      "date": "2026-08-07",
+      "clean_price": 57.07,
+      "accrued": 0.95231,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 98.925795,
+      "btp_net_index": 98.072607,
+      "xeon_index": 104.790606
+    },
+    {
+      "date": "2026-08-10",
+      "clean_price": 56.6,
+      "accrued": 0.958152,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 98.189025,
+      "btp_net_index": 97.335838,
+      "xeon_index": 104.782219
+    },
+    {
+      "date": "2026-08-11",
+      "clean_price": 56.83,
+      "accrued": 0.963995,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 98.563384,
+      "btp_net_index": 97.710197,
+      "xeon_index": 104.790606
+    },
+    {
+      "date": "2026-08-12",
+      "clean_price": 56.84,
+      "accrued": 0.969837,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 98.588531,
+      "btp_net_index": 97.735344,
+      "xeon_index": 104.798299
+    },
+    {
+      "date": "2026-08-13",
+      "clean_price": 57.04,
+      "accrued": 0.987364,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 98.933818,
+      "btp_net_index": 98.08063,
+      "xeon_index": 104.820673
+    },
+    {
+      "date": "2026-08-14",
+      "clean_price": 56.2,
+      "accrued": 0.993207,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 97.609738,
+      "btp_net_index": 96.75655,
+      "xeon_index": 104.833957
+    },
+    {
+      "date": "2026-08-17",
+      "clean_price": 55.75,
+      "accrued": 0.999049,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 96.904715,
+      "btp_net_index": 96.051528,
+      "xeon_index": 104.836059
+    },
+    {
+      "date": "2026-08-18",
+      "clean_price": 55.36,
+      "accrued": 1.004891,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 96.294932,
+      "btp_net_index": 95.441745,
+      "xeon_index": 104.847945
+    },
+    {
+      "date": "2026-08-19",
+      "clean_price": 55.55,
+      "accrued": 1.010734,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 96.605798,
+      "btp_net_index": 95.75261,
+      "xeon_index": 104.837457
+    },
+    {
+      "date": "2026-08-20",
+      "clean_price": 55.52,
+      "accrued": 1.028261,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 96.585999,
+      "btp_net_index": 95.732812,
+      "xeon_index": 104.874513
+    },
+    {
+      "date": "2026-08-21",
+      "clean_price": 55.4,
+      "accrued": 1.034103,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 96.404794,
+      "btp_net_index": 95.551606,
+      "xeon_index": 104.881512
+    },
+    {
+      "date": "2026-08-24",
+      "clean_price": 55.45,
+      "accrued": 1.039946,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 96.493434,
+      "btp_net_index": 95.640246,
+      "xeon_index": 104.878013
+    },
+    {
+      "date": "2026-08-25",
+      "clean_price": 55.92,
+      "accrued": 1.045788,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 97.248751,
+      "btp_net_index": 96.395563,
+      "xeon_index": 104.885002
+    },
+    {
+      "date": "2026-08-26",
+      "clean_price": 55.9,
+      "accrued": 1.05163,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 97.226278,
+      "btp_net_index": 96.373091,
+      "xeon_index": 104.88291
+    },
+    {
+      "date": "2026-08-27",
+      "clean_price": 55.67,
+      "accrued": 1.069158,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 96.889014,
+      "btp_net_index": 96.035827,
+      "xeon_index": 104.898989
+    },
+    {
+      "date": "2026-08-28",
+      "clean_price": 55.74,
+      "accrued": 0.0,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 95.303026,
+      "btp_net_index": 94.449839,
+      "xeon_index": 104.916467
+    },
+    {
+      "date": "2026-08-31",
+      "clean_price": 55.23,
+      "accrued": 0.005939,
+      "gross_coupons": 4.3,
+      "net_coupons": 3.7625,
+      "btp_gross_index": 94.502918,
+      "btp_net_index": 93.64973,
+      "xeon_index": 104.921364
+    },
+    {
+      "date": "2026-09-01",
+      "clean_price": 55.07,
+      "accrued": 0.011878,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 95.964748,
+      "btp_net_index": 94.898264,
+      "xeon_index": 104.916467
+    },
+    {
+      "date": "2026-09-02",
+      "clean_price": 54.85,
+      "accrued": 0.017818,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 95.624964,
+      "btp_net_index": 94.558479,
+      "xeon_index": 104.937454
+    },
+    {
+      "date": "2026-09-03",
+      "clean_price": 55.17,
+      "accrued": 0.035635,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 96.16119,
+      "btp_net_index": 95.094706,
+      "xeon_index": 104.954931
+    },
+    {
+      "date": "2026-09-04",
+      "clean_price": 55.25,
+      "accrued": 0.041575,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 96.297604,
+      "btp_net_index": 95.23112,
+      "xeon_index": 104.96542
+    },
+    {
+      "date": "2026-09-07",
+      "clean_price": 54.69,
+      "accrued": 0.047514,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 95.418129,
+      "btp_net_index": 94.351645,
+      "xeon_index": 104.969613
+    },
+    {
+      "date": "2026-09-08",
+      "clean_price": 55.01,
+      "accrued": 0.053453,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 95.935501,
+      "btp_net_index": 94.869016,
+      "xeon_index": 104.982897
+    },
+    {
+      "date": "2026-09-09",
+      "clean_price": 54.1,
+      "accrued": 0.059392,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 94.500462,
+      "btp_net_index": 93.433978,
+      "xeon_index": 104.993386
+    },
+    {
+      "date": "2026-09-10",
+      "clean_price": 53.53,
+      "accrued": 0.07721,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 93.623969,
+      "btp_net_index": 92.557485,
+      "xeon_index": 104.998283
+    },
+    {
+      "date": "2026-09-11",
+      "clean_price": 53.88,
+      "accrued": 0.083149,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 94.18896,
+      "btp_net_index": 93.122476,
+      "xeon_index": 105.017169
+    },
+    {
+      "date": "2026-09-14",
+      "clean_price": 54.01,
+      "accrued": 0.089088,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 94.40474,
+      "btp_net_index": 93.338256,
+      "xeon_index": 105.005282
+    },
+    {
+      "date": "2026-09-15",
+      "clean_price": 53.35,
+      "accrued": 0.095028,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 93.366533,
+      "btp_net_index": 92.300048,
+      "xeon_index": 105.024861
+    },
+    {
+      "date": "2026-09-16",
+      "clean_price": 53.7,
+      "accrued": 0.100967,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 93.931524,
+      "btp_net_index": 92.86504,
+      "xeon_index": 105.028351
+    },
+    {
+      "date": "2026-09-17",
+      "clean_price": 54.08,
+      "accrued": 0.118785,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 94.56299,
+      "btp_net_index": 93.496506,
+      "xeon_index": 105.042338
+    },
+    {
+      "date": "2026-09-18",
+      "clean_price": 53.6,
+      "accrued": 0.124724,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 93.810502,
+      "btp_net_index": 92.744017,
+      "xeon_index": 105.046532
+    },
+    {
+      "date": "2026-09-21",
+      "clean_price": 54.5,
+      "accrued": 0.130663,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 95.248522,
+      "btp_net_index": 94.182038,
+      "xeon_index": 105.056326
+    },
+    {
+      "date": "2026-09-22",
+      "clean_price": 54.35,
+      "accrued": 0.136602,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 95.019851,
+      "btp_net_index": 93.953366,
+      "xeon_index": 105.064713
+    },
+    {
+      "date": "2026-09-23",
+      "clean_price": 53.32,
+      "accrued": 0.142541,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 93.394333,
+      "btp_net_index": 92.327848,
+      "xeon_index": 105.075906
+    },
+    {
+      "date": "2026-09-24",
+      "clean_price": 53.22,
+      "accrued": 0.160359,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 93.263883,
+      "btp_net_index": 92.197398,
+      "xeon_index": 105.087792
+    },
+    {
+      "date": "2026-09-25",
+      "clean_price": 53.12,
+      "accrued": 0.166298,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 93.114578,
+      "btp_net_index": 92.048093,
+      "xeon_index": 105.115758
+    },
+    {
+      "date": "2026-09-28",
+      "clean_price": 52.57,
+      "accrued": 0.172238,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 92.250976,
+      "btp_net_index": 91.184492,
+      "xeon_index": 105.119257
+    },
+    {
+      "date": "2026-09-29",
+      "clean_price": 52.01,
+      "accrued": 0.178177,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 91.371501,
+      "btp_net_index": 90.305017,
+      "xeon_index": 105.133245
+    },
+    {
+      "date": "2026-09-30",
+      "clean_price": 52.08,
+      "accrued": 0.184116,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 91.492042,
+      "btp_net_index": 90.425557,
+      "xeon_index": 105.141632
+    },
+    {
+      "date": "2026-10-01",
+      "clean_price": 51.51,
+      "accrued": 0.201934,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 90.615548,
+      "btp_net_index": 89.549064,
+      "xeon_index": 105.147223
+    },
+    {
+      "date": "2026-10-02",
+      "clean_price": 53.1,
+      "accrued": 0.207873,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 93.148824,
+      "btp_net_index": 92.082339,
+      "xeon_index": 105.158416
+    },
+    {
+      "date": "2026-10-05",
+      "clean_price": 52.52,
+      "accrued": 0.213812,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 92.237602,
+      "btp_net_index": 91.171118,
+      "xeon_index": 105.1682
+    },
+    {
+      "date": "2026-10-06",
+      "clean_price": 53.11,
+      "accrued": 0.219751,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 93.183552,
+      "btp_net_index": 92.117067,
+      "xeon_index": 105.167506
+    },
+    {
+      "date": "2026-10-07",
+      "clean_price": 52.25,
+      "accrued": 0.225691,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 91.827879,
+      "btp_net_index": 90.761395,
+      "xeon_index": 105.196869
+    },
+    {
+      "date": "2026-10-08",
+      "clean_price": 52.56,
+      "accrued": 0.243508,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 92.348233,
+      "btp_net_index": 91.281748,
+      "xeon_index": 105.187779
+    },
+    {
+      "date": "2026-10-09",
+      "clean_price": 52.88,
+      "accrued": 0.249448,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 92.865604,
+      "btp_net_index": 91.79912,
+      "xeon_index": 105.215051
+    },
+    {
+      "date": "2026-10-12",
+      "clean_price": 52.96,
+      "accrued": 0.255387,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 93.002018,
+      "btp_net_index": 91.935534,
+      "xeon_index": 105.228334
+    },
+    {
+      "date": "2026-10-13",
+      "clean_price": 53.27,
+      "accrued": 0.261326,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 93.503516,
+      "btp_net_index": 92.437032,
+      "xeon_index": 105.22205
+    },
+    {
+      "date": "2026-10-14",
+      "clean_price": 52.87,
+      "accrued": 0.267265,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 92.878014,
+      "btp_net_index": 91.811529,
+      "xeon_index": 105.243721
+    },
+    {
+      "date": "2026-10-15",
+      "clean_price": 53.58,
+      "accrued": 0.285083,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 94.033297,
+      "btp_net_index": 92.966813,
+      "xeon_index": 105.240925
+    },
+    {
+      "date": "2026-10-16",
+      "clean_price": 53.18,
+      "accrued": 0.291022,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 93.407794,
+      "btp_net_index": 92.34131,
+      "xeon_index": 105.255607
+    },
+    {
+      "date": "2026-10-19",
+      "clean_price": 52.63,
+      "accrued": 0.296961,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 92.544193,
+      "btp_net_index": 91.477709,
+      "xeon_index": 105.259107
+    },
+    {
+      "date": "2026-10-20",
+      "clean_price": 53.17,
+      "accrued": 0.302901,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 93.410776,
+      "btp_net_index": 92.344292,
+      "xeon_index": 105.259811
+    },
+    {
+      "date": "2026-10-21",
+      "clean_price": 52.98,
+      "accrued": 0.30884,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 93.118612,
+      "btp_net_index": 92.052127,
+      "xeon_index": 105.256311
+    },
+    {
+      "date": "2026-10-22",
+      "clean_price": 53.04,
+      "accrued": 0.326657,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 93.242134,
+      "btp_net_index": 92.175649,
+      "xeon_index": 105.282186
+    },
+    {
+      "date": "2026-10-23",
+      "clean_price": 53.24,
+      "accrued": 0.332597,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 93.569026,
+      "btp_net_index": 92.502542,
+      "xeon_index": 105.303162
+    },
+    {
+      "date": "2026-10-26",
+      "clean_price": 53.86,
+      "accrued": 0.338536,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 94.562596,
+      "btp_net_index": 93.496111,
+      "xeon_index": 105.305958
+    },
+    {
+      "date": "2026-10-27",
+      "clean_price": 53.81,
+      "accrued": 0.344475,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 94.492657,
+      "btp_net_index": 93.426173,
+      "xeon_index": 105.322037
+    },
+    {
+      "date": "2026-10-28",
+      "clean_price": 53.78,
+      "accrued": 0.350414,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 94.454465,
+      "btp_net_index": 93.38798,
+      "xeon_index": 105.334627
+    },
+    {
+      "date": "2026-10-29",
+      "clean_price": 53.73,
+      "accrued": 0.368232,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 94.403381,
+      "btp_net_index": 93.336896,
+      "xeon_index": 105.336025
+    },
+    {
+      "date": "2026-10-30",
+      "clean_price": 53.8,
+      "accrued": 0.374171,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 94.523921,
+      "btp_net_index": 93.457437,
+      "xeon_index": 105.3584
+    },
+    {
+      "date": "2026-11-02",
+      "clean_price": 54.43,
+      "accrued": 0.38011,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 95.533364,
+      "btp_net_index": 94.466879,
+      "xeon_index": 105.351411
+    },
+    {
+      "date": "2026-11-03",
+      "clean_price": 54.11,
+      "accrued": 0.38605,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 95.034847,
+      "btp_net_index": 93.968363,
+      "xeon_index": 105.360502
+    },
+    {
+      "date": "2026-11-04",
+      "clean_price": 54.92,
+      "accrued": 0.391989,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 96.330008,
+      "btp_net_index": 95.263524,
+      "xeon_index": 105.375183
+    },
+    {
+      "date": "2026-11-05",
+      "clean_price": 54.94,
+      "accrued": 0.409807,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 96.390037,
+      "btp_net_index": 95.323553,
+      "xeon_index": 105.381479
+    },
+    {
+      "date": "2026-11-06",
+      "clean_price": 55.1,
+      "accrued": 0.415746,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 96.653437,
+      "btp_net_index": 95.586952,
+      "xeon_index": 105.373785
+    },
+    {
+      "date": "2026-11-09",
+      "clean_price": 55.33,
+      "accrued": 0.421685,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 97.027949,
+      "btp_net_index": 95.961465,
+      "xeon_index": 105.39266
+    },
+    {
+      "date": "2026-11-10",
+      "clean_price": 55.23,
+      "accrued": 0.427624,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 96.878644,
+      "btp_net_index": 95.81216,
+      "xeon_index": 105.403853
+    },
+    {
+      "date": "2026-11-11",
+      "clean_price": 55.22,
+      "accrued": 0.433564,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 96.872198,
+      "btp_net_index": 95.805714,
+      "xeon_index": 105.405251
+    },
+    {
+      "date": "2026-11-12",
+      "clean_price": 55.0,
+      "accrued": 0.451381,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 96.551269,
+      "btp_net_index": 95.484785,
+      "xeon_index": 105.431125
+    },
+    {
+      "date": "2026-11-13",
+      "clean_price": 54.85,
+      "accrued": 0.45732,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 96.322598,
+      "btp_net_index": 95.256113,
+      "xeon_index": 105.443011
+    },
+    {
+      "date": "2026-11-16",
+      "clean_price": 54.6,
+      "accrued": 0.46326,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 95.935194,
+      "btp_net_index": 94.868709,
+      "xeon_index": 105.447205
+    },
+    {
+      "date": "2026-11-17",
+      "clean_price": 54.53,
+      "accrued": 0.469199,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 95.833509,
+      "btp_net_index": 94.767024,
+      "xeon_index": 105.451398
+    },
+    {
+      "date": "2026-11-18",
+      "clean_price": 54.55,
+      "accrued": 0.475138,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 95.874682,
+      "btp_net_index": 94.808198,
+      "xeon_index": 105.457
+    },
+    {
+      "date": "2026-11-19",
+      "clean_price": 54.04,
+      "accrued": 0.492956,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 95.093429,
+      "btp_net_index": 94.026945,
+      "xeon_index": 105.486363
+    },
+    {
+      "date": "2026-11-20",
+      "clean_price": 54.5,
+      "accrued": 0.498895,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 95.833026,
+      "btp_net_index": 94.766542,
+      "xeon_index": 105.482874
+    },
+    {
+      "date": "2026-11-23",
+      "clean_price": 54.89,
+      "accrued": 0.504834,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 96.461511,
+      "btp_net_index": 95.395026,
+      "xeon_index": 105.499647
+    },
+    {
+      "date": "2026-11-24",
+      "clean_price": 54.8,
+      "accrued": 0.510773,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 96.328079,
+      "btp_net_index": 95.261594,
+      "xeon_index": 105.503147
+    },
+    {
+      "date": "2026-11-25",
+      "clean_price": 54.81,
+      "accrued": 0.516713,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 96.35338,
+      "btp_net_index": 95.286895,
+      "xeon_index": 105.506646
+    },
+    {
+      "date": "2026-11-26",
+      "clean_price": 54.81,
+      "accrued": 0.53453,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 96.381662,
+      "btp_net_index": 95.315178,
+      "xeon_index": 105.536714
+    },
+    {
+      "date": "2026-11-27",
+      "clean_price": 54.75,
+      "accrued": 0.54047,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 96.29585,
+      "btp_net_index": 95.229366,
+      "xeon_index": 105.554191
+    },
+    {
+      "date": "2026-11-30",
+      "clean_price": 54.81,
+      "accrued": 0.546409,
+      "gross_coupons": 5.375,
+      "net_coupons": 4.703125,
+      "btp_gross_index": 96.400517,
+      "btp_net_index": 95.334033,
+      "xeon_index": 105.573076
+    }
+  ],
+  "limitations": [
+    "Investing CSV does not declare clean/dirty basis; clean-price interpretation is an explicit assumption, supported but not conclusively proven by the 27/11/2026 MOT cross-check.",
+    "ACT/ACT accrued interest uses trade date + 2 business days for settlement, with weekends but not Italian market holidays in the settlement-day calculation.",
+    "Purchase price 62 and purchase date 15/08/2024 are user-supplied/previously agreed assumptions; actual contract and settlement statement may differ.",
+    "Coupons are accumulated as cash, not reinvested. Net series taxes coupons at 12.5% only; tax on capital gains/losses and offsetting are not modelled.",
+    "XEON uses Yahoo Finance auto_adjust=True adjusted prices as a total-return proxy, not a separately audited NAV total-return index."
+  ]
+}
