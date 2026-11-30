@@ -338,7 +338,12 @@
         "redemption": 100,
         "market": "MOT Borsa Italiana",
         "score_group": "ITALIAN_LONG_DURATION_SOVEREIGN",
-        "note": "Feed Yahoo da verificare; prezzo secco. Cedole da integrare separatamente per il rendimento totale."
+        "note": "Obbligazione singola: esclusa dai ranking ETF e dal motore di selezione. Prezzo secco; rendimento totale include cedole e rateo.",
+        "purchase_date": "2024-08-15",
+        "purchase_clean_price": 62,
+        "purchase_price_basis": "clean",
+        "portfolio_role": "personal_holding",
+        "market_data_source": "Borsa Italiana MOT"
       }
     ]
   },
