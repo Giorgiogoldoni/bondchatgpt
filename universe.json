@@ -1,7 +1,7 @@
 {
   "as_of": null,
   "stage": "candidate_universe",
-  "note": "Working list only. Validate instrument identity, listing, currency, duration and availability before signals.",
+  "note": "AT1/CoCo ETF share classes added: USD AT1 Acc/Dist and EUR-hedged Dist; EUR-denominated AT1 Acc/Dist. These classes represent different indices/currency exposure and are individually included, subject to Yahoo-feed verification.",
   "categories": {
     "cash": [
       {
@@ -248,6 +248,63 @@
         "source_listing": "Xetra",
         "ter": 0.6,
         "note": "Ticker Xetra STUS; ticker .DE per data feed mapping"
+      }
+    ],
+    "at1_coco": [
+      {
+        "ticker": "AT1.MI",
+        "name": "Invesco USD AT1 CoCo Bond UCITS ETF Acc",
+        "isin": "IE00BFZPF322",
+        "currency": "EUR",
+        "fund_currency": "USD",
+        "share_class": "Accumulating",
+        "hedged": false,
+        "source_listing": "Borsa Italiana",
+        "ter": 0.39
+      },
+      {
+        "ticker": "AT1D.MI",
+        "name": "Invesco USD AT1 CoCo Bond UCITS ETF Dist",
+        "isin": "IE00BG0TQB18",
+        "currency": "EUR",
+        "fund_currency": "USD",
+        "share_class": "Distributing",
+        "hedged": false,
+        "source_listing": "Borsa Italiana",
+        "ter": 0.39
+      },
+      {
+        "ticker": "XAT1.MI",
+        "name": "Invesco USD AT1 CoCo Bond UCITS ETF EUR Hedged Dist",
+        "isin": "IE00BFZPF439",
+        "currency": "EUR",
+        "fund_currency": "USD",
+        "share_class": "Distributing",
+        "hedged": true,
+        "source_listing": "Borsa Italiana",
+        "ter": 0.39
+      },
+      {
+        "ticker": "EATA.MI",
+        "name": "Invesco EUR AT1 CoCo Bond UCITS ETF Acc",
+        "isin": "IE000FG3UNB8",
+        "currency": "EUR",
+        "fund_currency": "EUR",
+        "share_class": "Accumulating",
+        "hedged": false,
+        "source_listing": "Borsa Italiana",
+        "ter": 0.39
+      },
+      {
+        "ticker": "EAT1.MI",
+        "name": "Invesco EUR AT1 CoCo Bond UCITS ETF Dist",
+        "isin": "IE000VVC8KW9",
+        "currency": "EUR",
+        "fund_currency": "EUR",
+        "share_class": "Distributing",
+        "hedged": false,
+        "source_listing": "Borsa Italiana",
+        "ter": 0.39
       }
     ]
   },
