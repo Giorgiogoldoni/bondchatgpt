@@ -153,9 +153,11 @@ def run_rotation_oos(train_years=3,test_years=2):
     combined=pd.Series({pd.Timestamp(x["date"]):x["return"] for x in all_monthly})
     return {"metrics":metrics(combined),"blocks":blocks,"method":"Expanding-window training, hyperparameter selection on past data only; test periods are non-overlapping and parameter choices frozen within each test block."}
 
-def run_dual(target_vol):
+def run_dual(target_vol,start_date=START,end_date=None):
     held={CASH:1.0}; equity=peak=1.0; daily=[]; history=[]
+    start_date=pd.Timestamp(start_date); end_date=pd.Timestamp(end_date) if end_date is not None else px.index[-1]
     for i,d in enumerate(px.index):
+        if d<start_date or d>end_date:continue
         if i:
             r=sum(w*returns.loc[d,t] for t,w in held.items() if t in returns.columns)
             equity*=1+float(r); peak=max(peak,equity); daily.append((d,float(r)))
@@ -316,6 +318,58 @@ sensitivity["4 ETF prioritari + Top 3 complementari"]={"metrics":forced_metrics,
 dual4,h4=run_dual(0.04)
 dual6,h6=run_dual(0.06)
 
+# Dual Momentum walk-forward OOS: select volatility target on prior data only.
+def run_dual_walk_forward():
+    blocks=[];all_daily=[]
+    targets=(0.03,0.04,0.05,0.06,0.08)
+    for test_start_year in (2021,2023,2025):
+        test_end_year=min(2026,test_start_year+1)
+        train_end=pd.Timestamp(f"{test_start_year-1}-12-31")
+        test_start=pd.Timestamp(f"{test_start_year}-01-01")
+        test_end=pd.Timestamp(f"{test_end_year}-12-31")
+        if not any((d>=test_start and d<=test_end) for d in px.index):continue
+        trained=[]
+        for target in targets:
+            m,_=run_dual(target,START,train_end)
+            sh=m.get("sharpe_xeon")
+            trained.append((sh if sh is not None else -999,target,m))
+        trained.sort(key=lambda x:x[0],reverse=True)
+        best=trained[0]
+        oos,history=run_dual(best[1],test_start,test_end)
+        # Reconstruct the daily returns for the frozen target for aggregate metrics.
+        _,_,daily_oos=run_parameter_strategy(3,55,0.45,test_start,test_end) if False else (None,None,None)
+        blocks.append({"train_end":str(train_end.date()),"test_start":str(test_start.date()),"test_end":str(test_end.date()),"selected_target_volatility":best[1],"training_sharpe_xeon":best[0],"training_metrics":best[2],"test_metrics":oos})
+    # Combined OOS metric is time-weighted via each block's equity curve; use daily strategy return reconstruction.
+    # Run a dedicated collector to preserve each block's actual daily returns.
+    combined=[]
+    for b in blocks:
+        target=b["selected_target_volatility"]
+        st=pd.Timestamp(b["test_start"]);en=pd.Timestamp(b["test_end"])
+        held={CASH:1.0}
+        for i,d in enumerate(px.index):
+            if d<st or d>en:continue
+            if i:
+                rr=sum(w*returns.loc[d,t] for t,w in held.items() if t in returns.columns)
+                combined.append((d,float(rr)))
+            if d not in monthends:continue
+            cash_s=valid_series(CASH,d);cash12=momentum(cash_s,252)
+            cand=[]
+            for t in assets:
+                s=valid_series(t,d)
+                if s is None or len(s)<252:continue
+                m12=momentum(s,252);ma=sma(s,200)
+                if m12 is None or ma is None or s.iloc[-1]<=ma or m12<=max(0.0,cash12 or 0.0):continue
+                vol=float(s.pct_change().dropna().tail(63).std(ddof=1)*math.sqrt(252))
+                if np.isfinite(vol) and vol>0:cand.append((t,m12,vol))
+            cand.sort(key=lambda x:x[1],reverse=True)
+            if cand:
+                t,mom,vol=cand[0];expo=min(1.0,target/max(vol,0.01))
+                held={t:expo,CASH:1-expo}
+            else:held={CASH:1.0}
+    return {"metrics":metrics(pd.Series(dict(combined))),"blocks":blocks,"target_vol_candidates":list(targets),"method":"Expanding-window training, choose target volatility by prior-period Sharpe vs XEON only; freeze target for each non-overlapping OOS block."}
+
+dual_walk_forward=run_dual_walk_forward()
+
 # Buy-and-hold references and a monthly equal-weight investable ETF basket.
 bench={}
 for name,t in [("XEON buy & hold",CASH),("EUNA buy & hold","EUNA.DE")]:
@@ -402,6 +456,7 @@ payload={
  "results":strategies,
  "sensitivity_analysis":sensitivity,
  "walk_forward_oos":oos_rotation,
+ "dual_momentum_walk_forward_oos":dual_walk_forward,
  "allocation_latest":h4[-1] if h4 else {},
  "allocation_latest_rotation":breadth_history[-1] if breadth_history else {},
  "portfolio_history":portfolio_history,
