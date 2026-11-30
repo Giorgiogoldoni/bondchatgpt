@@ -5,7 +5,7 @@ from pathlib import Path
 import pandas as pd
 ROOT=Path(__file__).resolve().parents[1]; DATA=ROOT/"data"
 raw=json.loads((DATA/"prices.json").read_text())["prices"]
-series={t:pd.Series({r["date"]:r["close"] for r in rows},dtype=float).sort_index() for t,rows in raw.items()}
+series={t:pd.Series({pd.Timestamp(r["date"]):r["close"] for r in rows},dtype=float).sort_index() for t,rows in raw.items()}
 weekly=pd.DataFrame(series).sort_index().resample("W-FRI").last().dropna(how="all")
 bench=weekly["XEON.DE"]
 payload={"generated_at":json.loads((DATA/"latest.json").read_text()).get("generated_at"),"benchmark":"XEON.DE","method":"Approximate RRG: RS-Ratio=(asset/XEON)/52-week SMA(asset/XEON)*100; RS-Momentum=RS-Ratio/13-week SMA(RS-Ratio)*100; weekly, 12-week tails.","assets":{}}
