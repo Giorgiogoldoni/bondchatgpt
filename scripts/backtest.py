@@ -10,6 +10,7 @@ prices=json.loads((DATA/"prices.json").read_text())["prices"]
 quality=json.loads((DATA/"quality.json").read_text()).get("checks",[])
 universe=json.loads((ROOT/"universe.json").read_text())["categories"]
 groups={x["ticker"]:g for g,items in universe.items() for x in items}
+score_groups={x["ticker"]:x.get("score_group",x["ticker"]) for g,items in universe.items() for x in items}
 fallback={x["ticker"]:x.get("feed_ticker") for x in quality if x.get("fallback_used")}
 excluded=[t for t,f in fallback.items() if str(f).endswith(".L")]
 usable={t:rows for t,rows in prices.items() if t not in excluded}
@@ -41,11 +42,16 @@ def weights_for(d):
  def topn(n):
   top=scored[:n];return {t:1/len(top) for t,_ in top} if top else {cash:1}
  top1=topn(1);top2=topn(2);top3=topn(3)
- composite=score_snapshot(px.loc[:d])
+ composite=score_snapshot(px.loc[:d],score_groups=score_groups)
  score_candidates=[(t,x.get("composite_score")) for t,x in composite.items() if t in avail and x.get("composite_score") is not None and x.get("composite_score")>=60 and x.get("relative_strength_raw",0)>0 and x.get("ma200") is not None and x.get("price",0)>x.get("ma200",0)]
  score_candidates.sort(key=lambda z:z[1],reverse=True)
- score_top1={score_candidates[0][0]:1} if score_candidates else {cash:1}
- score_top3={t:1/len(score_candidates[:3]) for t,_ in score_candidates[:3]} if score_candidates else {cash:1}
+ # Avoid selecting duplicate share classes of the same underlying exposure.
+ unique_score_candidates=[];seen_groups=set()
+ for t,sc in score_candidates:
+  g=score_groups.get(t,t)
+  if g not in seen_groups:unique_score_candidates.append((t,sc));seen_groups.add(g)
+ score_top1={unique_score_candidates[0][0]:1} if unique_score_candidates else {cash:1}
+ score_top3={t:1/len(unique_score_candidates[:3]) for t,_ in unique_score_candidates[:3]} if unique_score_candidates else {cash:1}
  def scale_cash(w,risk):
   if w.get(cash,0)>=.999:return {cash:1}
   out={t:v*risk for t,v in w.items() if t!=cash};out[cash]=1-sum(out.values())
