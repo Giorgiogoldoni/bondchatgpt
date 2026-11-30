@@ -395,7 +395,8 @@ payload={
   "survivorship_warning":"Retrospective test uses today's ETF catalogue; funds launched after 2018 enter only once their own price history and 252-session lookback are available. Current-universe survivorship bias remains."
  },
  "results":strategies,
- "sensitivity_analysis":sensitivity,\n "walk_forward_oos":oos_rotation,\n "walk_forward_oos":oos_rotation,
+ "sensitivity_analysis":sensitivity,
+ "walk_forward_oos":oos_rotation,
  "allocation_latest":h4[-1] if h4 else {},
  "allocation_latest_rotation":breadth_history[-1] if breadth_history else {},
  "portfolio_history":portfolio_history,
