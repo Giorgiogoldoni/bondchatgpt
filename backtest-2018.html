@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BONDCHATGPT · Backtest ETF dal 2018</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#14202b;background:#fff}body{margin:0 auto;max-width:1120px;padding:14px}header{border-bottom:3px solid #163b64;padding:10px 0 16px}h1{font-size:1.6rem;margin:.2rem 0}h2{font-size:1.1rem}.sub,.muted{color:#647484}.muted{font-size:.88rem}.card{border:1px solid #dce3e9;border-radius:12px;padding:14px;margin:12px 0;background:#fff}.pill{display:inline-block;background:#edf2f7;border-radius:20px;padding:5px 10px;margin:3px 4px 3px 0;text-decoration:none;color:#163b64;font-size:.85rem}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88rem}td,th{text-align:right;padding:8px;border-bottom:1px solid #e6ebef;white-space:nowrap}td:first-child,th:first-child{text-align:left}th{background:#f7f9fb;position:sticky;top:0}.positive{color:#137333}.negative{color:#b42318}svg{width:100%;height:auto;display:block}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.85rem}.legend span:before{content:"";display:inline-block;width:17px;height:4px;margin-right:5px;vertical-align:middle;background:var(--c)}.footer{margin-top:22px;font-size:.8rem;color:#71808d}
+</style></head><body>
+<header><h1>📈 Backtest ETF dal 2018</h1><div class="sub">BONDCHATGPT · Strategie obbligazionarie ETF · aggiornamento al 27/11/2026</div><p><a class="pill" href="./index.html">Dashboard</a><a class="pill" href="./dynamic.html">Gestione dinamica</a><a class="pill" href="./charts.html">Grafici ETF + RRG</a></p></header>
+<section class="card"><h2>Copertura e stato del test</h2><div id="status">Caricamento dati…</div><p id="coverage" class="muted"></p></section>
+<section class="card"><h2>Confronto delle curve di capitale</h2><svg id="equity" viewBox="0 0 960 360" role="img" aria-label="Curve di capitale normalizzate a 100"></svg><div id="legend" class="legend"></div><p class="muted">Valore iniziale normalizzato a 100. Segnali mensili calcolati a fine mese e applicati dalla seduta successiva.</p></section>
+<section class="card"><h2>Metriche principali</h2><div class="scroll"><table id="metrics"><thead><tr><th>Strategia</th><th>Periodo</th><th>CAGR</th><th>Rendimento totale</th><th>Max drawdown</th><th>Volatilità</th><th>Sharpe vs XEON</th></tr></thead><tbody></tbody></table></div></section>
+<section class="card"><h2>Rendimenti per anno</h2><div class="scroll"><table id="annual"><thead><tr><th>Strategia</th></tr></thead><tbody></tbody></table></div></section>
+<section class="card"><h2>Regole applicate</h2><div id="methods"></div></section>
+<section class="card"><h2>Limiti da tenere presenti</h2><ul><li>Prezzi Yahoo auto-adjusted: proxy dei rendimenti totali con distribuzioni rettificate, non ricostruzione fiscale o NAV certificata.</li><li>Nessuna commissione, spread, slippage o imposta.</li><li>Il catalogo ETF attuale è applicato retrospettivamente: gli ETF entrano solo quando hanno dati sufficienti, ma resta un possibile survivorship bias.</li><li>I feed alternativi LSE in GBP sono esclusi dal test per non confondere la valuta di quotazione con il listing EUR richiesto.</li><li>XEON è un proxy monetario, non un investimento privo di rischio.</li></ul></section>
+<footer class="footer">Backtest quantitativo di ricerca. I risultati storici non garantiscono rendimenti futuri.</footer>
+<script>
+const fmt=x=>x==null?'—':(100*Number(x)).toFixed(2)+'%';
+const names=['Adaptive Dual Momentum 4%','Adaptive Dual Momentum 6%','Adaptive Bond Rotation Top 3','XEON buy & hold','EUNA buy & hold','ETF universe equal-weight monthly'];
+const colors=['#145da0','#d97706','#13805c','#6b7280','#7c3aed','#b42318'];
+fetch('./data/backtest_2018.json?v='+Date.now()).then(r=>{if(!r.ok)throw Error('JSON non ancora pubblicato');return r.json()}).then(d=>{
+ document.getElementById('status').innerHTML='<b>Periodo:</b> '+d.period+' · <b>Prezzi aggiornati:</b> '+(d.generated_at||'—')+' · <b>Ultima data comune:</b> '+(d.end||'—');
+ document.getElementById('coverage').textContent='ETF rischiosi in catalogo: '+d.universe.catalogued_risk_etfs+' · ETF esclusi per feed LSE alternativo: '+d.universe.excluded_lse_fallback_tickers.join(', ')+' · Segnali mensili.';
+ const keys=names.filter(n=>d.results[n]&&d.results[n].equity_curve);
+ const allDates=[...new Set(keys.flatMap(n=>d.results[n].equity_curve.map(x=>x.date)))].sort();
+ const curves=keys.map(n=>({name:n,points:d.results[n].equity_curve}));
+ const W=960,H=360,L=62,R=20,T=18,B=42, vals=curves.flatMap(c=>c.points.map(p=>p.value*100));
+ const lo=Math.min(...vals),hi=Math.max(...vals),ymin=Math.floor(lo/5)*5,ymax=Math.ceil(hi/5)*5;
+ const xDate=s=>(new Date(s).getTime()-new Date(allDates[0]).getTime())/(new Date(allDates[allDates.length-1]).getTime()-new Date(allDates[0]).getTime());
+ const x=v=>L+v*(W-L-R),y=v=>T+(ymax-v)/(ymax-ymin)*(H-T-B);
+ let svg='';
+ for(let k=0;k<=4;k++){const v=ymin+(ymax-ymin)*k/4;svg+='<line x1="'+L+'" y1="'+y(v)+'" x2="'+(W-R)+'" y2="'+y(v)+'" stroke="#e5eaf0"/><text x="'+(L-10)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="12" fill="#647484">'+v.toFixed(0)+'</text>'}
+ svg+='<line x1="'+L+'" y1="'+y(100)+'" x2="'+(W-R)+'" y2="'+y(100)+'" stroke="#647484" stroke-dasharray="5 4"/>';
+ curves.forEach((c,i)=>{const pts=c.points.map(p=>x(xDate(p.date))+','+y(p.value*100)).join(' ');svg+='<polyline fill="none" stroke="'+colors[names.indexOf(c.name)]+'" stroke-width="2.3" points="'+pts+'"/>'});
+ svg+='<text x="'+L+'" y="'+(H-10)+'" font-size="12" fill="#647484">'+allDates[0]+'</text><text x="'+(W-R)+'" y="'+(H-10)+'" text-anchor="end" font-size="12" fill="#647484">'+allDates[allDates.length-1]+'</text>';
+ document.getElementById('equity').innerHTML=svg;
+ document.getElementById('legend').innerHTML=keys.map(n=>'<span style="--c:'+colors[names.indexOf(n)]+'">'+n+'</span>').join('');
+ const body=document.querySelector('#metrics tbody');
+ keys.forEach(n=>{const m=d.results[n];const tr=document.createElement('tr');tr.innerHTML='<td>'+n+'</td><td>'+m.start+' → '+m.end+'</td><td>'+fmt(m.cagr)+'</td><td>'+fmt(m.total_return)+'</td><td>'+fmt(m.max_drawdown)+'</td><td>'+fmt(m.volatility)+'</td><td>'+ (m.sharpe_xeon==null?'—':m.sharpe_xeon.toFixed(2))+'</td>';body.appendChild(tr)});
+ const years=[...new Set(keys.flatMap(n=>Object.keys(d.results[n].annual_returns||{})))].sort();
+ document.querySelector('#annual thead tr').innerHTML='<th>Strategia</th>'+years.map(y=>'<th>'+y+'</th>').join('');
+ const ab=document.querySelector('#annual tbody');
+ keys.forEach(n=>{const tr=document.createElement('tr');tr.innerHTML='<td>'+n+'</td>'+years.map(y=>'<td>'+fmt(d.results[n].annual_returns?.[y])+'</td>').join('');ab.appendChild(tr)});
+ document.getElementById('methods').innerHTML=Object.entries(d.strategy_details).map(([k,v])=>'<p><b>'+k+':</b> '+v+'</p>').join('');
+}).catch(e=>{document.getElementById('status').textContent='Dati in attesa: '+e.message+'; controllare il completamento del workflow.'});
+</script></body></html>
