@@ -260,7 +260,8 @@
         "share_class": "Accumulating",
         "hedged": false,
         "source_listing": "Borsa Italiana",
-        "ter": 0.39
+        "ter": 0.39,
+        "score_group": "USD_AT1_UNHEDGED"
       },
       {
         "ticker": "AT1D.MI",
@@ -271,7 +272,8 @@
         "share_class": "Distributing",
         "hedged": false,
         "source_listing": "Borsa Italiana",
-        "ter": 0.39
+        "ter": 0.39,
+        "score_group": "USD_AT1_UNHEDGED"
       },
       {
         "ticker": "XAT1.MI",
@@ -282,7 +284,8 @@
         "share_class": "Distributing",
         "hedged": true,
         "source_listing": "Borsa Italiana",
-        "ter": 0.39
+        "ter": 0.39,
+        "score_group": "USD_AT1_EUR_HEDGED"
       },
       {
         "ticker": "EATA.MI",
@@ -293,7 +296,8 @@
         "share_class": "Accumulating",
         "hedged": false,
         "source_listing": "Borsa Italiana",
-        "ter": 0.39
+        "ter": 0.39,
+        "score_group": "EUR_AT1"
       },
       {
         "ticker": "EAT1.MI",
@@ -304,7 +308,8 @@
         "share_class": "Distributing",
         "hedged": false,
         "source_listing": "Borsa Italiana",
-        "ter": 0.39
+        "ter": 0.39,
+        "score_group": "EUR_AT1"
       }
     ]
   },
