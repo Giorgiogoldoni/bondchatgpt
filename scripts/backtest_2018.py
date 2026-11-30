@@ -110,7 +110,7 @@ def run_dual(target_vol):
     return metrics(pd.Series(dict(daily))),history
 
 # Current adaptive breadth/top-3 model, retained as a comparison.
-held={CASH:1.0}; equity=peak=1.0; daily=[]; breadth_history=[]
+held={CASH:1.0}; equity=peak=1.0; daily=[]; breadth_history=[]; inclusion_months=[]
 for i,d in enumerate(px.index):
     if i:
         r=sum(w*returns.loc[d,t] for t,w in held.items() if t in returns.columns)
@@ -142,6 +142,28 @@ for i,d in enumerate(px.index):
         if g in seen:continue
         selected.append((t,vol));seen.add(g)
         if len(selected)==3:break
+    selected_tickers={t for t,_ in selected}
+    candidate_rank={t:i+1 for i,(t,_,_) in enumerate(candidates)}
+    audit_month={"signal_date":str(d.date()),"eligible_candidates":len(candidates)}
+    for t in ("STHE.MI","STHY.MI","EMLI.MI","IEMB.MI"):
+        ss=valid_series(t,d)
+        reason="OK"
+        if ss is None: reason="FEED_MISSING_OR_STALE"
+        elif len(ss)<252: reason="INSUFFICIENT_HISTORY_252_SESSIONS"
+        else:
+            mm=sma(ss,200); mo=momentum(ss,126); cash_m= cash6
+            xx=snap.get(t,{})
+            sc=xx.get("composite_score")
+            if mm is None or ss.iloc[-1]<=mm: reason="BELOW_MA200"
+            elif mo is None or mo<=0: reason="NON_POSITIVE_6M_MOMENTUM"
+            elif sc is None or sc<55: reason="SCORE_BELOW_55"
+            elif cash_m is None or mo<=cash_m: reason="UNDERPERFORMS_XEON_6M"
+        if reason=="OK" and t not in candidate_rank: reason="FILTERED_BY_OTHER_RULE"
+        if reason=="OK" and t not in selected_tickers: reason="OUTSIDE_TOP3_OR_DUPLICATE_GROUP"
+        audit_month[t]={"eligible":t in candidate_rank,"selected":t in selected_tickers,
+                        "rank":candidate_rank.get(t),"score":round(float(snap.get(t,{}).get("composite_score",0) or 0),2),
+                        "reason":"SELECTED" if t in selected_tickers else reason}
+    inclusion_months.append(audit_month)
     dd=equity/peak-1 if peak else 0
     risk=regime
     if dd<=-0.08:risk=0.0
@@ -192,6 +214,29 @@ def history_with_changes(items, strategy, threshold=0.02):
         previous=current
     return out
 
+def standalone_stats(t):
+    ss=raw.get(t,pd.Series(dtype=float)).dropna()
+    ss=ss.loc[ss.index>=START]
+    if len(ss)<2:return {"observations":len(ss),"total_return":None,"cagr":None,"annual_returns":{}}
+    eq=ss/ss.iloc[0]
+    years=(ss.index[-1]-ss.index[0]).days/365.25
+    return {"start":str(ss.index[0].date()),"end":str(ss.index[-1].date()),"observations":len(ss),
+            "total_return":round(float(eq.iloc[-1]-1),6),
+            "cagr":round(float(eq.iloc[-1]**(1/years)-1),6) if years>0 and eq.iloc[-1]>0 else None,
+            "annual_returns":{str(y):round(float(ss[ss.index.year==y].iloc[-1]/ss[ss.index.year==y].iloc[0]-1),6)
+                              for y in sorted(ss.index.year.unique())}}
+inclusion_audit={}
+for t in ("STHE.MI","STHY.MI","EMLI.MI","IEMB.MI"):
+    rows=[x for x in inclusion_months if t in x]
+    eligible=sum(bool(x[t]["eligible"]) for x in rows)
+    selected_count=sum(bool(x[t]["selected"]) for x in rows)
+    reasons={}
+    for x in rows:
+        k=x[t]["reason"]; reasons[k]=reasons.get(k,0)+1
+    inclusion_audit[t]={"months_tested":len(rows),"months_eligible":eligible,
+        "months_selected":selected_count,"selection_rate_when_eligible":round(selected_count/eligible,4) if eligible else 0,
+        "reasons":reasons,"standalone_adjusted_price_performance":standalone_stats(t),
+        "monthly_decisions":[{"date":x["signal_date"],**x[t]} for x in rows]}
 portfolio_history={
  "Adaptive Bond Rotation Top 3":history_with_changes(breadth_history,"Adaptive Bond Rotation Top 3"),
  "Adaptive Dual Momentum 4%":history_with_changes(h4,"Adaptive Dual Momentum 4%"),
@@ -216,7 +261,7 @@ payload={
  "results":strategies,
  "allocation_latest":h4[-1] if h4 else {},
  "allocation_latest_rotation":breadth_history[-1] if breadth_history else {},
- "portfolio_history":portfolio_history,
+ "portfolio_history":portfolio_history,\n "inclusion_audit":inclusion_audit,\n "inclusion_months":inclusion_months,
  "rebalance_count":{"dual4":len(h4),"dual6":len(h6),"rotation":len(breadth_history)}
 }
 (DATA/"backtest_2018.json").write_text(json.dumps(payload,indent=2),encoding="utf-8")
