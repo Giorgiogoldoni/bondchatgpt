@@ -323,6 +323,23 @@
         "ter": 0.39,
         "score_group": "EUR_AT1"
       }
+    ],
+    "individual_bonds": [
+      {
+        "ticker": "IT0005441883.MI",
+        "name": "BTP 2.15% 01/03/2072",
+        "isin": "IT0005441883",
+        "instrument_type": "individual_government_bond",
+        "issuer": "Repubblica Italiana",
+        "currency": "EUR",
+        "coupon_rate": 2.15,
+        "coupon_frequency": "semiannual",
+        "maturity": "2072-03-01",
+        "redemption": 100,
+        "market": "MOT Borsa Italiana",
+        "score_group": "ITALIAN_LONG_DURATION_SOVEREIGN",
+        "note": "Feed Yahoo da verificare; prezzo secco. Cedole da integrare separatamente per il rendimento totale."
+      }
     ]
   },
   "pimco_census_note": "Census based on issuer and exchange listings sources; EUR trading/listing focus. Multiple tickers may refer to same ISIN across venues. Candidate mappings in this array still require feed verification. Current list includes 16 ISIN share classes; excluded non-EUR trading classes (e.g. GBP/CHF) and unconfirmed RUGA reference."
