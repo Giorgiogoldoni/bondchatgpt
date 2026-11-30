@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+"""ETF-only walk-forward backtest from 2018, using the current BONDCHATGPT rules."""
+import json, math
+from pathlib import Path
+import numpy as np
+import pandas as pd
+from scoring import score_snapshot
+
+ROOT=Path(__file__).resolve().parents[1]
+DATA=ROOT/"data"
+CASH="XEON.DE"
+START=pd.Timestamp("2018-01-01")
+prices_doc=json.loads((DATA/"prices.json").read_text())
+latest=json.loads((DATA/"latest.json").read_text())
+universe=json.loads((ROOT/"universe.json").read_text())["categories"]
+meta={x["ticker"]:x for group,items in universe.items() for x in items}
+groups={x["ticker"]:g for g,items in universe.items() for x in items}
+score_groups={t:meta.get(t,{}).get("score_group",t) for t in prices_doc["prices"]}
+fallbacks=json.loads((DATA/"quality.json").read_text()).get("checks",[])
+excluded_lse=[x["ticker"] for x in fallbacks if x.get("fallback_used") and str(x.get("feed_ticker","")).endswith(".L")]
+raw={t:pd.Series({pd.Timestamp(r["date"]):r["close"] for r in rows},dtype=float).sort_index() for t,rows in prices_doc["prices"].items() if t not in excluded_lse}
+px=pd.DataFrame(raw).sort_index()
+cutoff=latest.get("latest_common_date")
+if cutoff: px=px.loc[:pd.Timestamp(cutoff)]
+px=px.ffill()
+if CASH not in px: raise RuntimeError("XEON.DE non disponibile")
+returns=px.pct_change(fill_method=None).replace([np.inf,-np.inf],np.nan).fillna(0)
+assets=[t for t in px.columns if t!=CASH and groups.get(t)!="floating_rate" and groups.get(t)!="individual_bonds"]
+cash_dates=raw[CASH].loc[:px.index[-1]].dropna()
+monthends=cash_dates.groupby(cash_dates.index.to_period("M")).tail(1).index
+monthends=[d for d in monthends if d>=START]
+
+def valid_series(t,d):
+    s=raw[t].loc[:d].dropna()
+    if len(s)==0 or (d-s.index[-1]).days>7:return None
+    return s
+
+def momentum(s,n):
+    if s is None or len(s)<=n or s.iloc[-n-1]==0:return None
+    return float(s.iloc[-1]/s.iloc[-n-1]-1)
+
+def sma(s,n):
+    return float(s.tail(n).mean()) if s is not None and len(s)>=n else None
+
+def cap_weights(items,cap=0.45):
+    if not items:return {}
+    z={t:1/max(v,0.015) for t,v in items}; total=sum(z.values())
+    w={t:v/total for t,v in z.items()}
+    for _ in range(10):
+        over=[t for t,v in w.items() if v>cap+1e-10]
+        if not over:break
+        excess=sum(w[t]-cap for t in over)
+        for t in over:w[t]=cap
+        under=[t for t in w if t not in over]; base=sum(w[t] for t in under)
+        if not under or base<=0:break
+        for t in under:w[t]+=excess*w[t]/base
+    total=sum(w.values())
+    return {t:v/total for t,v in w.items()} if total else {}
+
+def exposure_breadth(b):
+    return 0.8 if b>=0.65 else (0.6 if b>=0.50 else (0.4 if b>=0.35 else 0.2))
+
+def metrics(series):
+    s=pd.Series(series).dropna()
+    s=s.loc[s.index>=START]
+    if len(s)<2:return {}
+    eq=(1+s).cumprod()
+    years=(s.index[-1]-s.index[0]).days/365.25
+    cagr=float(eq.iloc[-1]**(1/years)-1) if years>0 and eq.iloc[-1]>0 else None
+    vol=float(s.std(ddof=1)*math.sqrt(252))
+    rf=returns.loc[s.index,CASH] if CASH in returns else pd.Series(0.0,index=s.index)
+    monthly=s.resample("ME").apply(lambda x:(1+x).prod()-1)
+    return {
+      "start":str(s.index[0].date()),"end":str(s.index[-1].date()),"observations":len(s),
+      "total_return":round(float(eq.iloc[-1]-1),6),"cagr":round(cagr,6) if cagr is not None else None,
+      "max_drawdown":round(float((eq/eq.cummax()-1).min()),6),"volatility":round(vol,6),
+      "sharpe_xeon":round(float((s-rf).mean()*252/vol),4) if vol else None,
+      "worst_month":round(float(monthly.min()),6),
+      "annual_returns":{str(y):round(float((1+s[s.index.year==y]).prod()-1),6) for y in sorted(s.index.year.unique())},
+      "monthly_returns":[{"date":str(d.date()),"return":round(float(v),6)} for d,v in monthly.items()],
+      "equity_curve":[{"date":str(d.date()),"value":round(float(v),6)} for d,v in eq.items()]
+    }
+
+def run_dual(target_vol):
+    held={CASH:1.0}; equity=peak=1.0; daily=[]; history=[]
+    for i,d in enumerate(px.index):
+        if i:
+            r=sum(w*returns.loc[d,t] for t,w in held.items() if t in returns.columns)
+            equity*=1+float(r); peak=max(peak,equity); daily.append((d,float(r)))
+        if d not in monthends:continue
+        cash_s=valid_series(CASH,d); cash12=momentum(cash_s,252)
+        candidates=[]
+        for t in assets:
+            s=valid_series(t,d)
+            if s is None or len(s)<252:continue
+            r12=momentum(s,252); ma=sma(s,200)
+            if r12 is None or ma is None or s.iloc[-1]<=ma or r12<=max(0.0,cash12 or 0.0):continue
+            vol=float(s.pct_change().dropna().tail(63).std(ddof=1)*math.sqrt(252))
+            if np.isfinite(vol) and vol>0:candidates.append((t,r12,vol))
+        candidates.sort(key=lambda x:x[1],reverse=True)
+        dd=equity/peak-1 if peak else 0
+        if not candidates: held={CASH:1.0}
+        else:
+            t,mom12,vol=candidates[0]
+            exposure=min(1.0,target_vol/max(vol,0.01))
+            if dd<=-0.09:exposure=0.0
+            elif dd<=-0.06:exposure*=0.5
+            held={t:exposure,CASH:1-exposure} if exposure>0 else {CASH:1.0}
+        history.append({"signal_date":str(d.date()),"weights":held.copy(),"leader":candidates[0][0] if candidates else None,"risk_exposure":round(sum(v for t,v in held.items() if t!=CASH),6)})
+    return metrics(pd.Series(dict(daily))),history
+
+# Current adaptive breadth/top-3 model, retained as a comparison.
+held={CASH:1.0}; equity=peak=1.0; daily=[]; breadth_history=[]
+for i,d in enumerate(px.index):
+    if i:
+        r=sum(w*returns.loc[d,t] for t,w in held.items() if t in returns.columns)
+        equity*=1+float(r); peak=max(peak,equity); daily.append((d,float(r)))
+    if d not in monthends:continue
+    frame=px.loc[:d]
+    snap=score_snapshot(frame,score_groups=score_groups)
+    valid=[]; eligible_count=0
+    for t in assets:
+        s=valid_series(t,d)
+        if s is None or len(s)<252:continue
+        ma=sma(s,200); eligible_count+=1
+        if ma is not None and s.iloc[-1]>ma:valid.append(t)
+    breadth=len(valid)/max(1,eligible_count)
+    regime=exposure_breadth(breadth)
+    cash6=momentum(valid_series(CASH,d),126)
+    candidates=[]
+    for t in valid:
+        s=valid_series(t,d); x=snap.get(t,{})
+        mom=x.get("momentum_raw"); rs=x.get("relative_strength_raw"); score=x.get("composite_score"); vol=x.get("volatility_63d")
+        r6=momentum(s,126)
+        if None in (mom,rs,score,vol,r6,cash6):continue
+        if mom<=0 or score<55 or r6<=cash6:continue
+        candidates.append((t,float(score),float(vol)))
+    candidates.sort(key=lambda x:x[1],reverse=True)
+    selected=[]; seen=set()
+    for t,sc,vol in candidates:
+        g=meta.get(t,{}).get("score_group",t)
+        if g in seen:continue
+        selected.append((t,vol));seen.add(g)
+        if len(selected)==3:break
+    dd=equity/peak-1 if peak else 0
+    risk=regime
+    if dd<=-0.08:risk=0.0
+    elif dd<=-0.05:risk*=0.5
+    if not selected or risk<=0:held={CASH:1.0}
+    else:
+        rel=cap_weights(selected,0.45); held={t:risk*w for t,w in rel.items()};held[CASH]=1-risk
+    breadth_history.append({"signal_date":str(d.date()),"breadth":round(breadth,4),"risk_exposure":round(risk,4),"weights":held.copy()})
+rotation=metrics(pd.Series(dict(daily)))
+dual4,h4=run_dual(0.04)
+dual6,h6=run_dual(0.06)
+
+# Buy-and-hold references and a monthly equal-weight investable ETF basket.
+bench={}
+for name,t in [("XEON buy & hold",CASH),("EUNA buy & hold","EUNA.DE")]:
+    if t in returns:
+        bench[name]=metrics(returns[t].loc[returns.index>=START])
+eqheld={CASH:1.0}; eqdaily=[]
+for i,d in enumerate(px.index):
+    if i:
+        r=sum(w*returns.loc[d,t] for t,w in eqheld.items() if t in returns.columns)
+        eqdaily.append((d,float(r)))
+    if d in monthends:
+        avail=[t for t in assets if valid_series(t,d) is not None]
+        eqheld={t:1/len(avail) for t in avail} if avail else {CASH:1.0}
+bench["ETF universe equal-weight monthly"]=metrics(pd.Series(dict(eqdaily)))
+
+strategies={
+ "Adaptive Dual Momentum 4%":dual4,
+ "Adaptive Dual Momentum 6%":dual6,
+ "Adaptive Bond Rotation Top 3":rotation,
+ **bench
+}
+payload={
+ "generated_at":latest.get("generated_at"),"start_requested":"2018-01-01","end":cutoff,
+ "period":"2018-01-01 to latest_common_date","signal":"monthly close, execution from next trading session",
+ "strategy_details":{
+  "Adaptive Dual Momentum 4%":"Current BONDCHATGPT rule: strongest 12-month ETF only if positive, above MA200 and ahead of XEON; position size=min(100%, 4% / trailing 63-session volatility); at portfolio DD <= -6% halve exposure, <= -9% move to XEON.",
+  "Adaptive Dual Momentum 6%":"Same rule with 6% volatility target; sensitivity comparison, not primary strategy.",
+  "Adaptive Bond Rotation Top 3":"Current breadth/score model: top three unique score_group ETFs with positive momentum, score >=55, above MA200 and 6-month return above XEON; breadth exposure 20/40/60/80%, portfolio DD guard -5% halves and -8% cash.",
+  "ETF universe equal-weight monthly":"Monthly equal-weight of currently catalogued risk ETFs with available history; excludes XEON, floating-rate candidate and LSE fallback feeds."
+ },
+ "metrics_definition":"Yahoo Finance auto_adjust=True adjusted prices; no fees, taxes, slippage or explicit distribution reinvestment beyond adjusted-price series. Monthly signals applied next trading session. Sharpe is excess over daily XEON return proxy.",
+ "universe":{
+  "catalogued_risk_etfs":len(assets),"excluded_lse_fallback_tickers":excluded_lse,
+  "first_price_date_by_etf":{t:str(raw[t].dropna().index[0].date()) for t in assets if not raw[t].dropna().empty},
+  "survivorship_warning":"Retrospective test uses today's ETF catalogue; funds launched after 2018 enter only once their own price history and 252-session lookback are available. Current-universe survivorship bias remains."
+ },
+ "results":strategies,
+ "allocation_latest":h4[-1] if h4 else {},
+ "rebalance_count":{"dual4":len(h4),"dual6":len(h6),"rotation":len(breadth_history)}
+}
+(DATA/"backtest_2018.json").write_text(json.dumps(payload,indent=2),encoding="utf-8")
+print(json.dumps({"period":payload["period"],"cutoff":cutoff,"universe":payload["universe"]["catalogued_risk_etfs"],"results":{k:{m:v.get(m) for m in ["start","end","cagr","total_return","max_drawdown","volatility","sharpe_xeon"]} for k,v in strategies.items()}},indent=2))
