@@ -1,0 +1,42 @@
+{
+  "generated_at": "2026-11-30",
+  "source": "Borsa Italiana MOT (snapshot 27/11/2026)",
+  "bonds": [
+    {
+      "isin": "IT0005441883",
+      "ticker": "IT0005441883.MI",
+      "name": "BTP 2,15% 01/03/2072",
+      "purchase_date": "2024-08-15",
+      "purchase_clean_price": 62,
+      "purchase_accrued_estimate": 0.97568,
+      "purchase_dirty_estimate": 62.97568,
+      "last_price": 54.75,
+      "current_accrued": 0.54047,
+      "current_dirty": 55.29047,
+      "gross_coupon_per_100": 1.075,
+      "coupons_received_estimate": 5,
+      "gross_coupons_estimate": 5.375,
+      "net_coupons_estimate": 4.703125,
+      "gross_total_pnl_per_100": -2.31021,
+      "net_total_pnl_per_100": -2.98208,
+      "gross_total_return_pct": -3.6684,
+      "net_total_return_pct": -4.7353,
+      "gross_annualized_pct": -1.6224,
+      "net_annualized_pct": -2.1007,
+      "gross_yield_to_maturity": 4.54,
+      "net_yield_to_maturity": 4.11,
+      "modified_duration": 21.77,
+      "maturity": "2072-03-01",
+      "coupon_rate": 2.15,
+      "redemption": 100,
+      "assumptions": [
+        "Prezzo 62 interpretato come prezzo secco; rateo di acquisto stimato al 15/08/2024 con ACT/ACT tra 01/03 e 01/09 (167/184 giorni).",
+        "Cinque cedole da 1,075 per 100 nominali: 01/09/2024, 01/03/2025, 01/09/2025, 01/03/2026, 01/09/2026.",
+        "Prezzo corrente 54,75 e rateo 0,54047 alla data 27/11/2026.",
+        "Netto: ritenuta 12,5% sulle cedole; nessuna compensazione fiscale di minusvalenze, commissione o spread incluso.",
+        "Rendimento semplice e annualizzato stimati; da affinare con data valuta, prezzo effettivo, rateo del contratto e flussi del dossier."
+      ],
+      "status": "estimated_cashflow_return_not_full_daily_total_return"
+    }
+  ]
+}
