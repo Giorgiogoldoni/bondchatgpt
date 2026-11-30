@@ -14,7 +14,7 @@ def _weighted(values, weights):
     good=[(v,w) for v,w in zip(values,weights) if v is not None and np.isfinite(v)]
     return sum(v*w for v,w in good)/sum(w for _,w in good) if good else None
 
-def score_snapshot(prices, cash_ticker="XEON.DE"):
+def score_snapshot(prices, cash_ticker="XEON.DE", score_groups=None):
     """Prices DataFrame index dates, columns symbols. Scores only use history up to last row."""
     prices=prices.sort_index().ffill()
     tickers=[t for t in prices.columns if t!=cash_ticker]
@@ -41,9 +41,13 @@ def score_snapshot(prices, cash_ticker="XEON.DE"):
         raw[t]={"momentum_raw":mom,"relative_strength_raw":rs,"trend_component":trend,"volatility_63d":vol,"drawdown_126d":dd,"price":float(s.iloc[-1]),"ma50":ma50,"ma200":ma200,"history_days":len(s),"mom_3m":r3,"mom_6m":r6,"mom_12m":r12}
     if not raw:return {}
     df=pd.DataFrame(raw).T
+    score_groups=score_groups or {}
+    gmap={t:score_groups.get(t,t) for t in df.index}
+    group_series=pd.Series(gmap)
     def pct_rank(col):
-        z=pd.to_numeric(df[col],errors="coerce")
-        return z.rank(pct=True,method="average")*100
+        z=pd.to_numeric(df[col],errors="coerce").groupby(group_series).mean()
+        ranks=z.rank(pct=True,method="average")*100
+        return pd.Series({t:ranks[gmap[t]] for t in df.index})
     mom_rank=pct_rank("momentum_raw");rs_rank=pct_rank("relative_strength_raw")
     vol_rank=pct_rank("volatility_63d");dd_rank=pct_rank("drawdown_126d")
     for t in raw:
