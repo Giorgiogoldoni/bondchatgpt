@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T10:01:20+00:00",
+  "generated_at": "2026-11-30T10:04:39+00:00",
   "checks": [
     {
       "ticker": "XEON.DE",
@@ -30,6 +30,19 @@
     {
       "ticker": "IUSU.DE",
       "feed_ticker": "IUSU.DE",
+      "fallback_used": false,
+      "feed_venue": "primary mapping",
+      "rows": 2540,
+      "ohlcv_rows": 2540,
+      "first": "2016-11-30",
+      "last": "2026-11-30",
+      "stale_days": 0,
+      "duplicate_dates": 0,
+      "missing_ohlc": 0
+    },
+    {
+      "ticker": "IS3M.DE",
+      "feed_ticker": "IS3M.DE",
       "fallback_used": false,
       "feed_venue": "primary mapping",
       "rows": 2540,
