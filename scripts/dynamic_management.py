@@ -147,7 +147,7 @@ def metrics(s):
 
 result=metrics(vals)
 def run_dual_momentum(target_vol=0.04):
-    h={CASH:1.0}; eqv=1.0; peakv=1.0; dailyv=[]; latestv={}
+    h={CASH:1.0}; eqv=1.0; peakv=1.0; dailyv=[]; latestv={}; weight_hist=[]
     for i,d in enumerate(px.index):
         if i:
             rv=sum(w*returns.loc[d,t] for t,w in h.items() if t in returns.columns)
@@ -172,9 +172,14 @@ def run_dual_momentum(target_vol=0.04):
             if ddv<=-0.09:exposure=0.0
             elif ddv<=-0.06:exposure*=0.5
             h={t:exposure,CASH:1-exposure} if exposure>0 else {CASH:1.0}
-        latestv={"signal_date":str(d.date()),"winner":candidates[0][0] if candidates else None,"winner_mom12":round(candidates[0][1],6) if candidates else None,"winner_volatility":round(candidates[0][2],6) if candidates else None,"drawdown":round(ddv,6),"weights":h}
+        weight_hist.append(h.copy())
+        latestv={"signal_date":str(d.date()),"winner":candidates[0][0] if candidates else None,"winner_mom12":round(candidates[0][1],6) if candidates else None,"winner_volatility":round(candidates[0][2],6) if candidates else None,"drawdown":round(ddv,6),"risk_exposure":round(sum(v for t,v in h.items() if t!=CASH),4),"weights":h}
     sv=pd.Series([x[1] for x in dailyv],index=pd.DatetimeIndex([x[0] for x in dailyv]))
     sv=sv.loc[sv.index>=start]
+    latestv["average_risk_exposure"]=round(sum(sum(v for t,v in w.items() if t!=CASH) for w in weight_hist)/max(1,len(weight_hist)),4)
+    latestv["months_in_full_cash"]=sum(1 for w in weight_hist if w.get(CASH,0)>=.999)
+    latestv["rebalance_dates"]=len(weight_hist)
+    latestv["cumulative_half_turnover"]=round(sum(.5*sum(abs(a.get(t,0)-b.get(t,0)) for t in set(a)|set(b)) for a,b in zip(weight_hist,weight_hist[1:])),4)
     return metrics(sv),latestv
 dual4,dual4_latest=run_dual_momentum(0.04)
 dual6,dual6_latest=run_dual_momentum(0.06)
@@ -199,6 +204,6 @@ cash_months=sum(1 for w in monthly_weights if w.get(CASH,0)>=.999)
 avg_risk=sum(sum(v for t,v in w.items() if t!=CASH) for w in monthly_weights)/max(1,len(monthly_weights))
 last_date=max(targets) if targets else None
 latest=equity_before.get(str(last_date.date()),{}) if last_date is not None else {}
-payload={"generated_at":json.loads((DATA/"latest.json").read_text()).get("generated_at"),"strategy":"Adaptive Bond Rotation v1","period":"2022-01-03 to latest available data","rebalancing":"Monthly; signal at month-end close applied from next trading session","method":{"selection":"Top 3 unique score_group ETFs with at least 252 observations, price above MA200, positive blended 3/6/12m momentum, 6m return above XEON and composite score >=55.","risk_budget":"Breadth above MA200: >=65% -> 80% risk assets; >=50% -> 60%; >=35% -> 40%; otherwise 20%. Remaining weight in XEON.","weighting":"Inverse 63-session volatility among selected ETFs, maximum 45% of risky sleeve per ETF.","drawdown_guard":"At portfolio drawdown <= -5%, halve risk budget; at <= -8%, move 100% to XEON. Evaluated using prior realized returns only.","limits":"Adjusted-close proxy; no fees, taxes, bid/ask spread or slippage. No look-ahead: month-end signals execute next session."},"metrics":result,"benchmarks":bench,"reference_strategies":old,"alternative_strategies":{"Adaptive Dual Momentum vol target 4%":dual4,"Adaptive Dual Momentum vol target 6%":dual6},"alternative_allocations":{"Adaptive Dual Momentum vol target 4%":dual4_latest,"Adaptive Dual Momentum vol target 6%":dual6_latest},"allocation":{"signal_date":str(last_date.date()) if last_date is not None else None,"breadth_above_ma200":latest.get("breadth_above_ma200"),"regime_exposure":latest.get("regime_exposure"),"drawdown_at_signal":latest.get("drawdown"),"risk_exposure":latest.get("risk_exposure"),"weights":latest.get("weights",{})},"diagnostics":{"rebalance_dates":len(targets),"months_in_full_cash":cash_months,"average_risk_exposure":round(avg_risk,4),"cumulative_half_turnover":round(turnover,4),"universe_assets":len(assets),"selected_assets_latest":latest.get("selected",[])},"history":equity_before}
+payload={"generated_at":json.loads((DATA/"latest.json").read_text()).get("generated_at"),"strategy":"Adaptive Dual Momentum · volatility target 4%","period":"2022-01-03 to latest available data","rebalancing":"Monthly; signal at month-end close applied from next trading session","method":{"selection":"Select the strongest 12-month bond ETF only when its 12-month adjusted return is positive, exceeds XEON and price is above MA200; require at least 252 observations.","risk_budget":"Volatility targeting: risky exposure = min(100%, 4% / 63-session annualized volatility). Remaining weight stays in XEON.","weighting":"One leader at a time; allocation is scaled by realized trailing volatility, not by forecast return.","drawdown_guard":"At portfolio drawdown <= -6%, halve the risk allocation; at <= -9%, move 100% to XEON. Evaluated using prior realized returns only.","limits":"Adjusted-close proxy; no fees, taxes, bid/ask spread or slippage. No look-ahead: month-end signals execute next session. Volatility target is a fixed design parameter, not optimized for maximum historical return."},"metrics":dual4,"benchmarks":bench,"reference_strategies":old,"alternative_strategies":{"Adaptive Bond Rotation v1 · breadth/top 3":result,"Adaptive Dual Momentum · volatility target 6%":dual6},"alternative_allocations":{"Adaptive Dual Momentum · volatility target 6%":dual6_latest},"allocation":dual4_latest,"diagnostics":{"rebalance_dates":dual4_latest.get("rebalance_dates"),"months_in_full_cash":dual4_latest.get("months_in_full_cash"),"average_risk_exposure":dual4_latest.get("average_risk_exposure"),"cumulative_half_turnover":dual4_latest.get("cumulative_half_turnover"),"universe_assets":len(assets),"selected_assets_latest":[{"ticker":dual4_latest.get("winner"),"weight":dual4_latest.get("risk_exposure"),"score":None}] if dual4_latest.get("winner") else []},"history":equity_before}
 (DATA/"dynamic_management.json").write_text(json.dumps(payload,indent=2),encoding="utf-8")
 print("Dynamic management complete",json.dumps({"metrics":{k:v for k,v in result.items() if k!="monthly_returns"},"allocation":payload["allocation"],"diagnostics":payload["diagnostics"]}))
