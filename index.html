@@ -15,6 +15,12 @@
 <section class="card"><h2>🔄 Rotazione per segmento</h2><div class="scroll"><table id="rotation"><thead><tr><th>Categoria</th><th>ETF</th><th>Score medio</th><th>Leader</th></tr></thead><tbody></tbody></table></div></section>
 <section class="card"><h2>🚦 Segnali completi</h2><p class="muted">BUY: momentum positivo e prezzo sopra MA50/MA200. HOLD: momentum positivo sopra MA200. SELL: altrimenti. Segnali puramente tecnici.</p><div class="scroll"><table id="signals"><thead><tr><th>ETF</th><th>Categoria</th><th>Prezzo</th><th>1m</th><th>3m</th><th>6m</th><th>12m</th><th>MA50</th><th>MA200</th><th>Trend</th><th>Mom. signal</th><th>Trend signal</th><th>Combined</th><th>Predictor</th><th>Score 0-100</th><th>Score signal</th></tr></thead><tbody></tbody></table></div></section>
 <section class="card"><h2>📊 Backtest storici 2022–oggi</h2><p class="muted">Confronto strategie e benchmark, ribilanciamento mensile. XEON è il cash proxy e riferimento per lo Sharpe; EUNA è il benchmark aggregate bond; il paniere equal-weight rappresenta l’universo bond. Maximum Momentum Top1 è investibile (segnale mese precedente). Maximum Return Ex-Post è un ORACLE a posteriori, non replicabile: limite teorico.</p><div id="backtest">Backtest in elaborazione…</div><h3>🧪 Robustezza per sottoperiodo</h3><div id="robustness">In attesa dei dati…</div><p class="muted">2022–2024 e 2025–2026 (ultimo periodo parziale): confronto per capire se la strategia mantiene risultati in regimi differenti.</p></section>
+<section class="card"><h2>🗂️ Portafoglio ETF · rendimenti annui e storico ribilanciamenti</h2>
+<p class="muted">Storico mensile ricostruito dal backtest dal 2018. Ogni riga mostra i pesi obiettivo dopo il segnale di fine mese e le variazioni rispetto al mese precedente. ACQUISTA/VENDI indica la variazione del modello, non la verifica delle tue posizioni effettive.</p>
+<h3>Rendimenti annuali per strategia</h3><div class="scroll"><table id="annual18"><thead></thead><tbody></tbody></table></div>
+<h3>Ultima allocazione e variazioni</h3><div id="latestPortfolio18"></div>
+<h3>Storico completo delle variazioni mensili</h3><div class="scroll" style="max-height:620px;overflow:auto"><table id="history18"><thead><tr><th>Segnale</th><th>Strategia</th><th>ETF</th><th>Prima</th><th>Target</th><th>Variazione</th><th>Azione</th></tr></thead><tbody></tbody></table></div>
+<p class="muted" id="historyNote18"></p></section>
 <section class="card"><h2>📋 Copertura universale</h2><div id="universe">Caricamento…</div></section>
 <section class="card"><h2>Metodo e limiti</h2><p>Composite Score 0–100: 30% momentum percentile; 25% trend (MA50/MA200/slope); 25% relative strength vs XEON; 20% rischio (volatilità 63d e drawdown 126d). Strategie Score Top1/Top3 in backtest, con filtro score ≥60, prezzo sopra MA200 e RS positiva; altrimenti XEON. Le soglie sono iniziali, da valutare out-of-sample. XEON cash proxy; EUNA aggregate benchmark; equal-weight bond universe; Maximum Return Ex-Post oracle hindsight non investibile. Predictor a 1 mese euristica non validata. Il backtest esclude feed LSE alternativi non verificati. Dataset con prezzi aggiustati, non NAV né total-return garantito.</p><div id="fallbacks" class="muted"></div></section>
 <footer class="footer">Research tool. Nessuna consulenza personalizzata. Fonte iniziale Yahoo Finance; mapping alternativi possono avere valuta di negoziazione diversa.</footer>
@@ -34,9 +40,10 @@ async function load(){
   status.textContent='Caricamento dati…';
   const diagnostics=[];
   try{
-    const [u,l,q,s,r,b]=await Promise.all([
+    const [u,l,q,s,r,b,b18]=await Promise.all([
       json('universe.json'),json('data/latest.json'),json('data/quality.json').catch(e=>{diagnostics.push('quality.json: '+e);return null;}),
-      json('data/signals.json'),json('data/returns.json'),json('data/backtest.json').catch(e=>{diagnostics.push('backtest.json: '+e);return null;})
+      json('data/signals.json'),json('data/returns.json'),json('data/backtest.json').catch(e=>{diagnostics.push('backtest.json: '+e);return null;}),
+      json('data/backtest_2018.json').catch(e=>{diagnostics.push('backtest_2018.json: '+e);return null;})
     ]);
     status.innerHTML='<b class="'+(l.data_status==='PASS'?'good':'warn')+'">'+(l.data_status||'STATUS N/D')+'</b> · '+l.symbols_ok+'/'+l.symbols_requested+' ETF feed · OHLCV '+l.symbols_ohlcv_ok;
     document.getElementById('stamp').textContent='Snapshot '+(l.generated_at||'—')+' · ultima data comune '+(l.latest_common_date||'—');
@@ -58,6 +65,32 @@ async function load(){
       const fmt=pct,sr=x=>x==null?'—':Number(x).toFixed(2),order=Object.entries(b.results).sort((a,z)=>(z[1].cagr??-99)-(a[1].cagr??-99));
       document.getElementById('backtest').innerHTML='<p><b>Periodo:</b> '+b.results[order[0][0]].start+' → '+b.results[order[0][0]].end+' · <b>ETF testati:</b> '+b.universe.tested_assets+' · '+(b.universe.excluded_lse_fallbacks||[]).length+' feed alternativi esclusi</p><div class="scroll"><table><thead><tr><th>Strategia</th><th>CAGR</th><th>Totale</th><th>Max DD</th><th>Volatilità</th><th>Sharpe vs XEON</th><th>Mese peggiore</th><th>Turnover cumulato</th><th>Mesi 100% XEON</th><th>ETF risk medi</th></tr></thead><tbody>'+order.map(([k,v])=>'<tr><td>'+k+'</td><td><b>'+fmt(v.cagr)+'</b></td><td>'+fmt(v.total_return)+'</td><td>'+fmt(v.max_drawdown)+'</td><td>'+fmt(v.volatility)+'</td><td>'+sr(v.sharpe_xeon)+'</td><td>'+fmt(v.worst_month_return)+'</td><td>'+((b.cumulative_half_turnover&&b.cumulative_half_turnover[k]!=null)?b.cumulative_half_turnover[k]:'—')+'</td><td>'+((b.months_in_cash&&b.months_in_cash[k]!=null)?b.months_in_cash[k]:'—')+'</td><td>'+((b.average_risk_asset_count&&b.average_risk_asset_count[k]!=null)?b.average_risk_asset_count[k]:'—')+'</td></tr>').join('')+'</tbody></table></div><p class="muted">'+(b.metrics_definition||'')+'</p>';
     }else document.getElementById('backtest').innerHTML=errorBox('Backtest JSON vuoto o non disponibile');
+    if(b18?.results){
+      const strategyOrder=['Adaptive Bond Rotation Top 3','Adaptive Dual Momentum 4%','Adaptive Dual Momentum 6%'];
+      const fmt18=x=>x==null?'—':(Number(x)*100).toFixed(2)+'%';
+      const years=[...new Set(strategyOrder.flatMap(k=>Object.keys(b18.results[k]?.annual_returns||{})))].sort();
+      document.querySelector('#annual18 thead').innerHTML='<tr><th>Strategia</th>'+years.map(y=>'<th>'+y+(y==='2026'?'*':'')+'</th>').join('')+'</tr>';
+      document.querySelector('#annual18 tbody').innerHTML=strategyOrder.map(k=>'<tr><td><b>'+k+'</b></td>'+years.map(y=>'<td>'+fmt18(b18.results[k]?.annual_returns?.[y])+'</td>').join('')+'</tr>').join('');
+      const latestRows=strategyOrder.map(k=>{
+        const hist=b18.portfolio_history?.[k]||[];const x=hist[hist.length-1];if(!x)return '';
+        const holdings=Object.entries(x.weights||{}).map(([t,w])=>t+' '+fmt18(w)).join(' · ');
+        return '<p><b>'+k+'</b> · '+(x.signal_date||'—')+'<br>'+holdings+'</p>';
+      }).join('');
+      document.getElementById('latestPortfolio18').innerHTML=latestRows||'Storico non disponibile';
+      const rows=[];
+      for(const k of strategyOrder){
+        for(const x of (b18.portfolio_history?.[k]||[])){
+          for(const c of (x.changes||[])){
+            rows.push({date:x.signal_date,strategy:k,...c});
+          }
+        }
+      }
+      rows.sort((a,z)=>z.date.localeCompare(a.date)||a.strategy.localeCompare(z.strategy)||a.ticker.localeCompare(z.ticker));
+      document.querySelector('#history18 tbody').innerHTML=rows.map(x=>'<tr><td>'+x.date+'</td><td>'+x.strategy+'</td><td><b>'+x.ticker+'</b></td><td>'+fmt18(x.previous_weight)+'</td><td>'+fmt18(x.target_weight)+'</td><td>'+fmt18(x.delta)+'</td><td><b>'+x.action+'</b></td></tr>').join('');
+      document.getElementById('historyNote18').textContent='Fine storico: '+(b18.end||'—')+' · '+rows.length+' righe di variazione/peso per i tre modelli · 2026 parziale al 27/11. Tutti i pesi sono teorici e riferiti al portafoglio modello.';
+    }else{
+      document.getElementById('annual18').querySelector('tbody').innerHTML='<tr><td>Storico 2018 non ancora disponibile</td></tr>';
+    }
     if(b?.robustness_periods){
       const keys=Object.keys(b.robustness_periods),f=pct;
       document.getElementById('robustness').innerHTML='<div class="scroll"><table><thead><tr><th>Strategia</th><th>CAGR 22–24</th><th>DD 22–24</th><th>CAGR 25–26</th><th>DD 25–26</th></tr></thead><tbody>'+keys.map(k=>{const a=b.robustness_periods[k]['2022-2024']||{},z=b.robustness_periods[k]['2025-2026']||{};return '<tr><td>'+k+'</td><td>'+f(a.cagr)+'</td><td>'+f(a.max_drawdown)+'</td><td>'+f(z.cagr)+'</td><td>'+f(z.max_drawdown)+'</td></tr>'}).join('')+'</tbody></table></div>';
