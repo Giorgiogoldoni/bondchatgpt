@@ -38,6 +38,10 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Refresh prices
         run: python scripts/update_data.py
+      - name: Refresh individual bond history (free preview or API key)
+        env:
+          ATLANTIS_API_KEY: ${{ secrets.ATLANTIS_API_KEY }}
+        run: python scripts/update_individual_bonds.py
       - name: Build signals
         run: python scripts/engine.py
       - name: Generate ETF charts and RRG data
