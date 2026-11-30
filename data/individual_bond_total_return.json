@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T11:08:04+00:00",
+  "generated_at": "2026-11-30T15:54:22+00:00",
   "isin": "IT0005441883",
   "source": "Investing.com CSV supplied by user; XEON.DE Yahoo Finance auto_adjust=True repository prices",
   "method": "BTP daily total-return estimate = clean price + accrued interest (trade date + 2 business days settlement convention) + cumulative coupon cash received, divided by assumed initial dirty purchase cost. Coupons are held as cash, not reinvested. Net series deducts 12.5% withholding from coupons only; capital-gains tax, tax-loss offsets, fees and spreads are excluded. XEON is the repository's auto_adjust=True adjusted-price proxy, rebased to 100 at the last quote on/before purchase date.",
@@ -57,9 +57,9 @@
     "net_total_return_pct": -4.666,
     "gross_annualized_pct": -1.587,
     "net_annualized_pct": -2.0636,
-    "xeon_total_return_pct": 5.5563,
-    "xeon_annualized_pct": 2.3878,
-    "net_excess_vs_xeon_pct": -10.2223,
+    "xeon_total_return_pct": 5.5486,
+    "xeon_annualized_pct": 2.3845,
+    "net_excess_vs_xeon_pct": -10.2146,
     "gross_coupons_per_100": 5.375,
     "net_coupons_per_100": 4.70312
   },
@@ -5872,7 +5872,7 @@
       "net_coupons": 4.703125,
       "btp_gross_index": 96.400517,
       "btp_net_index": 95.334033,
-      "xeon_index": 105.556293
+      "xeon_index": 105.5486
     }
   ],
   "limitations": [
