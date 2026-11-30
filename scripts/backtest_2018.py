@@ -304,7 +304,7 @@ for n in (3,5,7):
     sensitivity[f"Adaptive Bond Rotation Top {n}"]={"metrics":m,"rebalance_count":len(h)}
 forced_metrics,forced_history=run_rotation_sensitivity(3,True)
 
-oos_rotation=run_rotation_oos()\n\noos_rotation=run_rotation_oos()\nsensitivity["4 ETF prioritari + Top 3 complementari"]={"metrics":forced_metrics,"rebalance_count":len(forced_history),
+oos_rotation=run_rotation_oos()\nsensitivity["4 ETF prioritari + Top 3 complementari"]={"metrics":forced_metrics,"rebalance_count":len(forced_history),
     "method":"All four focus ETFs are included whenever they pass the same fundamental filters; then up to three further unique score groups are added. STHE and STHY may coexist despite similar exposure. Diagnostic only, not a recommended portfolio."}
 dual4,h4=run_dual(0.04)
 dual6,h6=run_dual(0.06)
