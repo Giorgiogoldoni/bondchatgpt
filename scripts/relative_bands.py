@@ -52,11 +52,11 @@ def calc(t):
   ntr=sum(x["signal"]=="BUY" and x["date"]>="2018-01-01" for x in signals)
   metrics={"start":str(strat.index[0].date()),"end":str(strat.index[-1].date()),"total_return":round(float(equity.iloc[-1]-1),5),"cagr":round(cagr,5),"max_drawdown":round(maxdd,5),"volatility":round(vol,5),"sharpe_xeon":round(sh,4) if sh is not None else None,"trades":ntr}
   return {"metrics":metrics,"signals":signals[-20:]}
-bb=backtest(bb_entry,bb_exit);db=backtest(dd_entry,dd_exit);zb=backtest(z_entry,z_exit)
-zv=float(z.iloc[-1]) if pd.notna(z.iloc[-1]) else None
-bbstate="BUY" if bool(bb_entry.iloc[-1]) else ("SELL" if bool(bb_exit.iloc[-1]) else ("WATCH" if ratio.iloc[-1]<=lo.iloc[-1] else "NEUTRAL"))
-ddstate="BUY" if bool(dd_entry.iloc[-1]) else ("SELL" if bool(dd_exit.iloc[-1]) else ("WATCH" if dd.iloc[-1]<=-0.04 else "NEUTRAL"))
-zstate="BUY" if bool(z_entry.iloc[-1]) else ("SELL" if bool(z_exit.iloc[-1]) else ("WATCH" if zv is not None and zv<=-1.5 else "NEUTRAL"))
+ bb=backtest(bb_entry,bb_exit);db=backtest(dd_entry,dd_exit);zb=backtest(z_entry,z_exit)
+ zv=float(z.iloc[-1]) if pd.notna(z.iloc[-1]) else None
+ bbstate="BUY" if bool(bb_entry.iloc[-1]) else ("SELL" if bool(bb_exit.iloc[-1]) else ("WATCH" if ratio.iloc[-1]<=lo.iloc[-1] else "NEUTRAL"))
+ ddstate="BUY" if bool(dd_entry.iloc[-1]) else ("SELL" if bool(dd_exit.iloc[-1]) else ("WATCH" if dd.iloc[-1]<=-0.04 else "NEUTRAL"))
+ zstate="BUY" if bool(z_entry.iloc[-1]) else ("SELL" if bool(z_exit.iloc[-1]) else ("WATCH" if zv is not None and zv<=-1.5 else "NEUTRAL"))
  return {"ticker":t,"name":meta.get(t,{}).get("name",t),"category":groups.get(t,"other"),"date":str(common.index[-1].date()),"price":float(common[t].iloc[-1]),"ratio":float(ratio.iloc[-1]),"bb_mid":float(mid.iloc[-1]) if pd.notna(mid.iloc[-1]) else None,"bb_lower":float(lo.iloc[-1]) if pd.notna(lo.iloc[-1]) else None,"bb_upper":float(hi.iloc[-1]) if pd.notna(hi.iloc[-1]) else None,"drawdown_relative":float(dd.iloc[-1]),"zscore":zv,"above_sma200":bool(common[t].iloc[-1]>sma200.iloc[-1]) if pd.notna(sma200.iloc[-1]) else None,"signals":{"bb":bbstate,"drawdown":ddstate,"zscore":zstate},"backtests":{"relative_bollinger":bb["metrics"],"relative_drawdown":db["metrics"],"relative_zscore":zb["metrics"]},"recent_trades":{"relative_bollinger":bb["signals"],"relative_drawdown":db["signals"],"relative_zscore":zb["signals"]}}
 rows=[]
 for t in assets:
