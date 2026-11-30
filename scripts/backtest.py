@@ -55,11 +55,11 @@ def weights_for(d):
  score_buy_candidates=[(t,sc) for t,sc in unique_score_candidates if sc>=75]
  score_buy1={score_buy_candidates[0][0]:1} if score_buy_candidates else {cash:1}
  score_buy3={t:1/len(score_buy_candidates[:3]) for t,_ in score_buy_candidates[:3]} if score_buy_candidates else {cash:1}
- score_buy1_half=scale_cash(score_buy1,.5)
  def scale_cash(w,risk):
   if w.get(cash,0)>=.999:return {cash:1}
   out={t:v*risk for t,v in w.items() if t!=cash};out[cash]=1-sum(out.values())
   return {t:v for t,v in out.items() if v>1e-10}
+ score_buy1_half=scale_cash(score_buy1,.5)
  def blend(a,b,portion=.5):
   out={}
   for t in set(a)|set(b):out[t]=portion*a.get(t,0)+(1-portion)*b.get(t,0)
