@@ -52,7 +52,7 @@ def score_snapshot(prices, cash_ticker="XEON.DE"):
         r=float(rs_rank[t]) if pd.notna(rs_rank[t]) else 0
         x["momentum_component"]=m if x["momentum_raw"] is not None and x["momentum_raw"]>0 else 0
         x["relative_strength_component"]=r if x["relative_strength_raw"] is not None and x["relative_strength_raw"]>0 else 0
-        x["risk_component"]=((100-float(vol_rank[t]))+(100-float(dd_rank[t])))/2 if pd.notna(vol_rank[t]) and pd.notna(dd_rank[t]) else None
+        x["risk_component"]=((100-float(vol_rank[t]))+float(dd_rank[t]))/2 if pd.notna(vol_rank[t]) and pd.notna(dd_rank[t]) else None
         components=[x.get("momentum_component"),x.get("trend_component"),x.get("relative_strength_component"),x.get("risk_component")]
         if all(v is not None for v in components):
             x["composite_score"]=round(sum(v*w for v,w in zip(components,[.30,.25,.25,.20])),2)
