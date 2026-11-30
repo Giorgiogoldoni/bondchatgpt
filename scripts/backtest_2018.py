@@ -122,7 +122,7 @@ def run_parameter_strategy(n,score_floor,cap,start_date,end_date):
         else:
             rel=cap_weights(chosen,cap);held={t:risk*w for t,w in rel.items()};held[CASH]=1-risk
         history.append({"date":str(d.date()),"chosen":[t for t,v in chosen],"weights":held.copy()})
-    return metrics(pd.Series(dict(daily))),history
+    return metrics(pd.Series(dict(daily))),history, daily
 
 def run_rotation_oos(train_years=3,test_years=2):
     # Expanding training, non-overlapping tests: 2021-22, 2023-24, 2025-26.
@@ -138,13 +138,13 @@ def run_rotation_oos(train_years=3,test_years=2):
         for n in (3,5,7):
           for score_floor in (50,55,60):
             for cap in (0.35,0.45):
-              m,_=run_parameter_strategy(n,score_floor,cap,START,train_end)
+              m,_,_=run_parameter_strategy(n,score_floor,cap,START,train_end)
               params.append((m.get("sharpe_xeon") or -999,n,score_floor,cap,m))
         params.sort(reverse=True,key=lambda x:x[0])
         best=params[0]
-        oosm,h=run_parameter_strategy(best[1],best[2],best[3],test_start,test_end)
+        oosm,h,daily_oos=run_parameter_strategy(best[1],best[2],best[3],test_start,test_end)
         blocks.append({"train_end":str(train_end.date()),"test_start":str(test_start.date()),"test_end":str(test_end.date()),"selected_top_n":best[1],"score_floor":best[2],"weight_cap":best[3],"training_sharpe_xeon":best[0],"training_metrics":best[4],"test_metrics":oosm})
-        all_monthly.extend(oosm.get("monthly_returns",[]))
+        all_monthly.extend([{"date":str(d.date()),"return":float(v)} for d,v in daily_oos])
     combined=pd.Series({pd.Timestamp(x["date"]):x["return"] for x in all_monthly})
     return {"metrics":metrics(combined),"blocks":blocks,"method":"Expanding-window training, hyperparameter selection on past data only; test periods are non-overlapping and parameter choices frozen within each test block."}
 
