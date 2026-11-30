@@ -7,6 +7,7 @@ on:
       - universe.json
       - scripts/update_data.py
       - scripts/update_individual_bonds.py
+      - scripts/update_rendimenti_btp.py
       - scripts/engine.py
       - scripts/scoring.py
       - scripts/backtest.py
@@ -43,6 +44,8 @@ jobs:
         env:
           ATLANTIS_API_KEY: ${{ secrets.ATLANTIS_API_KEY }}
         run: python scripts/update_individual_bonds.py
+      - name: Refresh free RendimentiBTP reference quote
+        run: python scripts/update_rendimenti_btp.py
       - name: Build signals
         run: python scripts/engine.py
       - name: Generate ETF charts and RRG data
