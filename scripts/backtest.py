@@ -60,6 +60,12 @@ def weights_for(d):
   out={t:v*risk for t,v in w.items() if t!=cash};out[cash]=1-sum(out.values())
   return {t:v for t,v in out.items() if v>1e-10}
  score_buy1_half=scale_cash(score_buy1,.5)
+ # Parameter sensitivity: test score thresholds without changing the score formula.
+ score_threshold_variants={}
+ for threshold in (55,65,70,80):
+  eligible=[(t,sc) for t,sc in unique_score_candidates if sc>=threshold]
+  score_threshold_variants[f"Composite Score Top1 (threshold {threshold})"]={eligible[0][0]:1} if eligible else {cash:1}
+  score_threshold_variants[f"Composite Score Top3 (threshold {threshold})"]={t:1/len(eligible[:3]) for t,_ in eligible[:3]} if eligible else {cash:1}
  def blend(a,b,portion=.5):
   out={}
   for t in set(a)|set(b):out[t]=portion*a.get(t,0)+(1-portion)*b.get(t,0)
@@ -72,7 +78,7 @@ def weights_for(d):
  chosen=[]
  for c,_ in ranked:categories[c].sort(key=lambda x:x[1],reverse=True);chosen.append(categories[c][0][0])
  rotation={t:1/len(chosen) for t in chosen} if chosen else {cash:1}
- return {"Antonacci Dual Momentum (adapted)":antonacci,"Faber 10M SMA":faberw,"Maximum Momentum Top1 (investibile)":top1,"Composite Score Top1 (>=60)":score_top1,"Composite Score Top3 (>=60)":score_top3,"Composite Score Top1 (BUY >=75)":score_buy1,"Composite Score Top3 (BUY >=75)":score_buy3,"Composite Score Top1 BUY 50% risk":score_buy1_half,"Momentum 3/6/12 Top2":top2,"Momentum 3/6/12 Top3":top3,"Momentum Top1 50% risk":scale_cash(top1,.5),"Momentum Top2 70% risk":scale_cash(top2,.7),"Hybrid Top2/MA200 50-50":blend(top2,trendw,.5),"Hybrid Top2/Faber 50-50":blend(top2,faberw,.5),"Trend MA200":trendw,"Category rotation Top2":rotation,"XEON Risk-Free Proxy buy&hold":{cash:1},"EUNA Aggregate Bond Benchmark buy&hold":{"EUNA.DE":1},"Bond Universe Equal-Weight Benchmark":({t:1/len(avail) for t in avail} if avail else {cash:1})}
+ return {"Antonacci Dual Momentum (adapted)":antonacci,"Faber 10M SMA":faberw,"Maximum Momentum Top1 (investibile)":top1,"Composite Score Top1 (>=60)":score_top1,"Composite Score Top3 (>=60)":score_top3,"Composite Score Top1 (BUY >=75)":score_buy1,"Composite Score Top3 (BUY >=75)":score_buy3,"Composite Score Top1 BUY 50% risk":score_buy1_half,**score_threshold_variants,"Momentum 3/6/12 Top2":top2,"Momentum 3/6/12 Top3":top3,"Momentum Top1 50% risk":scale_cash(top1,.5),"Momentum Top2 70% risk":scale_cash(top2,.7),"Hybrid Top2/MA200 50-50":blend(top2,trendw,.5),"Hybrid Top2/Faber 50-50":blend(top2,faberw,.5),"Trend MA200":trendw,"Category rotation Top2":rotation,"XEON Risk-Free Proxy buy&hold":{cash:1},"EUNA Aggregate Bond Benchmark buy&hold":{"EUNA.DE":1},"Bond Universe Equal-Weight Benchmark":({t:1/len(avail) for t in avail} if avail else {cash:1})}
 targets={d:weights_for(d) for d in monthends};strats=list(next(iter(targets.values())).keys())
 # Month-end signal is executed from the next session; no same-close returns are captured.
 daily={s:[] for s in strats};held={s:{cash:1} for s in strats}
