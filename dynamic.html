@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BONDCHATGPT · Gestione dinamica</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#14202b;background:#fff}body{margin:0 auto;max-width:1100px;padding:14px}header{border-bottom:3px solid #163b64;padding:10px 0 16px}h1{font-size:1.6rem;margin:.2rem 0}h2{font-size:1.12rem}.sub,.muted{color:#647484}.muted{font-size:.88rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.card{border:1px solid #dce3e9;border-radius:12px;padding:14px;margin:12px 0}.kpi{font-size:1.35rem;font-weight:700}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.88rem}td,th{text-align:left;padding:8px;border-bottom:1px solid #e6ebef;white-space:nowrap}th{background:#f7f9fb}.good{color:#16753a}.bad{color:#b42318}a{color:#155a91}svg{width:100%;height:auto;max-height:300px}.pill{display:inline-block;background:#edf2f7;border-radius:24px;padding:5px 9px;margin:3px}
+</style></head><body>
+<header><h1>🧭 Gestione dinamica BONDCHATGPT</h1><div class="sub">Adaptive Bond Rotation v1 · backtest walk-forward contro XEON</div><p><a class="pill" href="./index.html">← Dashboard principale</a><a class="pill" href="./charts.html">Grafici e RRG</a><a class="pill" href="./bonds.html">BTP e obbligazioni singole</a></p><div id="stamp" class="muted">Caricamento dati…</div></header>
+<section class="grid" id="kpis"></section>
+<section class="card"><h2>📈 Crescita del capitale · base 100</h2><p class="muted">Segnale calcolato a fine mese e applicato dalla seduta successiva. Linee basate sui rendimenti giornalieri rettificati disponibili.</p><div id="chart">Caricamento…</div></section>
+<section class="card"><h2>Allocazione dinamica corrente</h2><div id="allocation">Caricamento…</div></section>
+<section class="card"><h2>Confronto backtest</h2><div id="metrics" class="scroll">Caricamento…</div><p class="muted">CAGR, rendimento totale, massimo drawdown, volatilità annualizzata e Sharpe rispetto a XEON. Nessun costo, imposta, spread o slippage.</p></section>
+<section class="card"><h2>Regole operative</h2><div id="method"></div></section>
+<section class="card"><h2>Diagnostica</h2><div id="diagnostics"></div></section>
+<footer class="muted">Ricerca quantitativa. Prezzi adjusted-close come proxy dei rendimenti totali; non è una simulazione di esecuzione reale né consulenza personalizzata.</footer>
+<script>
+const pct=x=>x==null?'—':(Number(x)*100).toFixed(2)+'%';
+const n=x=>x==null?'—':Number(x).toFixed(2);
+async function load(){
+ const r=await fetch('./data/dynamic_management.json?_'+Date.now(),{cache:'no-store'});
+ if(!r.ok)throw new Error('HTTP '+r.status);
+ const d=await r.json(),m=d.metrics||{},a=d.allocation||{},diag=d.diagnostics||{};
+ document.getElementById('stamp').textContent='Dati aggiornati: '+(d.generated_at||'—')+' · Periodo backtest: '+(m.start||'—')+' → '+(m.end||'—')+' · Ribilanciamento mensile';
+ const cards=[['CAGR strategia',pct(m.cagr)],['Rendimento totale',pct(m.total_return)],['Max drawdown',pct(m.max_drawdown)],['Volatilità annua',pct(m.volatility)],['Sharpe vs XEON',n(m.sharpe_xeon)],['Esposizione media',pct(diag.average_risk_exposure)]];
+ document.getElementById('kpis').innerHTML=cards.map(x=>'<div class="card"><div class="muted">'+x[0]+'</div><div class="kpi">'+x[1]+'</div></div>').join('');
+ const rows=[['Adaptive Bond Rotation v1',m],...Object.entries(d.benchmarks||{}),...Object.entries(d.reference_strategies||{})];
+ document.getElementById('metrics').innerHTML='<table><thead><tr><th>Strategia / benchmark</th><th>CAGR</th><th>Totale</th><th>Max DD</th><th>Volatilità</th><th>Sharpe vs XEON</th></tr></thead><tbody>'+rows.map(([k,x])=>'<tr><td><b>'+k+'</b></td><td>'+pct(x.cagr)+'</td><td>'+pct(x.total_return)+'</td><td>'+pct(x.max_drawdown)+'</td><td>'+pct(x.volatility)+'</td><td>'+n(x.sharpe_xeon)+'</td></tr>').join('')+'</tbody></table>';
+ const weights=a.weights||{},entries=Object.entries(weights).sort((x,y)=>y[1]-x[1]);
+ document.getElementById('allocation').innerHTML='<p><b>Segnale al '+(a.signal_date||'—')+'</b> · Esposizione rischiosa '+pct(a.risk_exposure)+' · Breadth sopra MA200 '+pct(a.breadth_above_ma200)+' · Drawdown al segnale '+pct(a.drawdown_at_signal)+'</p><div class="scroll"><table><thead><tr><th>ETF</th><th>Peso</th><th>Indicazione</th></tr></thead><tbody>'+entries.map(([t,w])=>'<tr><td><b>'+t+'</b></td><td>'+pct(w)+'</td><td>'+(t==='XEON.DE'?'Liquidità / difesa':'Mantenere in portafoglio')+'</td></tr>').join('')+'</tbody></table></div>';
+ const method=d.method||{};
+ document.getElementById('method').innerHTML='<ul><li><b>Selezione:</b> '+method.selection+'</li><li><b>Budget di rischio:</b> '+method.risk_budget+'</li><li><b>Pesi:</b> '+method.weighting+'</li><li><b>Protezione drawdown:</b> '+method.drawdown_guard+'</li></ul><p class="muted">'+method.limits+'</p>';
+ document.getElementById('diagnostics').innerHTML='<p>Ribilanciamenti: '+diag.rebalance_dates+' · Mesi 100% XEON: '+diag.months_in_full_cash+' · Turnover cumulato (half-turnover): '+n(diag.cumulative_half_turnover)+' · Asset universo: '+diag.universe_assets+'</p><p class="muted">Ultimi selezionati: '+(diag.selected_assets_latest||[]).map(x=>x.ticker+' ('+pct(x.weight)+', score '+n(x.score)+')').join(' · ')+'</p>';
+ const series=[['Adaptive Bond Rotation',m.equity_curve],['XEON',d.benchmarks?.['XEON buy & hold']?.equity_curve],['EUNA',d.benchmarks?.['EUNA aggregate buy & hold']?.equity_curve]];
+ const all=series.flatMap(x=>x[1]||[]);if(all.length){
+   const min=Math.min(...all.map(x=>x.value)),max=Math.max(...all.map(x=>x.value)),w=900,h=250,pad=30;
+   const line=(arr)=>{if(!arr||!arr.length)return '';const stride=Math.max(1,Math.floor(arr.length/500));const z=arr.filter((_,i)=>i%stride===0||i===arr.length-1);return z.map((x,i)=>((pad+i/(Math.max(1,z.length-1))*(w-2*pad)).toFixed(1))+','+(h-pad-(x.value-min)/(max-min||1)*(h-2*pad)).toFixed(1)).join(' ');};
+   document.getElementById('chart').innerHTML='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Equity curve confronto"><polyline fill="none" stroke="#1769aa" stroke-width="3" points="'+line(series[0][1])+'"/><polyline fill="none" stroke="#15945b" stroke-width="2" points="'+line(series[1])+'"/><polyline fill="none" stroke="#d18a20" stroke-width="2" points="'+line(series[2])+'"/></svg><p class="muted">Blu: strategia dinamica · Verde: XEON · Arancio: EUNA. Scala verticale comune, valore iniziale 1,00.</p>';
+ }else document.getElementById('chart').textContent='Serie storica non disponibile.';
+}
+load().catch(e=>{document.getElementById('stamp').textContent='Errore nel caricamento: '+e;});
+</script></body></html>
