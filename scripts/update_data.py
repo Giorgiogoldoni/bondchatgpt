@@ -21,7 +21,7 @@ for requested in symbols:
     raw=None;used=None;errors=[]
     for candidate in [requested]+FALLBACKS.get(requested,[]):
         try:
-            frame=yf.download(candidate,period="5y",interval="1d",auto_adjust=True,progress=False,threads=False)
+            frame=yf.download(candidate,period="10y",interval="1d",auto_adjust=True,progress=False,threads=False)
             if frame is not None and not frame.empty and field_series(frame,"Close") is not None:raw,used=frame,candidate;break
             errors.append(candidate+":empty")
         except Exception as e:errors.append(candidate+":"+str(e)[:100])
