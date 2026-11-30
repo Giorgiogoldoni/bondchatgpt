@@ -139,7 +139,7 @@ def run_rotation_oos(train_years=3,test_years=2):
           for score_floor in (50,55,60):
             for cap in (0.35,0.45):
               m,_,_=run_parameter_strategy(n,score_floor,cap,START,train_end)
-              params.append((m.get("sharpe_xeon") or -999,n,score_floor,cap,m))
+              params.append((m.get("sharpe_xeon") if m.get("sharpe_xeon") is not None else -999,n,score_floor,cap,m))
         params.sort(reverse=True,key=lambda x:x[0])
         best=params[0]
         oosm,h,daily_oos=run_parameter_strategy(best[1],best[2],best[3],test_start,test_end)
