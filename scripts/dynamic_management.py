@@ -216,8 +216,10 @@ for ticker in sorted(set(current_weights)|set(previous_weights)):
     else:
         reason="Leader 12M sopra MA200 e con rendimento superiore a XEON"
     action_rows.append({"ticker":ticker,"action":action,"detail":detail,"previous_weight":round(previous_weight,6),"target_weight":round(current_weight,6),"delta_weight":round(delta,6),"score":q.get("score_0_100"),"trend":q.get("trend"),"momentum":q.get("momentum"),"reason":reason})
-report_date=signal_doc.get("regime",{}).get("date") or signal_doc.get("generated_at") or None
-daily_actions={"report_date":report_date,"signal_date":current_rebalance.get("signal_date"),"effective_from":current_rebalance.get("effective_from"),"previous_signal_date":previous_rebalance.get("signal_date"),"rebalance_frequency":"Mensile; nessuna variazione di target tra due date di ribilanciamento","weight_change_threshold":0.02,"actions":action_rows,"note":"ACQUISTA/VENDI indica una variazione del peso target rispetto al ribilanciamento precedente; MANTIENI indica variazione inferiore a 2 punti percentuali. L'esecuzione teorica decorre dalla seduta successiva al segnale."}
+latest_doc=json.loads((DATA/"latest.json").read_text()) if (DATA/"latest.json").exists() else {}
+report_date=latest_doc.get("latest_common_date") or signal_doc.get("generated_at") or None
+signal_date=current_rebalance.get("signal_date")
+daily_actions={"report_date":report_date,"signal_date":signal_date,"signal_status":"NUOVO SEGNALE" if report_date==signal_date else "ULTIMO SEGNALE MENSILE IN VIGORE","effective_from":current_rebalance.get("effective_from"),"previous_signal_date":previous_rebalance.get("signal_date"),"rebalance_frequency":"Mensile; nessuna variazione di target tra due date di ribilanciamento","weight_change_threshold":0.02,"actions":action_rows,"note":"ACQUISTA/VENDI indica una variazione del peso target rispetto al ribilanciamento precedente; MANTIENI indica variazione inferiore a 2 punti percentuali. L'esecuzione teorica decorre dalla seduta successiva al segnale."}
 bench={}
 for name,t in [("XEON buy & hold",CASH),("EUNA aggregate buy & hold","EUNA.DE")]:
     if t in returns:
