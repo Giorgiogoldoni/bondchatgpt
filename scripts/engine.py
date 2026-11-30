@@ -6,6 +6,10 @@ import pandas as pd
 from scoring import score_snapshot
 ROOT=Path(__file__).resolve().parents[1]; DATA=ROOT/"data"
 prices=json.loads((DATA/"prices.json").read_text())["prices"]
+latest=json.loads((DATA/"latest.json").read_text())
+cutoff=latest.get("latest_common_date")
+if cutoff:
+    prices={t:[r for r in rows if r["date"]<=cutoff] for t,rows in prices.items()}
 universe=json.loads((ROOT/"universe.json").read_text())["categories"]
 meta={x["ticker"]:x for group in universe.values() for x in group}
 groups={x["ticker"]:g for g,items in universe.items() for x in items}
@@ -45,6 +49,6 @@ for cat in sorted(set(groups.values())):
 valid=[x for x in out if x["trend"] in ("UP","DOWN")]
 up=sum(x["trend"]=="UP" for x in valid)
 regime="RISK-ON" if valid and up/len(valid)>=.65 else ("RISK-OFF" if valid and up/len(valid)<=.35 else "MIXED")
-payload={"generated_at":json.loads((DATA/"latest.json").read_text()).get("generated_at"),"method":"Composite Score 0-100 = momentum percentile 30%, trend 25%, relative strength vs XEON 25%, risk (lower 63d volatility and shallower 126d drawdown) 20%. Components and score history confidence are exposed. Momentum 3/6/12m blend 40/35/25; predictor remains an unvalidated heuristic.","regime":{"label":regime,"above_200d":up,"valid_trend_assets":len(valid),"breadth":up/len(valid) if valid else None},"assets":out,"category_rotation":cats,"top_momentum":[x["ticker"] for x in eligible[:10]],"top_composite_score":[x["ticker"] for x in sorted([a for a in out if a.get("score_0_100") is not None],key=lambda a:a["score_0_100"],reverse=True)[:10]],"quality_note":"Signals are research rules; not personalized advice. Price series are adjusted close proxies and may have listing-currency differences where fallback tickers were used."}
+payload={"generated_at":latest.get("generated_at"),"as_of":cutoff,"method":"Composite Score 0-100 = momentum percentile 30%, trend 25%, relative strength vs XEON 25%, risk (lower 63d volatility and shallower 126d drawdown) 20%. Components and score history confidence are exposed. Momentum 3/6/12m blend 40/35/25; predictor remains an unvalidated heuristic.","regime":{"label":regime,"above_200d":up,"valid_trend_assets":len(valid),"breadth":up/len(valid) if valid else None},"assets":out,"category_rotation":cats,"top_momentum":[x["ticker"] for x in eligible[:10]],"top_composite_score":[x["ticker"] for x in sorted([a for a in out if a.get("score_0_100") is not None],key=lambda a:a["score_0_100"],reverse=True)[:10]],"quality_note":"Signals are research rules; not personalized advice. Price series are adjusted close proxies and may have listing-currency differences where fallback tickers were used."}
 (DATA/"signals.json").write_text(json.dumps(payload,indent=2),encoding="utf-8")
 print("Engine complete:",len(out),"assets; regime",regime)
