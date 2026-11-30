@@ -402,13 +402,14 @@
         "note": ""
       },
       {
-        "ticker": "D5BG.DE",
+        "ticker": "XBLC.DE",
         "name": "Xtrackers II EUR Corporate Bond UCITS ETF 1C",
         "isin": "LU0478205379",
         "share_class": "Accumulating",
         "currency": "EUR",
         "score_group": "EUR_CORPORATE",
-        "note": "Alternative corporate EUR ad LDIG"
+        "note": "Ticker feed Xetra XBLC; classe Acc",
+        "launch_date": "2010-02-23"
       }
     ],
     "euro_high_yield_acc": [
@@ -428,7 +429,8 @@
         "share_class": "Accumulating",
         "currency": "EUR",
         "score_group": "EUR_HIGH_YIELD",
-        "note": "HY euro Acc"
+        "note": "HY euro Acc",
+        "launch_date": "2019-11-12"
       }
     ],
     "us_corporate_acc": [
@@ -439,7 +441,8 @@
         "share_class": "Accumulating",
         "currency": "USD",
         "score_group": "US_CORPORATE_IG",
-        "note": "Corporate USD investment grade, non hedged"
+        "note": "Corporate USD investment grade, non hedged",
+        "launch_date": "2017-04-13"
       },
       {
         "ticker": "VUCE.DE",
@@ -460,7 +463,8 @@
         "share_class": "Accumulating",
         "currency": "USD",
         "score_group": "US_CORPORATE_SHORT",
-        "note": "Corporate USD short duration"
+        "note": "Corporate USD short duration",
+        "launch_date": "2019-02-19"
       },
       {
         "ticker": "CBUS5E.MI",
