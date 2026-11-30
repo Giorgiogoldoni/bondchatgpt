@@ -29,11 +29,16 @@ assets=[t for t in px.columns if t!=CASH and groups.get(t)!="floating_rate" and 
 cash_dates=raw[CASH].loc[:px.index[-1]].dropna()
 monthends=cash_dates.groupby(cash_dates.index.to_period("M")).tail(1).index
 monthends=[d for d in monthends if d>=START]
+valid_series_cache={}
+score_snapshot_cache={}
 
 def valid_series(t,d):
+    key=(t,d)
+    if key in valid_series_cache:return valid_series_cache[key]
     s=raw[t].loc[:d].dropna()
-    if len(s)==0 or (d-s.index[-1]).days>7:return None
-    return s
+    result=None if len(s)==0 or (d-s.index[-1]).days>7 else s
+    valid_series_cache[key]=result
+    return result
 
 def momentum(s,n):
     if s is None or len(s)<=n or s.iloc[-n-1]==0:return None
@@ -89,11 +94,11 @@ def run_parameter_strategy(n,score_floor,cap,start_date,end_date):
     start_date=pd.Timestamp(start_date); end_date=pd.Timestamp(end_date)
     for d in px.index:
         if d<start_date or d>end_date:continue
-        if d not in monthends:
-            rr=sum(w*returns.loc[d,t] for t,w in held.items() if t in returns.columns)
-            equity*=1+float(rr);peak=max(peak,equity);daily.append((d,float(rr)))
-            continue
-        snap=score_snapshot(px.loc[:d],score_groups=score_groups)
+        rr=sum(w*returns.loc[d,t] for t,w in held.items() if t in returns.columns)
+        equity*=1+float(rr);peak=max(peak,equity);daily.append((d,float(rr)))
+        if d not in monthends:continue
+        if d not in score_snapshot_cache:score_snapshot_cache[d]=score_snapshot(px.loc[:d],score_groups=score_groups)
+        snap=score_snapshot_cache[d]
         valid=[]
         for t in assets:
             ss=valid_series(t,d)
