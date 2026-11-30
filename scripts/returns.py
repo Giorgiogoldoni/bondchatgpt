@@ -23,9 +23,14 @@ for ticker,rows in raw.items():
     for label,offset in periods.items():
         target=lastdate-offset
         start=price_on_or_before(s,target)
+        # 5Y: accept earliest point if the available series is within 7 calendar days of the target.
+        if label=="5Y" and start is None and (s.index[0]-target).days<=7:
+            start=float(s.iloc[0]); target_actual=s.index[0]
+        else:
+            target_actual=target
         r=calc(start,last);vals[label]=r
         if label in ("3Y","5Y") and r is not None:
-            sd=s.index[s.index<=target]
+            sd=s.index[s.index<=target_actual]
             years=(lastdate-sd[-1]).days/365.25 if len(sd) else 0
             vals[label+"_CAGR"]=(1+r)**(1/years)-1 if years>0 and 1+r>0 else None
     ytdbase=price_on_or_before(s,pd.Timestamp(year=lastdate.year-1,month=12,day=31))
