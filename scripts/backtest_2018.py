@@ -175,6 +175,29 @@ strategies={
  "Adaptive Bond Rotation Top 3":rotation,
  **bench
 }
+def history_with_changes(items, strategy, threshold=0.02):
+    out=[]
+    previous={}
+    for item in items:
+        current={k:float(v) for k,v in item.get("weights",{}).items() if float(v)>1e-8}
+        changes=[]
+        for ticker in sorted(set(previous)|set(current)):
+            old=float(previous.get(ticker,0.0)); new=float(current.get(ticker,0.0)); delta=new-old
+            if abs(delta)>=threshold:
+                action="ACQUISTA" if delta>0 else "VENDI"
+            else:
+                action="MANTIENI"
+            changes.append({"ticker":ticker,"previous_weight":round(old,6),"target_weight":round(new,6),"delta":round(delta,6),"action":action})
+        out.append({**item,"strategy":strategy,"weights":{k:round(v,6) for k,v in current.items()},"changes":changes})
+        previous=current
+    return out
+
+portfolio_history={
+ "Adaptive Bond Rotation Top 3":history_with_changes(breadth_history,"Adaptive Bond Rotation Top 3"),
+ "Adaptive Dual Momentum 4%":history_with_changes(h4,"Adaptive Dual Momentum 4%"),
+ "Adaptive Dual Momentum 6%":history_with_changes(h6,"Adaptive Dual Momentum 6%")
+}
+
 payload={
  "generated_at":latest.get("generated_at"),"start_requested":"2018-01-01","end":cutoff,
  "period":"2018-01-01 to latest_common_date","signal":"monthly close, execution from next trading session",
@@ -192,6 +215,8 @@ payload={
  },
  "results":strategies,
  "allocation_latest":h4[-1] if h4 else {},
+ "allocation_latest_rotation":breadth_history[-1] if breadth_history else {},
+ "portfolio_history":portfolio_history,
  "rebalance_count":{"dual4":len(h4),"dual6":len(h6),"rotation":len(breadth_history)}
 }
 (DATA/"backtest_2018.json").write_text(json.dumps(payload,indent=2),encoding="utf-8")
