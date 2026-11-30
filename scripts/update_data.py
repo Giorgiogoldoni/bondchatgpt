@@ -9,7 +9,7 @@ import yfinance as yf
 ROOT=Path(__file__).resolve().parents[1]; OUT=ROOT/"data"; OUT.mkdir(exist_ok=True)
 CATALOG=json.loads((ROOT/"universe.json").read_text(encoding="utf-8"))
 symbols=list(dict.fromkeys(x["ticker"] for g,items in CATALOG.get("categories",{}).items() if g!="individual_bonds" for x in items))
-FALLBACKS={"IBGS.DE":["IBGS.L"],"IEGA.DE":["EUNH.DE","IEGA.AS","SEGA.MI"],"IBTM.DE":["IBTM.L"],"IDTL.DE":["IDTL.L"],"ITPS.DE":["ITPS.L"],"IEAC.DE":["IEAC.L"],"LQDE.DE":["LQDE.L"],"IHYG.DE":["IHYG.L"],"IHYU.DE":["IHYU.L"],"EMBE.DE":["EMBE.L"]}
+FALLBACKS={"IBGS.DE":["IBGS.L"],"IEGA.DE":["EUNH.DE","IEGA.AS","SEGA.MI"],"IBTM.DE":["IBTM.L"],"IDTL.DE":["IDTL.L"],"ITPS.DE":["ITPS.L"],"IEAC.DE":["IEAC.L"],"LQDE.DE":["LQDE.L"],"IHYG.DE":["IHYG.L"],"IHYU.DE":["IHYU.L"],"EMBE.DE":["EMBE.L"],"VGEA.DE":["VGEA.MI"],"DBXG.DE":["DBXG.L"],"XGSH.MI":["XGSH.DE"],"ECR3.DE":["ECR3.MI"],"D5BG.DE":["D5BG.L"],"XHYA.DE":["XHYA.L"],"AYE2.DE":["AYE2.L"],"IS01.DE":["IS01.L"],"VUCE.DE":["VUCE.MI"],"VAGY.DE":["VAGY.L"],"CBUS5E.MI":["UEF8.DE","UEF8.L"]}
 now=datetime.now(timezone.utc).isoformat(timespec="seconds")
 close_series,ohlcv_series,quality,failed={}, {}, [], []
 def field_series(frame,field):
