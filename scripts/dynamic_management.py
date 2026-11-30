@@ -147,7 +147,7 @@ def metrics(s):
 
 result=metrics(vals)
 def run_dual_momentum(target_vol=0.04):
-    h={CASH:1.0}; eqv=1.0; peakv=1.0; dailyv=[]; latestv={}; weight_hist=[]
+    h={CASH:1.0}; eqv=1.0; peakv=1.0; dailyv=[]; latestv={}; weight_hist=[]; rebalance_history=[]
     for i,d in enumerate(px.index):
         if i:
             rv=sum(w*returns.loc[d,t] for t,w in h.items() if t in returns.columns)
@@ -174,15 +174,50 @@ def run_dual_momentum(target_vol=0.04):
             h={t:exposure,CASH:1-exposure} if exposure>0 else {CASH:1.0}
         weight_hist.append(h.copy())
         latestv={"signal_date":str(d.date()),"winner":candidates[0][0] if candidates else None,"winner_mom12":round(candidates[0][1],6) if candidates else None,"winner_volatility":round(candidates[0][2],6) if candidates else None,"drawdown":round(ddv,6),"risk_exposure":round(sum(v for t,v in h.items() if t!=CASH),4),"weights":h}
+        next_dates=px.index[px.index>d]
+        rebalance_history.append({"signal_date":str(d.date()),"effective_from":str(next_dates[0].date()) if len(next_dates) else None,"winner":latestv["winner"],"winner_mom12":latestv["winner_mom12"],"winner_volatility":latestv["winner_volatility"],"drawdown":latestv["drawdown"],"risk_exposure":latestv["risk_exposure"],"weights":h.copy()})
     sv=pd.Series([x[1] for x in dailyv],index=pd.DatetimeIndex([x[0] for x in dailyv]))
     sv=sv.loc[sv.index>=start]
     latestv["average_risk_exposure"]=round(sum(sum(v for t,v in w.items() if t!=CASH) for w in weight_hist)/max(1,len(weight_hist)),4)
     latestv["months_in_full_cash"]=sum(1 for w in weight_hist if w.get(CASH,0)>=.999)
     latestv["rebalance_dates"]=len(weight_hist)
     latestv["cumulative_half_turnover"]=round(sum(.5*sum(abs(a.get(t,0)-b.get(t,0)) for t in set(a)|set(b)) for a,b in zip(weight_hist,weight_hist[1:])),4)
-    return metrics(sv),latestv
-dual4,dual4_latest=run_dual_momentum(0.04)
-dual6,dual6_latest=run_dual_momentum(0.06)
+    return metrics(sv),latestv,rebalance_history
+dual4,dual4_latest,dual4_history=run_dual_momentum(0.04)
+dual6,dual6_latest,dual6_history=run_dual_momentum(0.06)
+
+# Convert month-end target-weight changes into explicit BUY / HOLD / SELL instructions.
+signal_doc=json.loads((DATA/"signals.json").read_text()) if (DATA/"signals.json").exists() else {}
+signal_by_ticker={x.get("ticker"):x for x in signal_doc.get("assets",[])}
+current_rebalance=dual4_history[-1] if dual4_history else {}
+previous_rebalance=dual4_history[-2] if len(dual4_history)>1 else {"weights":{}}
+current_weights=current_rebalance.get("weights",{})
+previous_weights=previous_rebalance.get("weights",{})
+action_rows=[]
+for ticker in sorted(set(current_weights)|set(previous_weights)):
+    current_weight=float(current_weights.get(ticker,0.0))
+    previous_weight=float(previous_weights.get(ticker,0.0))
+    delta=current_weight-previous_weight
+    if previous_weight<=0.005 and current_weight>0.005:
+        action="ACQUISTA"; detail="Nuova posizione"
+    elif current_weight<=0.005 and previous_weight>0.005:
+        action="VENDI"; detail="Uscita completa"
+    elif delta>=0.02:
+        action="ACQUISTA"; detail="Incrementa la posizione"
+    elif delta<=-0.02:
+        action="VENDI"; detail="Riduci la posizione"
+    else:
+        action="MANTIENI"; detail="Peso sostanzialmente invariato"
+    q=signal_by_ticker.get(ticker,{})
+    if ticker==CASH:
+        reason="Quota difensiva / liquidità del modello"
+    elif current_weight<=0.005:
+        reason="Non più selezionato dal modello Dual Momentum"
+    else:
+        reason="Leader 12M sopra MA200 e con rendimento superiore a XEON"
+    action_rows.append({"ticker":ticker,"action":action,"detail":detail,"previous_weight":round(previous_weight,6),"target_weight":round(current_weight,6),"delta_weight":round(delta,6),"score":q.get("score_0_100"),"trend":q.get("trend"),"momentum":q.get("momentum"),"reason":reason})
+report_date=signal_doc.get("regime",{}).get("date") or signal_doc.get("generated_at") or None
+daily_actions={"report_date":report_date,"signal_date":current_rebalance.get("signal_date"),"effective_from":current_rebalance.get("effective_from"),"previous_signal_date":previous_rebalance.get("signal_date"),"rebalance_frequency":"Mensile; nessuna variazione di target tra due date di ribilanciamento","weight_change_threshold":0.02,"actions":action_rows,"note":"ACQUISTA/VENDI indica una variazione del peso target rispetto al ribilanciamento precedente; MANTIENI indica variazione inferiore a 2 punti percentuali. L'esecuzione teorica decorre dalla seduta successiva al segnale."}
 bench={}
 for name,t in [("XEON buy & hold",CASH),("EUNA aggregate buy & hold","EUNA.DE")]:
     if t in returns:
@@ -204,6 +239,6 @@ cash_months=sum(1 for w in monthly_weights if w.get(CASH,0)>=.999)
 avg_risk=sum(sum(v for t,v in w.items() if t!=CASH) for w in monthly_weights)/max(1,len(monthly_weights))
 last_date=max(targets) if targets else None
 latest=equity_before.get(str(last_date.date()),{}) if last_date is not None else {}
-payload={"generated_at":json.loads((DATA/"latest.json").read_text()).get("generated_at"),"strategy":"Adaptive Dual Momentum · volatility target 4%","period":"2022-01-03 to latest available data","rebalancing":"Monthly; signal at month-end close applied from next trading session","method":{"selection":"Select the strongest 12-month bond ETF only when its 12-month adjusted return is positive, exceeds XEON and price is above MA200; require at least 252 observations.","risk_budget":"Volatility targeting: risky exposure = min(100%, 4% / 63-session annualized volatility). Remaining weight stays in XEON.","weighting":"One leader at a time; allocation is scaled by realized trailing volatility, not by forecast return.","drawdown_guard":"At portfolio drawdown <= -6%, halve the risk allocation; at <= -9%, move 100% to XEON. Evaluated using prior realized returns only.","limits":"Adjusted-close proxy; no fees, taxes, bid/ask spread or slippage. No look-ahead: month-end signals execute next session. Volatility target is a fixed design parameter, not optimized for maximum historical return."},"metrics":dual4,"benchmarks":bench,"reference_strategies":old,"alternative_strategies":{"Adaptive Bond Rotation v1 · breadth/top 3":result,"Adaptive Dual Momentum · volatility target 6%":dual6},"alternative_allocations":{"Adaptive Dual Momentum · volatility target 6%":dual6_latest},"allocation":dual4_latest,"diagnostics":{"rebalance_dates":dual4_latest.get("rebalance_dates"),"months_in_full_cash":dual4_latest.get("months_in_full_cash"),"average_risk_exposure":dual4_latest.get("average_risk_exposure"),"cumulative_half_turnover":dual4_latest.get("cumulative_half_turnover"),"universe_assets":len(assets),"selected_assets_latest":[{"ticker":dual4_latest.get("winner"),"weight":dual4_latest.get("risk_exposure"),"score":None}] if dual4_latest.get("winner") else []},"history":equity_before}
+payload={"generated_at":json.loads((DATA/"latest.json").read_text()).get("generated_at"),"strategy":"Adaptive Dual Momentum · volatility target 4%","period":"2022-01-03 to latest available data","rebalancing":"Monthly; signal at month-end close applied from next trading session","method":{"selection":"Select the strongest 12-month bond ETF only when its 12-month adjusted return is positive, exceeds XEON and price is above MA200; require at least 252 observations.","risk_budget":"Volatility targeting: risky exposure = min(100%, 4% / 63-session annualized volatility). Remaining weight stays in XEON.","weighting":"One leader at a time; allocation is scaled by realized trailing volatility, not by forecast return.","drawdown_guard":"At portfolio drawdown <= -6%, halve the risk allocation; at <= -9%, move 100% to XEON. Evaluated using prior realized returns only.","limits":"Adjusted-close proxy; no fees, taxes, bid/ask spread or slippage. No look-ahead: month-end signals execute next session. Volatility target is a fixed design parameter, not optimized for maximum historical return."},"metrics":dual4,"benchmarks":bench,"reference_strategies":old,"alternative_strategies":{"Adaptive Bond Rotation v1 · breadth/top 3":result,"Adaptive Dual Momentum · volatility target 6%":dual6},"alternative_allocations":{"Adaptive Dual Momentum · volatility target 6%":dual6_latest},"allocation":dual4_latest,"daily_actions":daily_actions,"rebalance_history":dual4_history,"diagnostics":{"rebalance_dates":dual4_latest.get("rebalance_dates"),"months_in_full_cash":dual4_latest.get("months_in_full_cash"),"average_risk_exposure":dual4_latest.get("average_risk_exposure"),"cumulative_half_turnover":dual4_latest.get("cumulative_half_turnover"),"universe_assets":len(assets),"selected_assets_latest":[{"ticker":dual4_latest.get("winner"),"weight":dual4_latest.get("risk_exposure"),"score":None}] if dual4_latest.get("winner") else []},"history":equity_before}
 (DATA/"dynamic_management.json").write_text(json.dumps(payload,indent=2),encoding="utf-8")
 print("Dynamic management complete",json.dumps({"metrics":{k:v for k,v in result.items() if k!="monthly_returns"},"allocation":payload["allocation"],"diagnostics":payload["diagnostics"]}))
