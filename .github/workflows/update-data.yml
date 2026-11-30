@@ -18,6 +18,8 @@ on:
       - scripts/returns.py
       - scripts/individual_bond_total_return.py
       - scripts/charts.py
+      - scripts/relative_bands.py
+      - relative-bands.html
       - charts.html
       - requirements.txt
       - .github/workflows/update-data.yml
