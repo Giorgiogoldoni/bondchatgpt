@@ -261,7 +261,9 @@ payload={
  "results":strategies,
  "allocation_latest":h4[-1] if h4 else {},
  "allocation_latest_rotation":breadth_history[-1] if breadth_history else {},
- "portfolio_history":portfolio_history,\n "inclusion_audit":inclusion_audit,\n "inclusion_months":inclusion_months,
+ "portfolio_history":portfolio_history,
+  "inclusion_audit":inclusion_audit,
+  "inclusion_months":inclusion_months,
  "rebalance_count":{"dual4":len(h4),"dual6":len(h6),"rotation":len(breadth_history)}
 }
 (DATA/"backtest_2018.json").write_text(json.dumps(payload,indent=2),encoding="utf-8")
