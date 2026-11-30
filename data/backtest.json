@@ -1,11 +1,13 @@
 {
-  "generated_at": "2026-11-30T07:14:39+00:00",
+  "generated_at": "2026-11-30T07:15:28+00:00",
   "period": "2022-01-03 to latest data",
   "rebalancing": "monthly; signal at month-end close applied next trading session",
   "methods": {
     "Antonacci Dual Momentum (adapted)": "Single strongest 12-month asset only if its 12m return beats both zero and XEON; otherwise XEON.",
     "Faber 10M SMA": "Equal-weight assets above 210-session SMA; otherwise XEON.",
     "Maximum Momentum Top1 (investibile)": "Best positive 40/35/25 blended momentum asset above MA200; monthly decision uses only prior data, otherwise XEON.",
+    "Composite Score Top1 (>=60)": "Highest 0-100 composite score (30% momentum percentile, 25% trend, 25% relative strength vs XEON, 20% risk) >=60; price above MA200 and RS>0, else XEON.",
+    "Composite Score Top3 (>=60)": "Equal-weight top three composite score assets >=60; price above MA200 and RS>0, else XEON.",
     "Momentum 3/6/12 Top2": "Top two positive blended momentum assets above MA200; equal weight; otherwise XEON.",
     "Momentum 3/6/12 Top3": "Top three positive blended momentum assets above MA200; equal weight; otherwise XEON.",
     "Momentum Top1 50% risk": "Half portfolio invested in the strongest eligible momentum ETF; remainder XEON.",
@@ -36,13 +38,13 @@
     "cash_benchmark": "XEON.DE",
     "currency_note": "LSE fallback symbols excluded pending listing currency validation; USD fund exposure may remain unhedged for EUR-listed shares."
   },
-  "metrics_definition": "CAGR based on actual calendar days; total return; annualized volatility; max drawdown; Sharpe ratio with 0% risk-free. No costs, taxes or slippage. Adjusted-close proxy. Month-end signals applied next session. Worst month and monthly returns included.",
+  "metrics_definition": "CAGR based on actual calendar days; total return; annualized volatility; max drawdown; Sharpe ratio calculated versus daily XEON return proxy. No costs, taxes or slippage. Adjusted-close proxy. Month-end signals applied next session. Worst month and monthly returns included.",
   "results": {
     "Antonacci Dual Momentum (adapted)": {
       "start": "2022-01-03",
       "end": "2026-11-27",
       "observations": 1259,
-      "total_return": 0.268335,
+      "total_return": 0.268334,
       "cagr": 0.049728,
       "max_drawdown": -0.121708,
       "volatility": 0.054454,
@@ -106,11 +108,11 @@
         },
         {
           "date": "2023-01-31",
-          "return": -0.010472
+          "return": -0.010473
         },
         {
           "date": "2023-02-28",
-          "return": 0.026773
+          "return": 0.026774
         },
         {
           "date": "2023-03-31",
@@ -138,7 +140,7 @@
         },
         {
           "date": "2023-09-30",
-          "return": 0.003118
+          "return": 0.003117
         },
         {
           "date": "2023-10-31",
@@ -170,7 +172,7 @@
         },
         {
           "date": "2024-05-31",
-          "return": 0.008212
+          "return": 0.008211
         },
         {
           "date": "2024-06-30",
@@ -194,7 +196,7 @@
         },
         {
           "date": "2024-11-30",
-          "return": 0.036572
+          "return": 0.036573
         },
         {
           "date": "2024-12-31",
@@ -262,7 +264,7 @@
         },
         {
           "date": "2026-04-30",
-          "return": 0.018123
+          "return": 0.018122
         },
         {
           "date": "2026-05-31",
@@ -278,7 +280,7 @@
         },
         {
           "date": "2026-08-31",
-          "return": -0.000992
+          "return": -0.000993
         },
         {
           "date": "2026-09-30",
@@ -554,15 +556,15 @@
       "start": "2022-01-03",
       "end": "2026-11-27",
       "observations": 1259,
-      "total_return": 0.149005,
+      "total_return": 0.149006,
       "cagr": 0.028764,
       "max_drawdown": -0.122403,
       "volatility": 0.05904,
       "sharpe_xeon": 0.1257,
       "annual_returns": {
-        "2022": -0.022497,
+        "2022": -0.022498,
         "2023": 0.043713,
-        "2024": 0.118253,
+        "2024": 0.118254,
         "2025": -0.038031,
         "2026": 0.046939
       },
@@ -614,7 +616,7 @@
         },
         {
           "date": "2022-12-31",
-          "return": -0.020758
+          "return": -0.020759
         },
         {
           "date": "2023-01-31",
@@ -654,7 +656,7 @@
         },
         {
           "date": "2023-10-31",
-          "return": -0.009744
+          "return": -0.009745
         },
         {
           "date": "2023-11-30",
@@ -670,7 +672,7 @@
         },
         {
           "date": "2024-02-29",
-          "return": 0.00751
+          "return": 0.007511
         },
         {
           "date": "2024-03-31",
@@ -706,7 +708,7 @@
         },
         {
           "date": "2024-11-30",
-          "return": 0.036572
+          "return": 0.036573
         },
         {
           "date": "2024-12-31",
@@ -734,7 +736,7 @@
         },
         {
           "date": "2025-06-30",
-          "return": 0.001625
+          "return": 0.001626
         },
         {
           "date": "2025-07-31",
@@ -790,7 +792,7 @@
         },
         {
           "date": "2026-08-31",
-          "return": -0.000992
+          "return": -0.000993
         },
         {
           "date": "2026-09-30",
@@ -806,21 +808,533 @@
         }
       ]
     },
+    "Composite Score Top1 (>=60)": {
+      "start": "2022-01-03",
+      "end": "2026-11-27",
+      "observations": 1259,
+      "total_return": 0.151047,
+      "cagr": 0.029137,
+      "max_drawdown": -0.122403,
+      "volatility": 0.061268,
+      "sharpe_xeon": 0.1291,
+      "annual_returns": {
+        "2022": -0.068706,
+        "2023": 0.083743,
+        "2024": 0.133099,
+        "2025": -0.041245,
+        "2026": 0.049795
+      },
+      "worst_month_return": -0.050723,
+      "monthly_returns": [
+        {
+          "date": "2022-01-31",
+          "return": -0.000614
+        },
+        {
+          "date": "2022-02-28",
+          "return": -0.000437
+        },
+        {
+          "date": "2022-03-31",
+          "return": -0.000355
+        },
+        {
+          "date": "2022-04-30",
+          "return": -0.00043
+        },
+        {
+          "date": "2022-05-31",
+          "return": -0.000586
+        },
+        {
+          "date": "2022-06-30",
+          "return": -0.000571
+        },
+        {
+          "date": "2022-07-31",
+          "return": -0.000638
+        },
+        {
+          "date": "2022-08-31",
+          "return": -8.2e-05
+        },
+        {
+          "date": "2022-09-30",
+          "return": 0.000282
+        },
+        {
+          "date": "2022-10-31",
+          "return": -0.008791
+        },
+        {
+          "date": "2022-11-30",
+          "return": -0.037231
+        },
+        {
+          "date": "2022-12-31",
+          "return": -0.020759
+        },
+        {
+          "date": "2023-01-31",
+          "return": 0.027757
+        },
+        {
+          "date": "2023-02-28",
+          "return": 0.004533
+        },
+        {
+          "date": "2023-03-31",
+          "return": 0.010929
+        },
+        {
+          "date": "2023-04-30",
+          "return": -0.001188
+        },
+        {
+          "date": "2023-05-31",
+          "return": 0.033802
+        },
+        {
+          "date": "2023-06-30",
+          "return": 0.000953
+        },
+        {
+          "date": "2023-07-31",
+          "return": 0.011984
+        },
+        {
+          "date": "2023-08-31",
+          "return": -0.006378
+        },
+        {
+          "date": "2023-09-30",
+          "return": -0.001511
+        },
+        {
+          "date": "2023-10-31",
+          "return": 0.000959
+        },
+        {
+          "date": "2023-11-30",
+          "return": -0.026241
+        },
+        {
+          "date": "2023-12-31",
+          "return": 0.026621
+        },
+        {
+          "date": "2024-01-31",
+          "return": 0.003412
+        },
+        {
+          "date": "2024-02-29",
+          "return": 0.007511
+        },
+        {
+          "date": "2024-03-31",
+          "return": 0.01035
+        },
+        {
+          "date": "2024-04-30",
+          "return": 0.003035
+        },
+        {
+          "date": "2024-05-31",
+          "return": 0.018904
+        },
+        {
+          "date": "2024-06-30",
+          "return": 0.017162
+        },
+        {
+          "date": "2024-07-31",
+          "return": 0.009934
+        },
+        {
+          "date": "2024-08-31",
+          "return": -0.007116
+        },
+        {
+          "date": "2024-09-30",
+          "return": 0.015596
+        },
+        {
+          "date": "2024-10-31",
+          "return": -0.009819
+        },
+        {
+          "date": "2024-11-30",
+          "return": 0.036573
+        },
+        {
+          "date": "2024-12-31",
+          "return": 0.02094
+        },
+        {
+          "date": "2025-01-31",
+          "return": 0.007576
+        },
+        {
+          "date": "2025-02-28",
+          "return": 0.009373
+        },
+        {
+          "date": "2025-03-31",
+          "return": -0.043585
+        },
+        {
+          "date": "2025-04-30",
+          "return": -0.050723
+        },
+        {
+          "date": "2025-05-31",
+          "return": 0.002533
+        },
+        {
+          "date": "2025-06-30",
+          "return": 0.001626
+        },
+        {
+          "date": "2025-07-31",
+          "return": 0.014254
+        },
+        {
+          "date": "2025-08-31",
+          "return": 0.00739
+        },
+        {
+          "date": "2025-09-30",
+          "return": 0.011087
+        },
+        {
+          "date": "2025-10-31",
+          "return": 0.004466
+        },
+        {
+          "date": "2025-11-30",
+          "return": 0.004447
+        },
+        {
+          "date": "2025-12-31",
+          "return": -0.007935
+        },
+        {
+          "date": "2026-01-31",
+          "return": 0.004109
+        },
+        {
+          "date": "2026-02-28",
+          "return": 0.003852
+        },
+        {
+          "date": "2026-03-31",
+          "return": -0.026182
+        },
+        {
+          "date": "2026-04-30",
+          "return": 0.008115
+        },
+        {
+          "date": "2026-05-31",
+          "return": 0.006521
+        },
+        {
+          "date": "2026-06-30",
+          "return": 0.026467
+        },
+        {
+          "date": "2026-07-31",
+          "return": -0.007885
+        },
+        {
+          "date": "2026-08-31",
+          "return": -0.000993
+        },
+        {
+          "date": "2026-09-30",
+          "return": 0.010404
+        },
+        {
+          "date": "2026-10-31",
+          "return": 0.001717
+        },
+        {
+          "date": "2026-11-30",
+          "return": 0.023594
+        }
+      ]
+    },
+    "Composite Score Top3 (>=60)": {
+      "start": "2022-01-03",
+      "end": "2026-11-27",
+      "observations": 1259,
+      "total_return": 0.087944,
+      "cagr": 0.017358,
+      "max_drawdown": -0.119389,
+      "volatility": 0.050598,
+      "sharpe_xeon": -0.0786,
+      "annual_returns": {
+        "2022": -0.064514,
+        "2023": 0.017572,
+        "2024": 0.118095,
+        "2025": -0.024669,
+        "2026": 0.048029
+      },
+      "worst_month_return": -0.049869,
+      "monthly_returns": [
+        {
+          "date": "2022-01-31",
+          "return": -0.000614
+        },
+        {
+          "date": "2022-02-28",
+          "return": -0.000437
+        },
+        {
+          "date": "2022-03-31",
+          "return": -0.000355
+        },
+        {
+          "date": "2022-04-30",
+          "return": -0.00043
+        },
+        {
+          "date": "2022-05-31",
+          "return": -0.000586
+        },
+        {
+          "date": "2022-06-30",
+          "return": -0.000571
+        },
+        {
+          "date": "2022-07-31",
+          "return": -0.000638
+        },
+        {
+          "date": "2022-08-31",
+          "return": -8.2e-05
+        },
+        {
+          "date": "2022-09-30",
+          "return": 0.000282
+        },
+        {
+          "date": "2022-10-31",
+          "return": -0.0142
+        },
+        {
+          "date": "2022-11-30",
+          "return": -0.019175
+        },
+        {
+          "date": "2022-12-31",
+          "return": -0.029159
+        },
+        {
+          "date": "2023-01-31",
+          "return": 0.024688
+        },
+        {
+          "date": "2023-02-28",
+          "return": -0.006177
+        },
+        {
+          "date": "2023-03-31",
+          "return": -0.049869
+        },
+        {
+          "date": "2023-04-30",
+          "return": 0.001612
+        },
+        {
+          "date": "2023-05-31",
+          "return": 0.013461
+        },
+        {
+          "date": "2023-06-30",
+          "return": 0.006123
+        },
+        {
+          "date": "2023-07-31",
+          "return": 0.009709
+        },
+        {
+          "date": "2023-08-31",
+          "return": -0.002207
+        },
+        {
+          "date": "2023-09-30",
+          "return": -0.001316
+        },
+        {
+          "date": "2023-10-31",
+          "return": -0.002835
+        },
+        {
+          "date": "2023-11-30",
+          "return": -0.000665
+        },
+        {
+          "date": "2023-12-31",
+          "return": 0.027023
+        },
+        {
+          "date": "2024-01-31",
+          "return": -0.000427
+        },
+        {
+          "date": "2024-02-29",
+          "return": 0.004533
+        },
+        {
+          "date": "2024-03-31",
+          "return": 0.003555
+        },
+        {
+          "date": "2024-04-30",
+          "return": -0.000953
+        },
+        {
+          "date": "2024-05-31",
+          "return": 0.01106
+        },
+        {
+          "date": "2024-06-30",
+          "return": 0.011548
+        },
+        {
+          "date": "2024-07-31",
+          "return": 0.013181
+        },
+        {
+          "date": "2024-08-31",
+          "return": 0.000441
+        },
+        {
+          "date": "2024-09-30",
+          "return": 0.01181
+        },
+        {
+          "date": "2024-10-31",
+          "return": 0.000899
+        },
+        {
+          "date": "2024-11-30",
+          "return": 0.038829
+        },
+        {
+          "date": "2024-12-31",
+          "return": 0.018352
+        },
+        {
+          "date": "2025-01-31",
+          "return": 0.011519
+        },
+        {
+          "date": "2025-02-28",
+          "return": 0.009019
+        },
+        {
+          "date": "2025-03-31",
+          "return": -0.045148
+        },
+        {
+          "date": "2025-04-30",
+          "return": -0.035519
+        },
+        {
+          "date": "2025-05-31",
+          "return": 0.005627
+        },
+        {
+          "date": "2025-06-30",
+          "return": 0.002921
+        },
+        {
+          "date": "2025-07-31",
+          "return": 0.007708
+        },
+        {
+          "date": "2025-08-31",
+          "return": 0.005865
+        },
+        {
+          "date": "2025-09-30",
+          "return": 0.007028
+        },
+        {
+          "date": "2025-10-31",
+          "return": 0.001822
+        },
+        {
+          "date": "2025-11-30",
+          "return": 0.005084
+        },
+        {
+          "date": "2025-12-31",
+          "return": 0.001006
+        },
+        {
+          "date": "2026-01-31",
+          "return": 0.002628
+        },
+        {
+          "date": "2026-02-28",
+          "return": 0.008509
+        },
+        {
+          "date": "2026-03-31",
+          "return": -0.021079
+        },
+        {
+          "date": "2026-04-30",
+          "return": -0.001444
+        },
+        {
+          "date": "2026-05-31",
+          "return": 0.007305
+        },
+        {
+          "date": "2026-06-30",
+          "return": 0.027769
+        },
+        {
+          "date": "2026-07-31",
+          "return": -0.007038
+        },
+        {
+          "date": "2026-08-31",
+          "return": -0.005575
+        },
+        {
+          "date": "2026-09-30",
+          "return": 0.006521
+        },
+        {
+          "date": "2026-10-31",
+          "return": 0.009615
+        },
+        {
+          "date": "2026-11-30",
+          "return": 0.020689
+        }
+      ]
+    },
     "Momentum 3/6/12 Top2": {
       "start": "2022-01-03",
       "end": "2026-11-27",
       "observations": 1259,
-      "total_return": 0.059948,
-      "cagr": 0.011957,
+      "total_return": 0.059949,
+      "cagr": 0.011958,
       "max_drawdown": -0.122127,
       "volatility": 0.055822,
       "sharpe_xeon": -0.1597,
       "annual_returns": {
         "2022": -0.026909,
-        "2023": -0.02476,
+        "2023": -0.024759,
         "2024": 0.110166,
         "2025": -0.039055,
-        "2026": 0.046966
+        "2026": 0.046967
       },
       "worst_month_return": -0.074055,
       "monthly_returns": [
@@ -870,7 +1384,7 @@
         },
         {
           "date": "2022-12-31",
-          "return": -0.025177
+          "return": -0.025178
         },
         {
           "date": "2023-01-31",
@@ -894,7 +1408,7 @@
         },
         {
           "date": "2023-06-30",
-          "return": 0.005145
+          "return": 0.005146
         },
         {
           "date": "2023-07-31",
@@ -958,7 +1472,7 @@
         },
         {
           "date": "2024-10-31",
-          "return": -0.007655
+          "return": -0.007656
         },
         {
           "date": "2024-11-30",
@@ -1018,7 +1532,7 @@
         },
         {
           "date": "2026-01-31",
-          "return": 0.002391
+          "return": 0.002392
         },
         {
           "date": "2026-02-28",
@@ -1069,11 +1583,11 @@
       "total_return": 0.054242,
       "cagr": 0.010843,
       "max_drawdown": -0.146044,
-      "volatility": 0.054199,
+      "volatility": 0.0542,
       "sharpe_xeon": -0.186,
       "annual_returns": {
-        "2022": -0.030883,
-        "2023": -0.030813,
+        "2022": -0.030884,
+        "2023": -0.030812,
         "2024": 0.099202,
         "2025": -0.023418,
         "2026": 0.045611
@@ -1162,7 +1676,7 @@
         },
         {
           "date": "2023-09-30",
-          "return": -0.001315
+          "return": -0.001316
         },
         {
           "date": "2023-10-31",
@@ -1182,7 +1696,7 @@
         },
         {
           "date": "2024-02-29",
-          "return": 0.004532
+          "return": 0.004533
         },
         {
           "date": "2024-03-31",
@@ -1266,7 +1780,7 @@
         },
         {
           "date": "2025-11-30",
-          "return": 0.005083
+          "return": 0.005084
         },
         {
           "date": "2025-12-31",
@@ -1274,7 +1788,7 @@
         },
         {
           "date": "2026-01-31",
-          "return": 0.007027
+          "return": 0.007028
         },
         {
           "date": "2026-02-28",
@@ -1330,7 +1844,7 @@
       "annual_returns": {
         "2022": -0.01147,
         "2023": 0.038891,
-        "2024": 0.077701,
+        "2024": 0.077702,
         "2025": -0.00744,
         "2026": 0.033486
       },
@@ -1410,7 +1924,7 @@
         },
         {
           "date": "2023-07-31",
-          "return": 0.007315
+          "return": 0.007314
         },
         {
           "date": "2023-08-31",
@@ -1426,7 +1940,7 @@
         },
         {
           "date": "2023-11-30",
-          "return": -0.011525
+          "return": -0.011526
         },
         {
           "date": "2023-12-31",
@@ -1438,7 +1952,7 @@
         },
         {
           "date": "2024-02-29",
-          "return": 0.005451
+          "return": 0.005452
         },
         {
           "date": "2024-03-31",
@@ -1558,7 +2072,7 @@
         },
         {
           "date": "2026-08-31",
-          "return": 0.000401
+          "return": 0.0004
         },
         {
           "date": "2026-09-30",
@@ -1578,17 +2092,17 @@
       "start": "2022-01-03",
       "end": "2026-11-27",
       "observations": 1259,
-      "total_return": 0.078503,
+      "total_return": 0.078504,
       "cagr": 0.015549,
       "max_drawdown": -0.085938,
       "volatility": 0.039057,
       "sharpe_xeon": -0.1597,
       "annual_returns": {
         "2022": -0.019004,
-        "2023": -0.007292,
+        "2023": -0.007291,
         "2024": 0.088265,
         "2025": -0.020404,
-        "2026": 0.038844
+        "2026": 0.038845
       },
       "worst_month_return": -0.051488,
       "monthly_returns": [
@@ -1694,7 +2208,7 @@
         },
         {
           "date": "2024-02-29",
-          "return": 0.00486
+          "return": 0.004861
         },
         {
           "date": "2024-03-31",
@@ -1706,7 +2220,7 @@
         },
         {
           "date": "2024-05-31",
-          "return": 0.006026
+          "return": 0.006025
         },
         {
           "date": "2024-06-30",
@@ -1754,7 +2268,7 @@
         },
         {
           "date": "2025-05-31",
-          "return": 0.00103
+          "return": 0.001029
         },
         {
           "date": "2025-06-30",
@@ -1778,7 +2292,7 @@
         },
         {
           "date": "2025-11-30",
-          "return": 0.004187
+          "return": 0.004188
         },
         {
           "date": "2025-12-31",
@@ -1962,7 +2476,7 @@
         },
         {
           "date": "2024-05-31",
-          "return": 0.004765
+          "return": 0.004764
         },
         {
           "date": "2024-06-30",
@@ -2091,7 +2605,7 @@
       "end": "2026-11-27",
       "observations": 1259,
       "total_return": 0.063149,
-      "cagr": 0.01258,
+      "cagr": 0.012581,
       "max_drawdown": -0.113067,
       "volatility": 0.04142,
       "sharpe_xeon": -0.2176,
@@ -2218,7 +2732,7 @@
         },
         {
           "date": "2024-05-31",
-          "return": 0.004765
+          "return": 0.004764
         },
         {
           "date": "2024-06-30",
@@ -2346,7 +2860,7 @@
       "start": "2022-01-03",
       "end": "2026-11-27",
       "observations": 1259,
-      "total_return": 0.078183,
+      "total_return": 0.078182,
       "cagr": 0.015488,
       "max_drawdown": -0.103564,
       "volatility": 0.031892,
@@ -2426,7 +2940,7 @@
         },
         {
           "date": "2023-05-31",
-          "return": 0.004682
+          "return": 0.004683
         },
         {
           "date": "2023-06-30",
@@ -2603,14 +3117,14 @@
       "end": "2026-11-27",
       "observations": 1259,
       "total_return": 0.039297,
-      "cagr": 0.0079,
-      "max_drawdown": -0.122056,
+      "cagr": 0.007901,
+      "max_drawdown": -0.122055,
       "volatility": 0.052344,
       "sharpe_xeon": -0.2492,
       "annual_returns": {
-        "2022": -0.022497,
-        "2023": -0.038219,
-        "2024": 0.087498,
+        "2022": -0.022498,
+        "2023": -0.038218,
+        "2024": 0.087499,
         "2025": -0.032388,
         "2026": 0.050547
       },
@@ -2662,7 +3176,7 @@
         },
         {
           "date": "2022-12-31",
-          "return": -0.020758
+          "return": -0.020759
         },
         {
           "date": "2023-01-31",
@@ -2682,7 +3196,7 @@
         },
         {
           "date": "2023-05-31",
-          "return": 0.017766
+          "return": 0.017767
         },
         {
           "date": "2023-06-30",
@@ -2698,11 +3212,11 @@
         },
         {
           "date": "2023-09-30",
-          "return": 0.000829
+          "return": 0.000828
         },
         {
           "date": "2023-10-31",
-          "return": -0.006958
+          "return": -0.006959
         },
         {
           "date": "2023-11-30",
@@ -2718,7 +3232,7 @@
         },
         {
           "date": "2024-02-29",
-          "return": -0.001384
+          "return": -0.001383
         },
         {
           "date": "2024-03-31",
@@ -2726,11 +3240,11 @@
         },
         {
           "date": "2024-04-30",
-          "return": 0.003157
+          "return": 0.003156
         },
         {
           "date": "2024-05-31",
-          "return": 0.000352
+          "return": 0.000353
         },
         {
           "date": "2024-06-30",
@@ -2810,7 +3324,7 @@
         },
         {
           "date": "2026-01-31",
-          "return": 0.002391
+          "return": 0.002392
         },
         {
           "date": "2026-02-28",
@@ -3550,7 +4064,7 @@
         },
         {
           "date": "2025-06-30",
-          "return": -0.00552
+          "return": -0.005519
         },
         {
           "date": "2025-07-31",
@@ -3626,23 +4140,23 @@
       "start": "2022-01-03",
       "end": "2026-11-27",
       "observations": 1259,
-      "total_return": 2.926009,
+      "total_return": 2.926012,
       "cagr": 0.322098,
       "max_drawdown": -0.139448,
       "volatility": 0.117348,
       "sharpe_xeon": 2.2036,
       "annual_returns": {
         "2022": 0.392665,
-        "2023": 0.401657,
+        "2023": 0.401658,
         "2024": 0.300258,
-        "2025": 0.220822,
+        "2025": 0.220823,
         "2026": 0.267012
       },
       "worst_month_return": 0.0,
       "monthly_returns": [
         {
           "date": "2022-01-31",
-          "return": 0.008532
+          "return": 0.008531
         },
         {
           "date": "2022-02-28",
@@ -3650,11 +4164,11 @@
         },
         {
           "date": "2022-03-31",
-          "return": 0.021824
+          "return": 0.021825
         },
         {
           "date": "2022-04-30",
-          "return": 0.051592
+          "return": 0.051591
         },
         {
           "date": "2022-05-31",
@@ -3694,7 +4208,7 @@
         },
         {
           "date": "2023-02-28",
-          "return": 0.026773
+          "return": 0.026774
         },
         {
           "date": "2023-03-31",
@@ -3702,7 +4216,7 @@
         },
         {
           "date": "2023-04-30",
-          "return": 0.00501
+          "return": 0.005011
         },
         {
           "date": "2023-05-31",
@@ -3718,7 +4232,7 @@
         },
         {
           "date": "2023-08-31",
-          "return": 0.021783
+          "return": 0.021784
         },
         {
           "date": "2023-09-30",
@@ -3726,7 +4240,7 @@
         },
         {
           "date": "2023-10-31",
-          "return": 0.006861
+          "return": 0.006862
         },
         {
           "date": "2023-11-30",
@@ -3742,7 +4256,7 @@
         },
         {
           "date": "2024-02-29",
-          "return": 0.008677
+          "return": 0.008676
         },
         {
           "date": "2024-03-31",
@@ -3750,7 +4264,7 @@
         },
         {
           "date": "2024-04-30",
-          "return": 0.014746
+          "return": 0.014747
         },
         {
           "date": "2024-05-31",
@@ -3830,7 +4344,7 @@
         },
         {
           "date": "2025-12-31",
-          "return": 0.006172
+          "return": 0.006173
         },
         {
           "date": "2026-01-31",
@@ -3883,16 +4397,16 @@
     "Antonacci Dual Momentum (adapted)": {
       "2022-2024": {
         "months": 36,
-        "total_return": 0.209554,
+        "total_return": 0.209553,
         "cagr": 0.067424,
-        "max_drawdown": -0.04158,
+        "max_drawdown": -0.041581,
         "volatility": 0.044372,
-        "sharpe_xeon": 0.9338
+        "sharpe_xeon": 0.9337
       },
       "2025-2026": {
         "months": 23,
-        "total_return": 0.048596,
-        "cagr": 0.026286,
+        "total_return": 0.048594,
+        "cagr": 0.026285,
         "max_drawdown": -0.0916,
         "volatility": 0.066211,
         "sharpe_xeon": 0.0804
@@ -3921,8 +4435,8 @@
         "months": 36,
         "total_return": 0.140875,
         "cagr": 0.046237,
-        "max_drawdown": -0.043327,
-        "volatility": 0.048655,
+        "max_drawdown": -0.043328,
+        "volatility": 0.048656,
         "sharpe_xeon": 0.4533
       },
       "2025-2026": {
@@ -3934,19 +4448,55 @@
         "sharpe_xeon": -0.255
       }
     },
+    "Composite Score Top1 (>=60)": {
+      "2022-2024": {
+        "months": 36,
+        "total_return": 0.143616,
+        "cagr": 0.047099,
+        "max_drawdown": -0.068707,
+        "volatility": 0.052715,
+        "sharpe_xeon": 0.4375
+      },
+      "2025-2026": {
+        "months": 23,
+        "total_return": 0.006498,
+        "cagr": 0.003548,
+        "max_drawdown": -0.092097,
+        "volatility": 0.063372,
+        "sharpe_xeon": -0.2565
+      }
+    },
+    "Composite Score Top3 (>=60)": {
+      "2022-2024": {
+        "months": 36,
+        "total_return": 0.064343,
+        "cagr": 0.021617,
+        "max_drawdown": -0.094847,
+        "volatility": 0.052186,
+        "sharpe_xeon": -0.0185
+      },
+      "2025-2026": {
+        "months": 23,
+        "total_return": 0.022175,
+        "cagr": 0.012065,
+        "max_drawdown": -0.079063,
+        "volatility": 0.055733,
+        "sharpe_xeon": -0.1549
+      }
+    },
     "Momentum 3/6/12 Top2": {
       "2022-2024": {
         "months": 36,
-        "total_return": 0.053543,
+        "total_return": 0.053542,
         "cagr": 0.018049,
-        "max_drawdown": -0.084303,
+        "max_drawdown": -0.084304,
         "volatility": 0.060486,
         "sharpe_xeon": -0.0642
       },
       "2025-2026": {
         "months": 23,
-        "total_return": 0.006077,
-        "cagr": 0.003318,
+        "total_return": 0.006078,
+        "cagr": 0.003319,
         "max_drawdown": -0.091207,
         "volatility": 0.062022,
         "sharpe_xeon": -0.2669
@@ -3963,25 +4513,25 @@
       },
       "2025-2026": {
         "months": 23,
-        "total_return": 0.021124,
-        "cagr": 0.011496,
+        "total_return": 0.021126,
+        "cagr": 0.011497,
         "max_drawdown": -0.079063,
-        "volatility": 0.055182,
+        "volatility": 0.055183,
         "sharpe_xeon": -0.1667
       }
     },
     "Momentum Top1 50% risk": {
       "2022-2024": {
         "months": 36,
-        "total_return": 0.106775,
+        "total_return": 0.106774,
         "cagr": 0.035405,
-        "max_drawdown": -0.015353,
-        "volatility": 0.024994,
+        "max_drawdown": -0.015354,
+        "volatility": 0.024995,
         "sharpe_xeon": 0.4427
       },
       "2025-2026": {
         "months": 23,
-        "total_return": 0.025798,
+        "total_return": 0.025797,
         "cagr": 0.014024,
         "max_drawdown": -0.044571,
         "volatility": 0.031237,
@@ -4009,7 +4559,7 @@
     "Hybrid Top2/MA200 50-50": {
       "2022-2024": {
         "months": 36,
-        "total_return": 0.042978,
+        "total_return": 0.042977,
         "cagr": 0.014536,
         "max_drawdown": -0.08017,
         "volatility": 0.048476,
@@ -4027,11 +4577,11 @@
     "Hybrid Top2/Faber 50-50": {
       "2022-2024": {
         "months": 36,
-        "total_return": 0.036532,
-        "cagr": 0.012382,
+        "total_return": 0.036531,
+        "cagr": 0.012381,
         "max_drawdown": -0.086754,
         "volatility": 0.049102,
-        "sharpe_xeon": -0.2024
+        "sharpe_xeon": -0.2025
       },
       "2025-2026": {
         "months": 23,
@@ -4045,8 +4595,8 @@
     "Trend MA200": {
       "2022-2024": {
         "months": 36,
-        "total_return": 0.031524,
-        "cagr": 0.010701,
+        "total_return": 0.031525,
+        "cagr": 0.010702,
         "max_drawdown": -0.076401,
         "volatility": 0.039841,
         "sharpe_xeon": -0.3004
@@ -4063,15 +4613,15 @@
     "Category rotation Top2": {
       "2022-2024": {
         "months": 36,
-        "total_return": 0.022404,
+        "total_return": 0.022403,
         "cagr": 0.007628,
-        "max_drawdown": -0.089738,
+        "max_drawdown": -0.089739,
         "volatility": 0.057676,
         "sharpe_xeon": -0.2437
       },
       "2025-2026": {
         "months": 23,
-        "total_return": 0.016523,
+        "total_return": 0.016524,
         "cagr": 0.009001,
         "max_drawdown": -0.083019,
         "volatility": 0.054733,
@@ -4125,7 +4675,7 @@
       },
       "2025-2026": {
         "months": 23,
-        "total_return": 0.039862,
+        "total_return": 0.039863,
         "cagr": 0.021603,
         "max_drawdown": -0.029313,
         "volatility": 0.029419,
@@ -4135,16 +4685,16 @@
     "Maximum Return Ex-Post (ORACLE, non-investibile)": {
       "2022-2024": {
         "months": 36,
-        "total_return": 1.538152,
-        "cagr": 0.376361,
+        "total_return": 1.538159,
+        "cagr": 0.376363,
         "max_drawdown": 0,
         "volatility": 0.057558,
         "sharpe_xeon": 5.0901
       },
       "2025-2026": {
         "months": 23,
-        "total_return": 0.546795,
-        "cagr": 0.269341,
+        "total_return": 0.546796,
+        "cagr": 0.269342,
         "max_drawdown": 0,
         "volatility": 0.034846,
         "sharpe_xeon": 5.9899
@@ -4155,6 +4705,8 @@
     "Antonacci Dual Momentum (adapted)": 22,
     "Faber 10M SMA": 36,
     "Maximum Momentum Top1 (investibile)": 24,
+    "Composite Score Top1 (>=60)": 26,
+    "Composite Score Top3 (>=60)": 36,
     "Momentum 3/6/12 Top2": 30,
     "Momentum 3/6/12 Top3": 35,
     "Momentum Top1 50% risk": 24,
@@ -4171,6 +4723,8 @@
     "Antonacci Dual Momentum (adapted)": 22.0,
     "Faber 10M SMA": 8.5841,
     "Maximum Momentum Top1 (investibile)": 24.0,
+    "Composite Score Top1 (>=60)": 26.0,
+    "Composite Score Top3 (>=60)": 17.6667,
     "Momentum 3/6/12 Top2": 20.5,
     "Momentum 3/6/12 Top3": 17.0,
     "Momentum Top1 50% risk": 12.0,
@@ -4187,6 +4741,8 @@
     "Antonacci Dual Momentum (adapted)": 12,
     "Faber 10M SMA": 10,
     "Maximum Momentum Top1 (investibile)": 12,
+    "Composite Score Top1 (>=60)": 10,
+    "Composite Score Top3 (>=60)": 10,
     "Momentum 3/6/12 Top2": 12,
     "Momentum 3/6/12 Top3": 12,
     "Momentum Top1 50% risk": 12,
@@ -4203,6 +4759,8 @@
     "Antonacci Dual Momentum (adapted)": 0.8,
     "Faber 10M SMA": 11.46,
     "Maximum Momentum Top1 (investibile)": 0.8,
+    "Composite Score Top1 (>=60)": 0.84,
+    "Composite Score Top3 (>=60)": 2.51,
     "Momentum 3/6/12 Top2": 1.61,
     "Momentum 3/6/12 Top3": 2.41,
     "Momentum Top1 50% risk": 0.8,
@@ -4236,6 +4794,14 @@
     "Maximum Momentum Top1 (investibile)": {
       "MINT.MI": 1.0
     },
+    "Composite Score Top1 (>=60)": {
+      "MINT.MI": 1
+    },
+    "Composite Score Top3 (>=60)": {
+      "MINT.MI": 0.3333333333333333,
+      "IUSU.DE": 0.3333333333333333,
+      "LDCU.MI": 0.3333333333333333
+    },
     "Momentum 3/6/12 Top2": {
       "MINT.MI": 0.5,
       "IUSU.DE": 0.5
@@ -4255,33 +4821,33 @@
       "XEON.DE": 0.30000000000000004
     },
     "Hybrid Top2/MA200 50-50": {
-      "COVR.DE": 0.038461538461538464,
-      "EATA.MI": 0.038461538461538464,
-      "PJS1.MI": 0.038461538461538464,
-      "IS3M.DE": 0.038461538461538464,
-      "EMLI.MI": 0.038461538461538464,
-      "MINT.MI": 0.28846153846153844,
       "LDCU.MI": 0.038461538461538464,
-      "IUSU.DE": 0.28846153846153844,
       "AT1.MI": 0.038461538461538464,
+      "COVR.DE": 0.038461538461538464,
+      "EMLI.MI": 0.038461538461538464,
       "STHY.MI": 0.038461538461538464,
+      "EATA.MI": 0.038461538461538464,
+      "IUSU.DE": 0.28846153846153844,
+      "IS3M.DE": 0.038461538461538464,
       "AT1D.MI": 0.038461538461538464,
+      "EMLB.MI": 0.038461538461538464,
       "PJSR.MI": 0.038461538461538464,
-      "EMLB.MI": 0.038461538461538464
+      "PJS1.MI": 0.038461538461538464,
+      "MINT.MI": 0.28846153846153844
     },
     "Hybrid Top2/Faber 50-50": {
-      "COVR.DE": 0.041666666666666664,
-      "PJS1.MI": 0.041666666666666664,
-      "IS3M.DE": 0.041666666666666664,
-      "EMLI.MI": 0.041666666666666664,
-      "MINT.MI": 0.2916666666666667,
       "LDCU.MI": 0.041666666666666664,
-      "IUSU.DE": 0.2916666666666667,
       "AT1.MI": 0.041666666666666664,
+      "COVR.DE": 0.041666666666666664,
+      "EMLI.MI": 0.041666666666666664,
       "STHY.MI": 0.041666666666666664,
+      "IUSU.DE": 0.2916666666666667,
+      "IS3M.DE": 0.041666666666666664,
       "AT1D.MI": 0.041666666666666664,
+      "EMLB.MI": 0.041666666666666664,
       "PJSR.MI": 0.041666666666666664,
-      "EMLB.MI": 0.041666666666666664
+      "PJS1.MI": 0.041666666666666664,
+      "MINT.MI": 0.2916666666666667
     },
     "Trend MA200": {
       "IUSU.DE": 0.07692307692307693,
@@ -4336,6 +4902,26 @@
       "EATA.MI": 0.038461538461538464,
       "EAT1.MI": 0.038461538461538464
     }
+  },
+  "score_definition": {
+    "scale": "0-100",
+    "weights": {
+      "momentum": 0.3,
+      "trend": 0.25,
+      "relative_strength_vs_XEON": 0.25,
+      "risk": 0.2
+    },
+    "momentum": "Percentile rank of positive 40/35/25 blended 3/6/12m returns.",
+    "trend": "40 points price above MA50; 40 above MA200; 20 MA200 rising vs 20 sessions prior.",
+    "relative_strength": "Percentile rank of positive weighted excess return vs XEON across 3/6/12m.",
+    "risk": "Average percentile preference for lower 63-session annualized volatility and shallower 126-session drawdown.",
+    "bands": {
+      "BUY": ">=75",
+      "HOLD": ">=55",
+      "WATCH": ">=40",
+      "SELL": "<40"
+    },
+    "backtest_filter": "Composite-score strategy requires score >=60, price above MA200, and relative strength vs XEON positive; otherwise XEON."
   },
   "benchmark_notes": {
     "XEON": "Risk-free/cash proxy (not literally risk-free; swap counterparty and fund risks remain).",
