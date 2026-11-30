@@ -9,6 +9,7 @@
 <div class="card"><h2>Regime tecnico</h2><div id="regime">In caricamento</div><p class="muted" id="breadth"></p></div>
 <div class="card"><h2>Universo</h2><div id="count">—</div><p class="muted">Asset con dati sufficienti per i segnali</p></div>
 </section>
+<section class="card"><h2>💶 Rendimenti totali (cedole reinvestite)</h2><p class="muted">Total Return proxy su prezzi Yahoo auto_adjust: variazione prezzo rettificata per distribuzioni. Ordinamento iniziale per rendimento 12 mesi. Valori nella valuta del feed; attenzione al cambio e ai listing fallback.</p><div id="returns">Caricamento rendimenti…</div></section>
 <section class="card"><h2>🏆 Top Momentum (3/6/12 mesi)</h2><p class="muted">Score = 40% momentum 3m + 35% 6m + 25% 12m. Classifica solo strumenti con storia sufficiente.</p><div class="scroll"><table id="top"><thead><tr><th>Rank</th><th>ETF</th><th>Categoria</th><th>Score</th><th>3m</th><th>6m</th><th>12m</th><th>Mom. signal</th><th>Trend signal</th><th>Combined</th></tr></thead><tbody></tbody></table></div></section>
 <section class="card"><h2>🔄 Rotazione per segmento</h2><div class="scroll"><table id="rotation"><thead><tr><th>Categoria</th><th>ETF</th><th>Score medio</th><th>Leader</th></tr></thead><tbody></tbody></table></div></section>
 <section class="card"><h2>🚦 Segnali completi</h2><p class="muted">BUY: momentum positivo e prezzo sopra MA50/MA200. HOLD: momentum positivo sopra MA200. SELL: altrimenti. Segnali puramente tecnici.</p><div class="scroll"><table id="signals"><thead><tr><th>ETF</th><th>Categoria</th><th>Prezzo</th><th>1m</th><th>3m</th><th>6m</th><th>12m</th><th>MA50</th><th>MA200</th><th>Trend</th><th>Mom. signal</th><th>Trend signal</th><th>Combined</th><th>Predictor</th></tr></thead><tbody></tbody></table></div></section>
@@ -32,15 +33,18 @@ async function load(){
   status.textContent='Caricamento dati…';
   const diagnostics=[];
   try{
-    const [u,l,q,s,b]=await Promise.all([
+    const [u,l,q,s,r,b]=await Promise.all([
       json('universe.json'),json('data/latest.json'),json('data/quality.json').catch(e=>{diagnostics.push('quality.json: '+e);return null;}),
-      json('data/signals.json'),json('data/backtest.json').catch(e=>{diagnostics.push('backtest.json: '+e);return null;})
+      json('data/signals.json'),json('data/returns.json'),json('data/backtest.json').catch(e=>{diagnostics.push('backtest.json: '+e);return null;})
     ]);
     status.innerHTML='<b class="'+(l.data_status==='PASS'?'good':'warn')+'">'+(l.data_status||'STATUS N/D')+'</b> · '+l.symbols_ok+'/'+l.symbols_requested+' ETF feed · OHLCV '+l.symbols_ohlcv_ok;
     document.getElementById('stamp').textContent='Snapshot '+(l.generated_at||'—')+' · ultima data comune '+(l.latest_common_date||'—');
     document.getElementById('regime').innerHTML='<b>'+((s.regime&&s.regime.label)||'N/D')+'</b>';
     document.getElementById('breadth').textContent=(s.regime?.above_200d??'—')+' / '+(s.regime?.valid_trend_assets??'—')+' sopra MA200 ('+pct(s.regime?.breadth)+')';
     document.getElementById('count').textContent=(s.assets||[]).length+' segnali calcolati';
+    const ra=(r.assets||[]).slice().sort((a,z)=>(z.returns['12M']??-999)-(a.returns['12M']??-999));
+    const rp=x=>x==null?'—':(Number(x)*100).toFixed(2)+'%';
+    document.getElementById('returns').innerHTML='<p class="muted">Aggiornamento: '+(r.generated_at||'—')+' · '+ra.length+' strumenti · '+r.method+'</p><div class="scroll"><table><thead><tr><th>ETF</th><th>Categoria</th><th>1M</th><th>3M</th><th>6M</th><th>12M</th><th>YTD</th><th>2Y</th><th>3Y CAGR</th><th>5Y CAGR</th><th>Da inizio dati</th><th>Start</th></tr></thead><tbody>'+ra.map(x=>'<tr><td><b>'+x.ticker+'</b></td><td>'+x.category+'</td><td>'+rp(x.returns['1M'])+'</td><td>'+rp(x.returns['3M'])+'</td><td>'+rp(x.returns['6M'])+'</td><td><b>'+rp(x.returns['12M'])+'</b></td><td>'+rp(x.returns['YTD'])+'</td><td>'+rp(x.returns['2Y'])+'</td><td>'+rp(x.returns['3Y_CAGR'])+'</td><td>'+rp(x.returns['5Y_CAGR'])+'</td><td>'+rp(x.returns['SINCE_START'])+'</td><td>'+x.first_date+'</td></tr>').join('')+'</tbody></table></div><p class="muted">'+r.currency_caveat+' · Il 5Y/CAGR può essere N/D se la serie è più breve. Il rendimento adjusted è una proxy, non un dato Total Return certificato.</p>';
     const top=(s.assets||[]).filter(x=>x.momentum_score!=null).sort((a,z)=>z.momentum_score-a.momentum_score).slice(0,12);
     document.querySelector('#top tbody').innerHTML=top.map((x,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+x.ticker+'</b></td><td>'+x.category+'</td><td>'+pct(x.momentum_score)+'</td><td>'+pct(x.mom_3m)+'</td><td>'+pct(x.mom_6m)+'</td><td>'+pct(x.mom_12m)+'</td><td>'+tag(x.momentum_signal)+'</td><td>'+tag(x.trend_signal)+'</td><td>'+tag(x.signal)+'</td></tr>').join('');
     document.querySelector('#rotation tbody').innerHTML=Object.entries(s.category_rotation||{}).sort((a,z)=>(z[1].average_score??-99)-(a[1].average_score??-99)).map(([k,v])=>'<tr><td>'+k.replaceAll('_',' ')+'</td><td>'+v.count+'</td><td>'+pct(v.average_score)+'</td><td>'+v.leader+'</td></tr>').join('');
