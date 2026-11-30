@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T09:07:04+00:00",
+  "generated_at": "2026-11-30T09:08:45+00:00",
   "checks": [
     {
       "ticker": "XEON.DE",
@@ -318,11 +318,11 @@
       "feed_ticker": "LDCE.MI",
       "fallback_used": false,
       "feed_venue": "primary mapping",
-      "rows": 1268,
-      "ohlcv_rows": 1268,
+      "rows": 1269,
+      "ohlcv_rows": 1269,
       "first": "2021-11-30",
-      "last": "2026-11-27",
-      "stale_days": 3,
+      "last": "2026-11-30",
+      "stale_days": 0,
       "duplicate_dates": 0,
       "missing_ohlc": 0
     },
