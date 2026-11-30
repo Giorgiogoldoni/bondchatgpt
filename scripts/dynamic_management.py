@@ -143,7 +143,7 @@ def metrics(s):
     rf=returns.loc[s.index,CASH] if CASH in returns else pd.Series(0,index=s.index)
     sharpe=float((s-rf).mean()*252/vol) if vol else None
     monthly=s.resample("ME").apply(lambda x:(1+x).prod()-1)
-    return {"start":str(s.index[0].date()),"end":str(s.index[-1].date()),"observations":len(s),"total_return":round(float(eq.iloc[-1]-1),6),"cagr":round(cagr,6) if cagr is not None else None,"max_drawdown":round(dd,6),"volatility":round(vol,6),"sharpe_xeon":round(sharpe,4) if sharpe is not None else None,"worst_month":round(float(monthly.min()),6),"monthly_returns":[{"date":str(d.date()),"return":round(float(v),6)} for d,v in monthly.items()]}
+    return {"start":str(s.index[0].date()),"end":str(s.index[-1].date()),"observations":len(s),"total_return":round(float(eq.iloc[-1]-1),6),"cagr":round(cagr,6) if cagr is not None else None,"max_drawdown":round(dd,6),"volatility":round(vol,6),"sharpe_xeon":round(sharpe,4) if sharpe is not None else None,"worst_month":round(float(monthly.min()),6),"equity_curve":[{"date":str(d.date()),"value":round(float(v),6)} for d,v in eq.items()],"monthly_returns":[{"date":str(d.date()),"return":round(float(v),6)} for d,v in monthly.items()]}
 
 result=metrics(vals)
 bench={}
