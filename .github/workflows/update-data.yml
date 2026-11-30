@@ -12,6 +12,8 @@ on:
       - scripts/engine.py
       - scripts/scoring.py
       - scripts/backtest.py
+      - scripts/dynamic_management.py
+      - dynamic.html
       - scripts/returns.py
       - scripts/individual_bond_total_return.py
       - scripts/charts.py
@@ -56,6 +58,8 @@ jobs:
         run: python scripts/charts.py
       - name: Run historical backtests
         run: python scripts/backtest.py
+      - name: Run adaptive dynamic allocation backtest
+        run: python scripts/dynamic_management.py
       - name: Calculate total returns including adjusted distributions
         run: python scripts/returns.py
       - name: Calculate daily BTP 2072 total return and XEON comparison
