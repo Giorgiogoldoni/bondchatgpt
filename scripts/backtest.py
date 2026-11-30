@@ -90,19 +90,20 @@ for month,grp in ret.loc[dates].groupby(ret.loc[dates].index.to_period("M")):
     else:
         oracle_daily.extend([float(grp.loc[d,cash]) for d in grp.index])
 results["Maximum Return Ex-Post (ORACLE, non-investibile)"]=summarize(oracle_daily)
-def period_summary(monthly_rows):
+def period_summary(monthly_rows,rf_monthly_rows):
  rows=[x for x in monthly_rows if x["return"] is not None]
  if not rows:return {}
- vals=[x["return"] for x in rows];eq=1;peak=1;dd=0
+ vals=[x["return"] for x in rows];rfmap={x["date"]:x["return"] for x in rf_monthly_rows};excess=[v-rfmap.get(x["date"],0.0) for v,x in zip(vals,rows)];eq=1;peak=1;dd=0
  for v in vals:eq*=1+v;peak=max(peak,eq);dd=min(dd,eq/peak-1)
  days=(pd.Timestamp(rows[-1]["date"])-pd.Timestamp(rows[0]["date"])).days
  cagr=eq**(365.25/days)-1 if days>0 and eq>0 else None
  avg=float(np.mean(vals));sd=float(np.std(vals,ddof=1)) if len(vals)>1 else 0
- return {"months":len(rows),"total_return":round(eq-1,6),"cagr":round(cagr,6) if cagr is not None else None,"max_drawdown":round(dd,6),"volatility":round(sd*math.sqrt(12),6),"sharpe_rf0":round(avg/sd*math.sqrt(12),4) if sd else None}
+ return {"months":len(rows),"total_return":round(eq-1,6),"cagr":round(cagr,6) if cagr is not None else None,"max_drawdown":round(dd,6),"volatility":round(sd*math.sqrt(12),6),"sharpe_xeon":round(float(np.mean(excess))/sd*math.sqrt(12),4) if sd else None}
 robustness_periods={}
+xeon_months=results.get("XEON Risk-Free Proxy buy&hold",{}).get("monthly_returns",[])
 for strat,detail in results.items():
  m=detail.get("monthly_returns",[])
- robustness_periods[strat]={"2022-2024":period_summary([x for x in m if "2022-01"<=x["date"][:7]<="2024-12"]),"2025-2026":period_summary([x for x in m if "2025-01"<=x["date"][:7]<="2026-11"])}
+ robustness_periods[strat]={"2022-2024":period_summary([x for x in m if "2022-01"<=x["date"][:7]<="2024-12"],[x for x in xeon_months if "2022-01"<=x["date"][:7]<="2024-12"]),"2025-2026":period_summary([x for x in m if "2025-01"<=x["date"][:7]<="2026-11"],[x for x in xeon_months if "2025-01"<=x["date"][:7]<="2026-11"])}
 turnover={}; switches={}; cash_months={}; avg_holdings={}
 for s in strats:
  hist=[targets[d][s] for d in monthends]
