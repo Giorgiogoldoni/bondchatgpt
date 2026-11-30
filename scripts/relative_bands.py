@@ -48,8 +48,8 @@ def calc(t):
   equity=(1+strat).cumprod();years=(strat.index[-1]-strat.index[0]).days/365.25
   cagr=float(equity.iloc[-1]**(1/years)-1) if years>0 else None
   maxdd=float((equity/equity.cummax()-1).min());vol=float(strat.std(ddof=1)*math.sqrt(252))
-  rf=cr.reindex(strat.index).fillna(0);sh=float((strat-rf).mean()*252/vol) if vol else None
-  ntr=sum(x["signal"]=="BUY" for x in signals)
+  rf=cr.reindex(strat.index).fillna(0);excess=strat-rf;exvol=float(excess.std(ddof=1)*math.sqrt(252));sh=float(excess.mean()*252/exvol) if exvol>0 else None
+  ntr=sum(x["signal"]=="BUY" and x["date"]>="2018-01-01" for x in signals)
   metrics={"start":str(strat.index[0].date()),"end":str(strat.index[-1].date()),"total_return":round(float(equity.iloc[-1]-1),5),"cagr":round(cagr,5),"max_drawdown":round(maxdd,5),"volatility":round(vol,5),"sharpe_xeon":round(sh,4) if sh is not None else None,"trades":ntr}
   return {"metrics":metrics,"signals":signals[-20:]}
 bb=backtest(bb_entry,bb_exit);db=backtest(dd_entry,dd_exit);zb=backtest(z_entry,z_exit)
