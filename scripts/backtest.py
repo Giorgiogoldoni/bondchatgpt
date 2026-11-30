@@ -71,11 +71,11 @@ def summarize(vals):
  eq=(1+s).cumprod();years=(s.index[-1]-s.index[0]).days/365.25
  cagr=float(eq.iloc[-1]**(1/years)-1) if years>0 and eq.iloc[-1]>0 else None
  dd=float((eq/eq.cummax()-1).min());vol=float(s.std(ddof=1)*math.sqrt(252))
- sharpe=float(s.mean()*252/vol) if vol else None
+ rf=ret.loc[s.index,cash] if cash in ret.columns else pd.Series(0.0,index=s.index)\n sharpe=float((s-rf).mean()*252/vol) if vol else None
  annual={str(y):round(float((1+s[s.index.year==y]).prod()-1),6) for y in sorted(s.index.year.unique())}
  monthly=s.resample("ME").apply(lambda x:(1+x).prod()-1)
  worst=monthly.min()
- return {"start":str(s.index[0].date()),"end":str(s.index[-1].date()),"observations":len(s),"total_return":round(float(eq.iloc[-1]-1),6),"cagr":round(cagr,6) if cagr is not None else None,"max_drawdown":round(dd,6),"volatility":round(vol,6),"sharpe_rf0":round(sharpe,4) if sharpe is not None else None,"annual_returns":annual,"worst_month_return":round(float(worst),6),"monthly_returns":[{"date":str(d.date()),"return":round(float(v),6)} for d,v in monthly.items()]}
+ return {"start":str(s.index[0].date()),"end":str(s.index[-1].date()),"observations":len(s),"total_return":round(float(eq.iloc[-1]-1),6),"cagr":round(cagr,6) if cagr is not None else None,"max_drawdown":round(dd,6),"volatility":round(vol,6),"sharpe_xeon":round(sharpe,4) if sharpe is not None else None,"annual_returns":annual,"worst_month_return":round(float(worst),6),"monthly_returns":[{"date":str(d.date()),"return":round(float(v),6)} for d,v in monthly.items()]}
 results={s:summarize(daily[s]) for s in strats}
 # Retrospective best-performing bond ETF each calendar month (oracle, NOT investible).
 # Select using the full realized month, then apply that ETF's daily path for that month.
