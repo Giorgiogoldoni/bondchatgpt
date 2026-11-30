@@ -82,96 +82,71 @@ def metrics(series):
     }
 
 
-# Robust walk-forward parameter testing.
-# Train only on each preceding window; freeze model choice for the next out-of-sample block.
-def run_rotation_oos(train_years=3, test_months=12, candidate_topn=(3,5,7), candidate_score_min=(50,55,60), candidate_vol_cap=(0.35,0.45)):
-    # Monthly endpoints, training/test split. OOS portfolios start at the first next-month endpoint.
-    end_dates=list(monthends)
-    oos_start_idx=max(0, next((i for i,d in enumerate(end_dates) if d.year>=2018+train_years), len(end_dates)))
-    if oos_start_idx>=len(end_dates): return {"metrics":{},"blocks":[],"monthly":[]}
-    oos_returns=[]; blocks=[]; all_months=[]
-    idx=oos_start_idx
-    while idx<len(end_dates):
-        train_end=end_dates[idx-1] if idx else end_dates[0]
-        block_end_idx=min(len(end_dates)-1,idx+test_months-1)
-        test_dates=end_dates[idx:block_end_idx+1]
-        # Select hyperparameters using only training-period strategy returns.
-        # This simplified calibration uses candidate monthly selections, not OOS dates.
-        candidates=[]
-        for n in candidate_topn:
-          for score_floor in candidate_score_min:
-            for cap in candidate_vol_cap:
-              train_daily=[]; held={CASH:1.0}; equity=peak=1.0
-              for d in px.index:
-                if d<=train_end and d>=START:
-                  if len(train_daily) and train_daily[-1][0]!=d:
-                    pass
-                if d not in monthends or d>train_end:continue
-                snap=score_snapshot(px.loc[:d],score_groups=score_groups)
-                eligible=[]
-                for t in assets:
-                    ss=valid_series(t,d)
-                    if ss is None or len(ss)<252:continue
-                    ma=sma(ss,200)
-                    if ma is None or ss.iloc[-1]<=ma:continue
-                    mom=momentum(ss,126); cashmom=momentum(valid_series(CASH,d),126)
-                    sc=snap.get(t,{}).get("composite_score"); vol=snap.get(t,{}).get("volatility_63d")
-                    if None in (mom,cashmom,sc,vol) or mom<=0 or mom<=cashmom or sc<score_floor:continue
-                    eligible.append((t,float(sc),float(vol)))
-                eligible.sort(key=lambda x:x[1],reverse=True); chosen=[]; groups_seen=set()
-                for t,sc,v in eligible:
-                    g=meta.get(t,{}).get("score_group",t)
-                    if g in groups_seen:continue
-                    chosen.append((t,v));groups_seen.add(g)
-                    if len(chosen)>=n:break
-                if not chosen:continue
-                risk=0.6
-                weights=cap_weights(chosen,cap);held={t:risk*w for t,w in weights.items()};held[CASH]=1-risk
-              # Score candidate using a fixed training window of prices after signal decisions.
-              train_series=[]
-              for d in px.index:
-                if d>train_end:break
-                if d>=START and d not in monthends:
-                    rr=sum(w*returns.loc[d,t] for t,w in held.items() if t in returns.columns)
-                    train_series.append((d,float(rr)))
-              mm=metrics(pd.Series(dict(train_series)))
-              candidates.append((mm.get("sharpe_xeon") or -999,n,score_floor,cap,mm))
-        candidates.sort(reverse=True,key=lambda x:x[0]); best=candidates[0] if candidates else (0,3,55,0.45,{})
-        # Test block: frozen selected parameters and monthly rebalance rules.
-        n,score_floor,cap=best[1:4]; held={CASH:1.0}; equity=peak=1.0; daily_block=[]
-        for d in px.index:
-          if d<=train_end or d>test_dates[-1]:continue
-          if d not in monthends: 
-            rr=sum(w*returns.loc[d,t] for t,w in held.items() if t in returns.columns);daily_block.append((d,float(rr)));continue
-          snap=score_snapshot(px.loc[:d],score_groups=score_groups)
-          valid=[]
-          for t in assets:
+
+# Robust walk-forward parameter testing: train hyperparameters only on prior history.
+def run_parameter_strategy(n,score_floor,cap,start_date,end_date):
+    held={CASH:1.0}; equity=peak=1.0; daily=[]; history=[]
+    start_date=pd.Timestamp(start_date); end_date=pd.Timestamp(end_date)
+    for d in px.index:
+        if d<start_date or d>end_date:continue
+        if d not in monthends:
+            rr=sum(w*returns.loc[d,t] for t,w in held.items() if t in returns.columns)
+            equity*=1+float(rr);peak=max(peak,equity);daily.append((d,float(rr)))
+            continue
+        snap=score_snapshot(px.loc[:d],score_groups=score_groups)
+        valid=[]
+        for t in assets:
             ss=valid_series(t,d)
             if ss is not None and len(ss)>=252:
-              ma=sma(ss,200)
-              if ma is not None and ss.iloc[-1]>ma:valid.append(t)
-          breadth=len(valid)/max(1,sum(1 for t in assets if (lambda z:z is not None and len(z)>=252)(valid_series(t,d))))
-          risk=exposure_breadth(breadth)
-          cand=[]
-          cashmom=momentum(valid_series(CASH,d),126)
-          for t in valid:
+                ma=sma(ss,200)
+                if ma is not None and ss.iloc[-1]>ma:valid.append(t)
+        breadth=len(valid)/max(1,sum(1 for t in assets if (lambda q:q is not None and len(q)>=252)(valid_series(t,d))))
+        risk=exposure_breadth(breadth)
+        cash6=momentum(valid_series(CASH,d),126)
+        cand=[]
+        for t in valid:
             ss=valid_series(t,d); x=snap.get(t,{})
             mom=momentum(ss,126);sc=x.get("composite_score");vol=x.get("volatility_63d")
-            if None in (mom,cashmom,sc,vol) or mom<=0 or mom<=cashmom or sc<score_floor:continue
+            if None in (mom,cash6,sc,vol) or mom<=0 or mom<=cash6 or sc<score_floor:continue
             cand.append((t,float(sc),float(vol)))
-          cand.sort(key=lambda x:x[1],reverse=True);chosen=[];seen=set()
-          for t,sc,v in cand:
+        cand.sort(key=lambda q:q[1],reverse=True);chosen=[];seen=set()
+        for t,sc,v in cand:
             g=meta.get(t,{}).get("score_group",t)
             if g in seen:continue
             chosen.append((t,v));seen.add(g)
             if len(chosen)>=n:break
-          if chosen:
+        dd=equity/peak-1 if peak else 0
+        if dd<=-0.08:risk=0.0
+        elif dd<=-0.05:risk*=0.5
+        if not chosen or risk<=0:held={CASH:1.0}
+        else:
             rel=cap_weights(chosen,cap);held={t:risk*w for t,w in rel.items()};held[CASH]=1-risk
-          else:held={CASH:1.0}
-        block_metrics=metrics(pd.Series(dict(daily_block)))
-        blocks.append({"train_end":str(train_end.date()),"test_start":str(test_dates[0].date()),"test_end":str(test_dates[-1].date()),"selected_top_n":n,"score_floor":score_floor,"weight_cap":cap,"training_sharpe":best[0],"test_metrics":block_metrics})
-        all_months.extend(daily_block);idx=block_end_idx+1
-    return {"metrics":metrics(pd.Series(dict(all_months))),"blocks":blocks,"monthly":[{"date":str(d.date()),"return":round(float(v),6)} for d,v in all_months]}
+        history.append({"date":str(d.date()),"chosen":[t for t,v in chosen],"weights":held.copy()})
+    return metrics(pd.Series(dict(daily))),history
+
+def run_rotation_oos(train_years=3,test_years=2):
+    # Expanding training, non-overlapping tests: 2021-22, 2023-24, 2025-26.
+    blocks=[];all_monthly=[]
+    first_test_year=2018+train_years
+    for test_start_year in range(first_test_year,2027,test_years):
+        test_end_year=min(2026,test_start_year+test_years-1)
+        train_end=pd.Timestamp(f"{test_start_year-1}-12-31")
+        test_start=pd.Timestamp(f"{test_start_year}-01-01")
+        test_end=pd.Timestamp(f"{test_end_year}-12-31")
+        if not any((d>=test_start and d<=test_end) for d in px.index):continue
+        params=[]
+        for n in (3,5,7):
+          for score_floor in (50,55,60):
+            for cap in (0.35,0.45):
+              m,_=run_parameter_strategy(n,score_floor,cap,START,train_end)
+              params.append((m.get("sharpe_xeon") or -999,n,score_floor,cap,m))
+        params.sort(reverse=True,key=lambda x:x[0])
+        best=params[0]
+        oosm,h=run_parameter_strategy(best[1],best[2],best[3],test_start,test_end)
+        blocks.append({"train_end":str(train_end.date()),"test_start":str(test_start.date()),"test_end":str(test_end.date()),"selected_top_n":best[1],"score_floor":best[2],"weight_cap":best[3],"training_sharpe_xeon":best[0],"training_metrics":best[4],"test_metrics":oosm})
+        all_monthly.extend(oosm.get("monthly_returns",[]))
+    combined=pd.Series({pd.Timestamp(x["date"]):x["return"] for x in all_monthly})
+    return {"metrics":metrics(combined),"blocks":blocks,"method":"Expanding-window training, hyperparameter selection on past data only; test periods are non-overlapping and parameter choices frozen within each test block."}
 
 def run_dual(target_vol):
     held={CASH:1.0}; equity=peak=1.0; daily=[]; history=[]
@@ -328,7 +303,7 @@ for n in (3,5,7):
     m,h=run_rotation_sensitivity(n,False)
     sensitivity[f"Adaptive Bond Rotation Top {n}"]={"metrics":m,"rebalance_count":len(h)}
 forced_metrics,forced_history=run_rotation_sensitivity(3,True)
-\noos_rotation=run_rotation_oos()\nsensitivity["4 ETF prioritari + Top 3 complementari"]={"metrics":forced_metrics,"rebalance_count":len(forced_history),
+\noos_rotation=run_rotation_oos()\n\noos_rotation=run_rotation_oos()\nsensitivity["4 ETF prioritari + Top 3 complementari"]={"metrics":forced_metrics,"rebalance_count":len(forced_history),
     "method":"All four focus ETFs are included whenever they pass the same fundamental filters; then up to three further unique score groups are added. STHE and STHY may coexist despite similar exposure. Diagnostic only, not a recommended portfolio."}
 dual4,h4=run_dual(0.04)
 dual6,h6=run_dual(0.06)
@@ -417,7 +392,7 @@ payload={
   "survivorship_warning":"Retrospective test uses today's ETF catalogue; funds launched after 2018 enter only once their own price history and 252-session lookback are available. Current-universe survivorship bias remains."
  },
  "results":strategies,
- "sensitivity_analysis":sensitivity,\n "walk_forward_oos":oos_rotation,
+ "sensitivity_analysis":sensitivity,\n "walk_forward_oos":oos_rotation,\n "walk_forward_oos":oos_rotation,
  "allocation_latest":h4[-1] if h4 else {},
  "allocation_latest_rotation":breadth_history[-1] if breadth_history else {},
  "portfolio_history":portfolio_history,
