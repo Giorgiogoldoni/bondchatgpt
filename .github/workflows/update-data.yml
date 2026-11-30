@@ -60,6 +60,8 @@ jobs:
         run: python scripts/backtest.py
       - name: Run adaptive dynamic allocation backtest
         run: python scripts/dynamic_management.py
+      - name: Run ETF-only backtest from 2018
+        run: python scripts/backtest_2018.py
       - name: Calculate total returns including adjusted distributions
         run: python scripts/returns.py
       - name: Calculate daily BTP 2072 total return and XEON comparison
