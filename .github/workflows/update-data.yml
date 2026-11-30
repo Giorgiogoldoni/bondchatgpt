@@ -6,6 +6,7 @@ on:
       - index.html
       - universe.json
       - scripts/update_data.py
+      - scripts/update_individual_bonds.py
       - scripts/engine.py
       - scripts/scoring.py
       - scripts/backtest.py
