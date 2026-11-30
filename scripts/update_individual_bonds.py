@@ -59,6 +59,8 @@ result = {
     "isin": BOND_ID,
     "provider": "Atlantis Data Solutions",
     "provider_url": f"https://atlantisdatasolutions.com/bond/{BOND_ID}",
+    "price_basis_status": "unverified_for_this_issue",
+    "price_basis_note": "The provider page does not independently establish clean/dirty basis for this exact EUR bond observation.",
     "attribution": "Historical bond price data provided by Atlantis Data Solutions.",
     "history_status": "FULL" if is_full else "PREVIEW_ONLY",
     "api_key_configured": bool(key),
