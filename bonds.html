@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BONDCHATGPT · Obbligazioni singole</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#14202b;background:#fff}body{margin:0 auto;max-width:950px;padding:16px}header{border-bottom:3px solid #163b64;padding:10px 0 16px}h1{font-size:1.55rem;margin:.2rem 0}.muted{color:#657482}.card{border:1px solid #dce3e9;border-radius:12px;padding:16px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.metric{background:#f6f8fa;border-radius:9px;padding:12px}.v{font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums}.k{font-size:.8rem;color:#657482}.pill{display:inline-block;border:1px solid #ccd7e0;border-radius:30px;padding:7px 11px;text-decoration:none;color:#163b64;margin:4px 4px 4px 0}table{width:100%;border-collapse:collapse}td{padding:9px 5px;border-bottom:1px solid #e6ebef}td:last-child{text-align:right;font-weight:600}.warn{background:#fff8e8;border:1px solid #ead8a8;border-radius:9px;padding:12px}
+</style></head><body>
+<header><h1>💶 Obbligazioni singole</h1><p class="muted">Modulo separato dagli ETF · prezzo, cedole, ratei e rendimento complessivo</p><a class="pill" href="./index.html">← Dashboard ETF</a><a class="pill" href="https://www.borsaitaliana.it/borsa/obbligazioni/mot/btp/scheda/IT0005441883-MOTX.html">Scheda Borsa Italiana ↗</a></header>
+<main id="app"><p>Caricamento dati…</p></main>
+<script>
+fetch('./data/individual_bonds.json').then(r=>r.json()).then(d=>{
+ const b=d.bonds[0],fmt=(x,n=2)=>Number(x).toLocaleString('it-IT',{minimumFractionDigits:n,maximumFractionDigits:n});
+ document.getElementById('app').innerHTML=`
+ <section class="card"><h2>${b.name}</h2><p class="muted">ISIN ${b.isin} · Repubblica Italiana · MOT · scadenza 01/03/2072</p>
+ <div class="grid">
+ <div class="metric"><div class="k">Prezzo di carico · 15/08/2024</div><div class="v">${fmt(b.purchase_clean_price)}</div></div>
+ <div class="metric"><div class="k">Ultimo prezzo · 27/11/2026</div><div class="v">${fmt(b.last_price)}</div></div>
+ <div class="metric"><div class="k">Cedola annua</div><div class="v">2,15%</div></div>
+ <div class="metric"><div class="k">YTM lordo / netto</div><div class="v">${fmt(b.gross_yield_to_maturity)}% / ${fmt(b.net_yield_to_maturity)}%</div></div>
+ <div class="metric"><div class="k">Duration modificata</div><div class="v">${fmt(b.modified_duration)}</div></div>
+ <div class="metric"><div class="k">Rateo lordo / netto</div><div class="v">${fmt(b.accrued_gross,5)} / ${fmt(b.accrued_net,5)}</div></div>
+ </div></section>
+ <section class="card"><h3>Flussi contrattuali</h3><table>
+ <tr><td>Cedola semestrale per 100 nominali</td><td>${fmt(b.semiannual_coupon_per_100,3)}</td></tr>
+ <tr><td>Numero cedole successive all'acquisto (stima)</td><td>${b.coupons_since_purchase_assumed}</td></tr>
+ <tr><td>Prezzo di rimborso a scadenza</td><td>100</td></tr>
+ <tr><td>Prezzo ufficiale del 26/11/2026</td><td>${fmt(b.official_close,4)}</td></tr></table></section>
+ <section class="warn"><b>Rendimento totale dal tuo acquisto: calcolo in corso.</b><br>Il feed Yahoo non riconosce l'ISIN come ticker negoziabile. Per non inventare rendimenti, la dashboard mostra il prezzo ufficiale verificato e separa il calcolo storico. Servono la serie storica MOT e i flussi cedolari/ratei effettivi per ricostruire il rendimento netto e lordo esatto.</section>
+ <p class="muted">Fonte: Borsa Italiana · ultimo contratto 27/11/2026. Aggiornamento del modulo: ${d.generated_at}. Il rendimento a scadenza è una misura prospettica, non il rendimento realizzato dal 2024.</p>`;
+}).catch(()=>document.getElementById('app').textContent='Dati obbligazionari non disponibili.');
+</script></body></html>
