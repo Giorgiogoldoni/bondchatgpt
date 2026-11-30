@@ -71,7 +71,8 @@ def summarize(vals):
  eq=(1+s).cumprod();years=(s.index[-1]-s.index[0]).days/365.25
  cagr=float(eq.iloc[-1]**(1/years)-1) if years>0 and eq.iloc[-1]>0 else None
  dd=float((eq/eq.cummax()-1).min());vol=float(s.std(ddof=1)*math.sqrt(252))
- rf=ret.loc[s.index,cash] if cash in ret.columns else pd.Series(0.0,index=s.index)\n sharpe=float((s-rf).mean()*252/vol) if vol else None
+ rf=ret.loc[s.index,cash] if cash in ret.columns else pd.Series(0.0,index=s.index)
+ sharpe=float((s-rf).mean()*252/vol) if vol else None
  annual={str(y):round(float((1+s[s.index.year==y]).prod()-1),6) for y in sorted(s.index.year.unique())}
  monthly=s.resample("ME").apply(lambda x:(1+x).prod()-1)
  worst=monthly.min()
