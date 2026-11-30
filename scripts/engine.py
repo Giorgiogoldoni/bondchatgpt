@@ -3,6 +3,7 @@
 import json, math
 from pathlib import Path
 import pandas as pd
+from scoring import score_snapshot
 ROOT=Path(__file__).resolve().parents[1]; DATA=ROOT/"data"
 prices=json.loads((DATA/"prices.json").read_text())["prices"]
 universe=json.loads((ROOT/"universe.json").read_text())["categories"]
@@ -14,6 +15,7 @@ def ret(s,n):
     return None
 def sma(s,n):return float(s.tail(n).mean()) if len(s)>=n else None
 out=[]
+score_data=score_snapshot(pd.DataFrame(series).sort_index())
 for ticker,s in series.items():
     if len(s)<60:continue
     r1,r3,r6,r12=[ret(s,n) for n in (21,63,126,252)]
@@ -27,7 +29,7 @@ for ticker,s in series.items():
     predictor="N/A"
     if r1 is not None and ret(s,42) is not None:
         short=ret(s,21); prior=ret(s,42); predictor="UP" if short>0 and short>prior else ("DOWN" if short<0 and short<prior else "NEUTRAL")
-    out.append({"ticker":ticker,"name":meta.get(ticker,{}).get("name",ticker),"category":groups.get(ticker,"other"),"date":s.index[-1],"price":round(float(s.iloc[-1]),6),"mom_1m":r1,"mom_3m":r3,"mom_6m":r6,"mom_12m":r12,"momentum_score":score,"momentum":momentum,"momentum_signal":momentum_signal,"ma50":ma50,"ma200":ma200,"trend":trend,"trend_signal":trend_signal,"signal":signal,"predictor_1m":predictor})
+    out.append({"ticker":ticker,"name":meta.get(ticker,{}).get("name",ticker),"category":groups.get(ticker,"other"),"date":s.index[-1],"price":round(float(s.iloc[-1]),6),"mom_1m":r1,"mom_3m":r3,"mom_6m":r6,"mom_12m":r12,"momentum_score":score,"momentum":momentum,"momentum_signal":momentum_signal,"ma50":ma50,"ma200":ma200,"trend":trend,"trend_signal":trend_signal,"signal":signal,"predictor_1m":predictor,"score_0_100":score_data.get(ticker,{}).get("composite_score"),"score_signal":score_data.get(ticker,{}).get("score_signal","N/A"),"score_momentum":score_data.get(ticker,{}).get("momentum_component"),"score_trend":score_data.get(ticker,{}).get("trend_component"),"score_relative_strength":score_data.get(ticker,{}).get("relative_strength_component"),"score_risk":score_data.get(ticker,{}).get("risk_component"),"relative_strength_xeon":score_data.get(ticker,{}).get("relative_strength_raw"),"volatility_63d":score_data.get(ticker,{}).get("volatility_63d"),"drawdown_126d":score_data.get(ticker,{}).get("drawdown_126d"),"score_confidence":score_data.get(ticker,{}).get("score_confidence","N/A")})
 # category rotation ranks only comparable members that have sufficient history
 eligible=[x for x in out if x["momentum_score"] is not None]
 eligible.sort(key=lambda x:x["momentum_score"],reverse=True)
@@ -42,6 +44,6 @@ for cat in sorted(set(groups.values())):
 valid=[x for x in out if x["trend"] in ("UP","DOWN")]
 up=sum(x["trend"]=="UP" for x in valid)
 regime="RISK-ON" if valid and up/len(valid)>=.65 else ("RISK-OFF" if valid and up/len(valid)<=.35 else "MIXED")
-payload={"generated_at":json.loads((DATA/"latest.json").read_text()).get("generated_at"),"method":"momentum 3/6/12m blend (40/35/25), trend MA50/MA200; predictor is an unvalidated heuristic, not forecast","regime":{"label":regime,"above_200d":up,"valid_trend_assets":len(valid),"breadth":up/len(valid) if valid else None},"assets":out,"category_rotation":cats,"top_momentum":[x["ticker"] for x in eligible[:10]],"quality_note":"Signals are research rules; not personalized advice. Price series are adjusted close proxies and may have listing-currency differences where fallback tickers were used."}
+payload={"generated_at":json.loads((DATA/"latest.json").read_text()).get("generated_at"),"method":"Composite Score 0-100 = momentum percentile 30%, trend 25%, relative strength vs XEON 25%, risk (lower 63d volatility and shallower 126d drawdown) 20%. Components and score history confidence are exposed. Momentum 3/6/12m blend 40/35/25; predictor remains an unvalidated heuristic.","regime":{"label":regime,"above_200d":up,"valid_trend_assets":len(valid),"breadth":up/len(valid) if valid else None},"assets":out,"category_rotation":cats,"top_momentum":[x["ticker"] for x in eligible[:10]],"top_composite_score":[x["ticker"] for x in sorted([a for a in out if a.get("score_0_100") is not None],key=lambda a:a["score_0_100"],reverse=True)[:10]],"quality_note":"Signals are research rules; not personalized advice. Price series are adjusted close proxies and may have listing-currency differences where fallback tickers were used."}
 (DATA/"signals.json").write_text(json.dumps(payload,indent=2),encoding="utf-8")
 print("Engine complete:",len(out),"assets; regime",regime)
