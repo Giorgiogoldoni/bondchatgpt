@@ -12,7 +12,7 @@ on:
       - scripts/engine.py
       - scripts/scoring.py
       - scripts/backtest.py
-      - scripts/dynamic_management.py
+      - scripts/dynamic_management.py\n      - scripts/backtest_2018.py
       - dynamic.html
       - scripts/returns.py
       - scripts/individual_bond_total_return.py
