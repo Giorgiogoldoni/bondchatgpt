@@ -15,7 +15,8 @@ def ret(s,n):
     return None
 def sma(s,n):return float(s.tail(n).mean()) if len(s)>=n else None
 out=[]
-score_data=score_snapshot(pd.DataFrame(series).sort_index())
+score_groups={t:meta.get(t,{}).get("score_group",t) for t in series}
+score_data=score_snapshot(pd.DataFrame(series).sort_index(),score_groups=score_groups)
 for ticker,s in series.items():
     if len(s)<60:continue
     r1,r3,r6,r12=[ret(s,n) for n in (21,63,126,252)]
