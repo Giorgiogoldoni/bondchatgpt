@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-11-30T08:25:04+00:00",
+  "isin": "IT0005441883",
+  "provider": "ConfrontoBTP.it",
+  "provider_url": "https://www.confrontobtp.it/?storico=IT0005441883",
+  "data_type": "two_point_price_history_cross_check",
+  "points": [
+    {
+      "date": "2026-11-27",
+      "source_timestamp": "27/11/2026 17:29",
+      "price": 54.78,
+      "estimated_net_ytm_pct": 3.87
+    },
+    {
+      "date": "2026-10-27",
+      "source_timestamp": "27/10/2026 17:35",
+      "price": 53.81,
+      "estimated_net_ytm_pct": 3.95
+    }
+  ],
+  "historical_series_available": false,
+  "note": "Fonte gratuita che espone l'ultimo scambio e un punto di circa un mese prima. Non è uno storico giornaliero completo e il rendimento netto a scadenza stimato non è il rendimento realizzato dell'investitore."
+}
