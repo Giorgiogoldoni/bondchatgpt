@@ -18,12 +18,18 @@ score_groups={t:meta.get(t,{}).get("score_group",t) for t in prices}
 raw={t:pd.Series({pd.Timestamp(r["date"]):r["close"] for r in rows},dtype=float).sort_index() for t,rows in prices.items()}
 px=pd.DataFrame(raw).sort_index()
 px.index=pd.to_datetime(px.index)
+# Exclude today's incomplete daily bars: use the latest date common to the downloaded universe.
+latest_doc=json.loads((DATA/"latest.json").read_text()) if (DATA/"latest.json").exists() else {}
+data_cutoff=latest_doc.get("latest_common_date")
+if data_cutoff:
+    px=px.loc[:pd.Timestamp(data_cutoff)]
 px=px.ffill()
 if CASH not in px: raise RuntimeError("XEON.DE missing: dynamic allocation requires cash benchmark")
 returns=px.pct_change(fill_method=None).replace([np.inf,-np.inf],np.nan).fillna(0)
 # Exclude cash and floating-rate funds from the tactical risk universe; retain all other validated ETF groups.
 assets=[t for t in px.columns if t!=CASH and groups.get(t)!="floating_rate"]
-monthends=px.groupby(px.index.to_period("M")).tail(1).index
+cash_dates=raw[CASH].loc[:px.index[-1]].dropna()
+monthends=cash_dates.groupby(cash_dates.index.to_period("M")).tail(1).index
 start=pd.Timestamp("2022-01-03")
 monthends=[d for d in monthends if d>=start]
 
@@ -187,9 +193,9 @@ dual4,dual4_latest,dual4_history=run_dual_momentum(0.04)
 dual6,dual6_latest,dual6_history=run_dual_momentum(0.06)
 
 # Convert month-end target-weight changes into explicit BUY / HOLD / SELL instructions.
-signal_doc=json.loads((DATA/"signals.json").read_text()) if (DATA/"signals.json").exists() else {}
-signal_by_ticker={x.get("ticker"):x for x in signal_doc.get("assets",[])}
 current_rebalance=dual4_history[-1] if dual4_history else {}
+latest_snapshot=score_snapshot(px.loc[:pd.Timestamp(current_rebalance.get("signal_date"))],score_groups=score_groups) if current_rebalance.get("signal_date") else {}
+signal_by_ticker=latest_snapshot
 previous_rebalance=dual4_history[-2] if len(dual4_history)>1 else {"weights":{}}
 current_weights=current_rebalance.get("weights",{})
 previous_weights=previous_rebalance.get("weights",{})
@@ -215,9 +221,8 @@ for ticker in sorted(set(current_weights)|set(previous_weights)):
         reason="Non più selezionato dal modello Dual Momentum"
     else:
         reason="Leader 12M sopra MA200 e con rendimento superiore a XEON"
-    action_rows.append({"ticker":ticker,"action":action,"detail":detail,"previous_weight":round(previous_weight,6),"target_weight":round(current_weight,6),"delta_weight":round(delta,6),"score":q.get("score_0_100"),"trend":q.get("trend"),"momentum":q.get("momentum"),"reason":reason})
-latest_doc=json.loads((DATA/"latest.json").read_text()) if (DATA/"latest.json").exists() else {}
-report_date=latest_doc.get("latest_common_date") or signal_doc.get("generated_at") or None
+    action_rows.append({"ticker":ticker,"action":action,"detail":detail,"previous_weight":round(previous_weight,6),"target_weight":round(current_weight,6),"delta_weight":round(delta,6),"score":q.get("composite_score"),"trend":"UP" if q.get("price") is not None and q.get("ma200") is not None and q.get("price")>q.get("ma200") else ("DOWN" if q.get("price") is not None and q.get("ma200") is not None else None),"momentum":"POSITIVE" if q.get("momentum_raw") is not None and q.get("momentum_raw")>0 else ("NEGATIVE" if q.get("momentum_raw") is not None else None),"reason":reason})
+report_date=data_cutoff or latest_doc.get("latest_common_date") or None
 signal_date=current_rebalance.get("signal_date")
 daily_actions={"report_date":report_date,"signal_date":signal_date,"signal_status":"NUOVO SEGNALE" if report_date==signal_date else "ULTIMO SEGNALE MENSILE IN VIGORE","effective_from":current_rebalance.get("effective_from"),"previous_signal_date":previous_rebalance.get("signal_date"),"rebalance_frequency":"Mensile; nessuna variazione di target tra due date di ribilanciamento","weight_change_threshold":0.02,"actions":action_rows,"note":"ACQUISTA/VENDI indica una variazione del peso target rispetto al ribilanciamento precedente; MANTIENI indica variazione inferiore a 2 punti percentuali. L'esecuzione teorica decorre dalla seduta successiva al segnale."}
 bench={}
