@@ -146,6 +146,38 @@ def metrics(s):
     return {"start":str(s.index[0].date()),"end":str(s.index[-1].date()),"observations":len(s),"total_return":round(float(eq.iloc[-1]-1),6),"cagr":round(cagr,6) if cagr is not None else None,"max_drawdown":round(dd,6),"volatility":round(vol,6),"sharpe_xeon":round(sharpe,4) if sharpe is not None else None,"worst_month":round(float(monthly.min()),6),"equity_curve":[{"date":str(d.date()),"value":round(float(v),6)} for d,v in eq.items()],"monthly_returns":[{"date":str(d.date()),"return":round(float(v),6)} for d,v in monthly.items()]}
 
 result=metrics(vals)
+def run_dual_momentum(target_vol=0.04):
+    h={CASH:1.0}; eqv=1.0; peakv=1.0; dailyv=[]; latestv={}
+    for i,d in enumerate(px.index):
+        if i:
+            rv=sum(w*returns.loc[d,t] for t,w in h.items() if t in returns.columns)
+            eqv*=1+float(rv); peakv=max(peakv,eqv); dailyv.append((d,float(rv)))
+        if d not in monthends:continue
+        cash_hist=latest_valid(CASH,d); cash12=ret(cash_hist,252)
+        candidates=[]
+        for t in assets:
+            s=latest_valid(t,d)
+            if s is None or len(s)<252:continue
+            ma=sma(s,200); r12=ret(s,252)
+            if ma is None or r12 is None or s.iloc[-1]<=ma or r12<=max(0.0,cash12 or 0.0):continue
+            vol=float(s.pct_change().dropna().tail(63).std(ddof=1)*math.sqrt(252))
+            if np.isfinite(vol) and vol>0:candidates.append((t,r12,vol))
+        candidates.sort(key=lambda z:z[1],reverse=True)
+        ddv=eqv/peakv-1 if peakv else 0
+        if not candidates:
+            h={CASH:1.0}
+        else:
+            t,mom12,vol=candidates[0]
+            exposure=min(1.0,target_vol/max(vol,0.01))
+            if ddv<=-0.09:exposure=0.0
+            elif ddv<=-0.06:exposure*=0.5
+            h={t:exposure,CASH:1-exposure} if exposure>0 else {CASH:1.0}
+        latestv={"signal_date":str(d.date()),"winner":candidates[0][0] if candidates else None,"winner_mom12":round(candidates[0][1],6) if candidates else None,"winner_volatility":round(candidates[0][2],6) if candidates else None,"drawdown":round(ddv,6),"weights":h}
+    sv=pd.Series([x[1] for x in dailyv],index=pd.DatetimeIndex([x[0] for x in dailyv]))
+    sv=sv.loc[sv.index>=start]
+    return metrics(sv),latestv
+dual4,dual4_latest=run_dual_momentum(0.04)
+dual6,dual6_latest=run_dual_momentum(0.06)
 bench={}
 for name,t in [("XEON buy & hold",CASH),("EUNA aggregate buy & hold","EUNA.DE")]:
     if t in returns:
@@ -167,6 +199,6 @@ cash_months=sum(1 for w in monthly_weights if w.get(CASH,0)>=.999)
 avg_risk=sum(sum(v for t,v in w.items() if t!=CASH) for w in monthly_weights)/max(1,len(monthly_weights))
 last_date=max(targets) if targets else None
 latest=equity_before.get(str(last_date.date()),{}) if last_date is not None else {}
-payload={"generated_at":json.loads((DATA/"latest.json").read_text()).get("generated_at"),"strategy":"Adaptive Bond Rotation v1","period":"2022-01-03 to latest available data","rebalancing":"Monthly; signal at month-end close applied from next trading session","method":{"selection":"Top 3 unique score_group ETFs with at least 252 observations, price above MA200, positive blended 3/6/12m momentum, 6m return above XEON and composite score >=55.","risk_budget":"Breadth above MA200: >=65% -> 80% risk assets; >=50% -> 60%; >=35% -> 40%; otherwise 20%. Remaining weight in XEON.","weighting":"Inverse 63-session volatility among selected ETFs, maximum 45% of risky sleeve per ETF.","drawdown_guard":"At portfolio drawdown <= -5%, halve risk budget; at <= -8%, move 100% to XEON. Evaluated using prior realized returns only.","limits":"Adjusted-close proxy; no fees, taxes, bid/ask spread or slippage. No look-ahead: month-end signals execute next session."},"metrics":result,"benchmarks":bench,"reference_strategies":old,"allocation":{"signal_date":str(last_date.date()) if last_date is not None else None,"breadth_above_ma200":latest.get("breadth_above_ma200"),"regime_exposure":latest.get("regime_exposure"),"drawdown_at_signal":latest.get("drawdown"),"risk_exposure":latest.get("risk_exposure"),"weights":latest.get("weights",{})},"diagnostics":{"rebalance_dates":len(targets),"months_in_full_cash":cash_months,"average_risk_exposure":round(avg_risk,4),"cumulative_half_turnover":round(turnover,4),"universe_assets":len(assets),"selected_assets_latest":latest.get("selected",[])},"history":equity_before}
+payload={"generated_at":json.loads((DATA/"latest.json").read_text()).get("generated_at"),"strategy":"Adaptive Bond Rotation v1","period":"2022-01-03 to latest available data","rebalancing":"Monthly; signal at month-end close applied from next trading session","method":{"selection":"Top 3 unique score_group ETFs with at least 252 observations, price above MA200, positive blended 3/6/12m momentum, 6m return above XEON and composite score >=55.","risk_budget":"Breadth above MA200: >=65% -> 80% risk assets; >=50% -> 60%; >=35% -> 40%; otherwise 20%. Remaining weight in XEON.","weighting":"Inverse 63-session volatility among selected ETFs, maximum 45% of risky sleeve per ETF.","drawdown_guard":"At portfolio drawdown <= -5%, halve risk budget; at <= -8%, move 100% to XEON. Evaluated using prior realized returns only.","limits":"Adjusted-close proxy; no fees, taxes, bid/ask spread or slippage. No look-ahead: month-end signals execute next session."},"metrics":result,"benchmarks":bench,"reference_strategies":old,"alternative_strategies":{"Adaptive Dual Momentum vol target 4%":dual4,"Adaptive Dual Momentum vol target 6%":dual6},"alternative_allocations":{"Adaptive Dual Momentum vol target 4%":dual4_latest,"Adaptive Dual Momentum vol target 6%":dual6_latest},"allocation":{"signal_date":str(last_date.date()) if last_date is not None else None,"breadth_above_ma200":latest.get("breadth_above_ma200"),"regime_exposure":latest.get("regime_exposure"),"drawdown_at_signal":latest.get("drawdown"),"risk_exposure":latest.get("risk_exposure"),"weights":latest.get("weights",{})},"diagnostics":{"rebalance_dates":len(targets),"months_in_full_cash":cash_months,"average_risk_exposure":round(avg_risk,4),"cumulative_half_turnover":round(turnover,4),"universe_assets":len(assets),"selected_assets_latest":latest.get("selected",[])},"history":equity_before}
 (DATA/"dynamic_management.json").write_text(json.dumps(payload,indent=2),encoding="utf-8")
 print("Dynamic management complete",json.dumps({"metrics":{k:v for k,v in result.items() if k!="monthly_returns"},"allocation":payload["allocation"],"diagnostics":payload["diagnostics"]}))
