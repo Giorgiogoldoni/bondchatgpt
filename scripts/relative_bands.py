@@ -41,7 +41,7 @@ def calc(t):
     if bool(entry.loc[prev]) and pos==0:pos=1;signals.append({"date":str(prev),"signal":"BUY"})
     elif bool(exit.loc[prev]) and pos==1:pos=0;signals.append({"date":str(prev),"signal":"SELL"})
    positions.append(pos)
-  p=pd.Series(positions,index=common.index).shift(1).fillna(0)
+  p=pd.Series(positions,index=common.index).fillna(0)
   rr=ret[t].reindex(common.index).fillna(0);cr=ret[CASH].reindex(common.index).fillna(0)
   strat=cr+p*(rr-cr);strat=strat.loc[strat.index>="2018-01-01"]
   if len(strat)<30:return {"metrics":{},"signals":signals[-20:]}
