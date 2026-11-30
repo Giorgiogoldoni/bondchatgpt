@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-30T07:10:31+00:00",
+  "generated_at": "2026-11-30T07:14:39+00:00",
   "method": "momentum 3/6/12m blend (40/35/25), trend MA50/MA200; predictor is an unvalidated heuristic, not forecast",
   "regime": {
     "label": "MIXED",
-    "above_200d": 14,
-    "valid_trend_assets": 28,
-    "breadth": 0.5
+    "above_200d": 17,
+    "valid_trend_assets": 33,
+    "breadth": 0.5151515151515151
   },
   "assets": [
     {
@@ -27,7 +27,7 @@
       "trend_signal": "BUY",
       "signal": "BUY",
       "predictor_1m": "NEUTRAL",
-      "momentum_rank": 9
+      "momentum_rank": 11
     },
     {
       "ticker": "IBGS.DE",
@@ -48,7 +48,7 @@
       "trend_signal": "SELL",
       "signal": "SELL",
       "predictor_1m": "UP",
-      "momentum_rank": 27
+      "momentum_rank": 30
     },
     {
       "ticker": "IUSU.DE",
@@ -64,7 +64,7 @@
       "momentum": "POSITIVE",
       "momentum_signal": "BUY",
       "ma50": 112.49480050000003,
-      "ma200": 109.12331304,
+      "ma200": 109.12331300499999,
       "trend": "UP",
       "trend_signal": "BUY",
       "signal": "BUY",
@@ -80,8 +80,8 @@
       "mom_1m": 0.011018722184398477,
       "mom_3m": 0.0003289097682535047,
       "mom_6m": -0.012829433459986439,
-      "mom_12m": -0.01823271073964794,
-      "momentum_score": -0.008916915488605837,
+      "mom_12m": -0.018232783187016377,
+      "momentum_score": -0.008916933600447947,
       "momentum": "NEGATIVE",
       "momentum_signal": "SELL",
       "ma50": 105.19679988,
@@ -90,7 +90,7 @@
       "trend_signal": "SELL",
       "signal": "SELL",
       "predictor_1m": "NEUTRAL",
-      "momentum_rank": 21
+      "momentum_rank": 24
     },
     {
       "ticker": "IBTM.DE",
@@ -111,7 +111,7 @@
       "trend_signal": "BUY",
       "signal": "BUY",
       "predictor_1m": "NEUTRAL",
-      "momentum_rank": 8
+      "momentum_rank": 10
     },
     {
       "ticker": "IDTL.DE",
@@ -132,7 +132,7 @@
       "trend_signal": "SELL",
       "signal": "SELL",
       "predictor_1m": "NEUTRAL",
-      "momentum_rank": 26
+      "momentum_rank": 29
     },
     {
       "ticker": "IBCI.DE",
@@ -153,7 +153,7 @@
       "trend_signal": "SELL",
       "signal": "SELL",
       "predictor_1m": "NEUTRAL",
-      "momentum_rank": 24
+      "momentum_rank": 27
     },
     {
       "ticker": "ITPS.DE",
@@ -174,7 +174,7 @@
       "trend_signal": "BUY",
       "signal": "BUY",
       "predictor_1m": "NEUTRAL",
-      "momentum_rank": 11
+      "momentum_rank": 13
     },
     {
       "ticker": "EUNA.DE",
@@ -195,7 +195,7 @@
       "trend_signal": "SELL",
       "signal": "SELL",
       "predictor_1m": "NEUTRAL",
-      "momentum_rank": 16
+      "momentum_rank": 18
     },
     {
       "ticker": "IEAC.DE",
@@ -216,7 +216,7 @@
       "trend_signal": "SELL",
       "signal": "SELL",
       "predictor_1m": "NEUTRAL",
-      "momentum_rank": 15
+      "momentum_rank": 17
     },
     {
       "ticker": "LQDE.DE",
@@ -226,18 +226,18 @@
       "price": 96.900002,
       "mom_1m": 0.0004646017098364208,
       "mom_3m": -0.009823045674297148,
-      "mom_6m": -0.023947896184199458,
+      "mom_6m": -0.02394796500508034,
       "mom_12m": -0.02771606183031372,
-      "momentum_score": -0.0192399973917671,
+      "momentum_score": -0.019240021479075407,
       "momentum": "NEGATIVE",
       "momentum_signal": "SELL",
       "ma50": 96.22860032,
-      "ma200": 98.22220645000002,
+      "ma200": 98.22220624500001,
       "trend": "DOWN",
       "trend_signal": "SELL",
       "signal": "SELL",
       "predictor_1m": "NEUTRAL",
-      "momentum_rank": 23
+      "momentum_rank": 26
     },
     {
       "ticker": "IHYG.DE",
@@ -253,12 +253,12 @@
       "momentum": "NEGATIVE",
       "momentum_signal": "SELL",
       "ma50": 88.41530046000001,
-      "ma200": 88.901428235,
+      "ma200": 88.90142826499999,
       "trend": "DOWN",
       "trend_signal": "SELL",
       "signal": "SELL",
       "predictor_1m": "UP",
-      "momentum_rank": 20
+      "momentum_rank": 23
     },
     {
       "ticker": "IHYU.DE",
@@ -274,12 +274,12 @@
       "momentum": "NEGATIVE",
       "momentum_signal": "SELL",
       "ma50": 90.23374034,
-      "ma200": 90.96667494000002,
+      "ma200": 90.96667485,
       "trend": "DOWN",
       "trend_signal": "SELL",
       "signal": "SELL",
       "predictor_1m": "DOWN",
-      "momentum_rank": 22
+      "momentum_rank": 25
     },
     {
       "ticker": "IS3M.DE",
@@ -290,17 +290,17 @@
       "mom_1m": 0.0028741327477872503,
       "mom_3m": 0.005202836001086064,
       "mom_6m": 0.011052666870422723,
-      "mom_12m": 0.021745405465252388,
-      "momentum_score": 0.011385919171395475,
+      "mom_12m": 0.021745322930332378,
+      "momentum_score": 0.011385898537665473,
       "momentum": "POSITIVE",
-      "momentum_signal": "BUY",
+      "momentum_signal": "HOLD",
       "ma50": 100.97049986000002,
-      "ma200": 100.284865965,
+      "ma200": 100.28486595,
       "trend": "UP",
       "trend_signal": "BUY",
       "signal": "BUY",
       "predictor_1m": "NEUTRAL",
-      "momentum_rank": 10
+      "momentum_rank": 12
     },
     {
       "ticker": "EMBE.DE",
@@ -311,17 +311,17 @@
       "mom_1m": -0.013054676336863857,
       "mom_3m": -0.03416476670370683,
       "mom_6m": -0.040154465461217814,
-      "mom_12m": -0.030368496446458004,
-      "momentum_score": -0.03531209370452347,
+      "mom_12m": -0.030368717527745948,
+      "momentum_score": -0.035312148974845456,
       "momentum": "NEGATIVE",
       "momentum_signal": "SELL",
       "ma50": 64.13151085999999,
-      "ma200": 65.616778655,
+      "ma200": 65.61677902000001,
       "trend": "DOWN",
       "trend_signal": "SELL",
       "signal": "SELL",
       "predictor_1m": "DOWN",
-      "momentum_rank": 28
+      "momentum_rank": 31
     },
     {
       "ticker": "FLOT.L",
@@ -337,12 +337,12 @@
       "momentum": "POSITIVE",
       "momentum_signal": "BUY",
       "ma50": 4.99519296,
-      "ma200": 4.934974445,
+      "ma200": 4.93497444,
       "trend": "UP",
       "trend_signal": "BUY",
       "signal": "BUY",
       "predictor_1m": "NEUTRAL",
-      "momentum_rank": 7
+      "momentum_rank": 9
     },
     {
       "ticker": "COVR.DE",
@@ -363,7 +363,7 @@
       "trend_signal": "BUY",
       "signal": "SELL",
       "predictor_1m": "NEUTRAL",
-      "momentum_rank": 14
+      "momentum_rank": 16
     },
     {
       "ticker": "EMLB.MI",
@@ -384,7 +384,7 @@
       "trend_signal": "HOLD",
       "signal": "HOLD",
       "predictor_1m": "NEUTRAL",
-      "momentum_rank": 6
+      "momentum_rank": 8
     },
     {
       "ticker": "EMLI.MI",
@@ -393,19 +393,19 @@
       "date": "2026-11-27",
       "price": 57.509998,
       "mom_1m": 0.011938339010581611,
-      "mom_3m": 0.02493665076817786,
-      "mom_6m": 0.052887833791864125,
-      "mom_12m": 0.07727989645224986,
-      "momentum_score": 0.04780537624748605,
+      "mom_3m": 0.024936723833401064,
+      "mom_6m": 0.05288791089657008,
+      "mom_12m": 0.07727981573363207,
+      "momentum_score": 0.04780541228056797,
       "momentum": "POSITIVE",
       "momentum_signal": "BUY",
       "ma50": 57.24042972,
-      "ma200": 55.76028974,
+      "ma200": 55.76028957500001,
       "trend": "UP",
       "trend_signal": "BUY",
       "signal": "BUY",
       "predictor_1m": "NEUTRAL",
-      "momentum_rank": 4
+      "momentum_rank": 6
     },
     {
       "ticker": "EUGO.MI",
@@ -446,7 +446,7 @@
       "trend_signal": "SELL",
       "signal": "SELL",
       "predictor_1m": "UP",
-      "momentum_rank": 18
+      "momentum_rank": 21
     },
     {
       "ticker": "EUHI.MI",
@@ -462,12 +462,12 @@
       "momentum": "NEGATIVE",
       "momentum_signal": "SELL",
       "ma50": 9.00567234,
-      "ma200": 9.055578295,
+      "ma200": 9.05557831,
       "trend": "DOWN",
       "trend_signal": "SELL",
       "signal": "SELL",
       "predictor_1m": "UP",
-      "momentum_rank": 19
+      "momentum_rank": 22
     },
     {
       "ticker": "GOVB.MI",
@@ -498,17 +498,17 @@
       "mom_1m": 0.002527805813391293,
       "mom_3m": -0.002513023266164427,
       "mom_6m": -0.0073275246125952265,
-      "mom_12m": -0.0060594882857522014,
-      "momentum_score": -0.005084714992312151,
+      "mom_12m": -0.006059567996706594,
+      "momentum_score": -0.005084734920050749,
       "momentum": "NEGATIVE",
       "momentum_signal": "SELL",
       "ma50": 98.81640048,
-      "ma200": 99.47243210999999,
+      "ma200": 99.47243215,
       "trend": "DOWN",
       "trend_signal": "SELL",
       "signal": "SELL",
       "predictor_1m": "NEUTRAL",
-      "momentum_rank": 17
+      "momentum_rank": 19
     },
     {
       "ticker": "LDCU.MI",
@@ -524,12 +524,12 @@
       "momentum": "POSITIVE",
       "momentum_signal": "BUY",
       "ma50": 87.79800070000002,
-      "ma200": 85.962478495,
+      "ma200": 85.96247876500001,
       "trend": "UP",
       "trend_signal": "BUY",
       "signal": "BUY",
       "predictor_1m": "NEUTRAL",
-      "momentum_rank": 3
+      "momentum_rank": 4
     },
     {
       "ticker": "LDIG.MI",
@@ -559,13 +559,13 @@
       "price": 91.699997,
       "mom_1m": 0.023253201000020818,
       "mom_3m": 0.0686098967310278,
-      "mom_6m": 0.08172589194761204,
-      "mom_12m": 0.10325466634028602,
-      "momentum_score": 0.08186168745914683,
+      "mom_6m": 0.08172580262464679,
+      "mom_12m": 0.10325456015308587,
+      "momentum_score": 0.08186162964930896,
       "momentum": "POSITIVE",
       "momentum_signal": "BUY",
-      "ma50": 89.43886200000001,
-      "ma200": 86.122533665,
+      "ma50": 89.43886198,
+      "ma200": 86.122533905,
       "trend": "UP",
       "trend_signal": "BUY",
       "signal": "BUY",
@@ -580,18 +580,18 @@
       "price": 97.146004,
       "mom_1m": 0.003868011398788118,
       "mom_3m": 0.004314345931909269,
-      "mom_6m": 0.010784005478414516,
-      "mom_12m": 0.020952048413046986,
-      "momentum_score": 0.010738152393470535,
+      "mom_6m": 0.010783921342439662,
+      "mom_12m": 0.02095229519516617,
+      "momentum_score": 0.010738184641409132,
       "momentum": "POSITIVE",
       "momentum_signal": "HOLD",
-      "ma50": 96.84271756,
-      "ma200": 96.32576793,
+      "ma50": 96.84271739999998,
+      "ma200": 96.32576899,
       "trend": "UP",
       "trend_signal": "BUY",
       "signal": "BUY",
       "predictor_1m": "NEUTRAL",
-      "momentum_rank": 12
+      "momentum_rank": 14
     },
     {
       "ticker": "PJSR.MI",
@@ -612,7 +612,7 @@
       "trend_signal": "BUY",
       "signal": "BUY",
       "predictor_1m": "NEUTRAL",
-      "momentum_rank": 13
+      "momentum_rank": 15
     },
     {
       "ticker": "STHE.MI",
@@ -621,19 +621,19 @@
       "date": "2026-11-27",
       "price": 68.120003,
       "mom_1m": -0.004644766836074399,
-      "mom_3m": -0.027289442051278145,
-      "mom_6m": -0.02341528061985787,
-      "mom_12m": -0.010419129753730494,
-      "momentum_score": -0.021715907475894136,
+      "mom_3m": -0.02728933093373298,
+      "mom_6m": -0.02341539262426917,
+      "mom_12m": -0.010419014748402455,
+      "momentum_score": -0.021715873479088016,
       "momentum": "NEGATIVE",
       "momentum_signal": "SELL",
-      "ma50": 68.34919353999999,
-      "ma200": 69.176467395,
+      "ma50": 68.34919336,
+      "ma200": 69.176467145,
       "trend": "DOWN",
       "trend_signal": "SELL",
       "signal": "SELL",
       "predictor_1m": "NEUTRAL",
-      "momentum_rank": 25
+      "momentum_rank": 28
     },
     {
       "ticker": "STHY.MI",
@@ -642,19 +642,19 @@
       "date": "2026-11-27",
       "price": 81.599998,
       "mom_1m": 0.012013317698719383,
-      "mom_3m": 0.033892373904500284,
-      "mom_6m": 0.04493539904431931,
-      "mom_12m": 0.06529769816708098,
-      "momentum_score": 0.045608763769082114,
+      "mom_3m": 0.033892465602232136,
+      "mom_6m": 0.044935599759434286,
+      "mom_12m": 0.06529748955329562,
+      "momentum_score": 0.04560881854501876,
       "momentum": "POSITIVE",
       "momentum_signal": "BUY",
       "ma50": 80.26666347999999,
-      "ma200": 78.68105311000001,
+      "ma200": 78.681053515,
       "trend": "UP",
       "trend_signal": "BUY",
       "signal": "BUY",
       "predictor_1m": "NEUTRAL",
-      "momentum_rank": 5
+      "momentum_rank": 7
     },
     {
       "ticker": "STUS.DE",
@@ -675,6 +675,109 @@
       "trend_signal": "N/A",
       "signal": "N/A",
       "predictor_1m": "NEUTRAL"
+    },
+    {
+      "ticker": "AT1.MI",
+      "name": "Invesco USD AT1 CoCo Bond UCITS ETF Acc",
+      "category": "at1_coco",
+      "date": "2026-11-27",
+      "price": 27.549999,
+      "mom_1m": 0.026453017883755647,
+      "mom_3m": 0.051727390723420585,
+      "mom_6m": 0.05961534615384623,
+      "mom_12m": 0.08657065667521202,
+      "momentum_score": 0.06319899161201742,
+      "momentum": "POSITIVE",
+      "momentum_signal": "BUY",
+      "ma50": 26.72209986,
+      "ma200": 26.168849894999997,
+      "trend": "UP",
+      "trend_signal": "BUY",
+      "signal": "BUY",
+      "predictor_1m": "NEUTRAL",
+      "momentum_rank": 3
+    },
+    {
+      "ticker": "AT1D.MI",
+      "name": "Invesco USD AT1 CoCo Bond UCITS ETF Dist",
+      "category": "at1_coco",
+      "date": "2026-11-27",
+      "price": 17.096001,
+      "mom_1m": 0.020900573271229073,
+      "mom_3m": 0.04490116559402746,
+      "mom_6m": 0.05614527507220535,
+      "mom_12m": 0.07855339349998758,
+      "momentum_score": 0.05724966088787975,
+      "momentum": "POSITIVE",
+      "momentum_signal": "BUY",
+      "ma50": 16.68640014,
+      "ma200": 16.345792925,
+      "trend": "UP",
+      "trend_signal": "BUY",
+      "signal": "BUY",
+      "predictor_1m": "NEUTRAL",
+      "momentum_rank": 5
+    },
+    {
+      "ticker": "XAT1.MI",
+      "name": "Invesco USD AT1 CoCo Bond UCITS ETF EUR Hedged Dist",
+      "category": "at1_coco",
+      "date": "2026-11-27",
+      "price": 15.76,
+      "mom_1m": 0.004717582557694833,
+      "mom_3m": -0.009103297586022241,
+      "mom_6m": -0.007347267843027305,
+      "mom_12m": 0.0015539974555698333,
+      "momentum_score": -0.0058243634155759946,
+      "momentum": "NEGATIVE",
+      "momentum_signal": "SELL",
+      "ma50": 15.6432,
+      "ma200": 15.82974658,
+      "trend": "DOWN",
+      "trend_signal": "SELL",
+      "signal": "SELL",
+      "predictor_1m": "NEUTRAL",
+      "momentum_rank": 20
+    },
+    {
+      "ticker": "EATA.MI",
+      "name": "Invesco EUR AT1 CoCo Bond UCITS ETF Acc",
+      "category": "at1_coco",
+      "date": "2026-11-27",
+      "price": 5.141,
+      "mom_1m": 0.006657528881926833,
+      "mom_3m": -0.009059367771780957,
+      "mom_6m": -0.0009716284492810034,
+      "mom_12m": null,
+      "momentum_score": null,
+      "momentum": "N/A",
+      "momentum_signal": "N/A",
+      "ma50": 5.110539999999999,
+      "ma200": 5.137175,
+      "trend": "UP",
+      "trend_signal": "BUY",
+      "signal": "N/A",
+      "predictor_1m": "NEUTRAL"
+    },
+    {
+      "ticker": "EAT1.MI",
+      "name": "Invesco EUR AT1 CoCo Bond UCITS ETF Dist",
+      "category": "at1_coco",
+      "date": "2026-11-27",
+      "price": 4.987,
+      "mom_1m": 0.0028152020912930453,
+      "mom_3m": -0.016479636079715698,
+      "mom_6m": -0.00552455339338076,
+      "mom_12m": null,
+      "momentum_score": null,
+      "momentum": "N/A",
+      "momentum_signal": "N/A",
+      "ma50": 4.9696,
+      "ma200": 4.997840135000001,
+      "trend": "DOWN",
+      "trend_signal": "SELL",
+      "signal": "N/A",
+      "predictor_1m": "NEUTRAL"
     }
   ],
   "category_rotation": {
@@ -684,6 +787,12 @@
       "leader": "EUNA.DE",
       "leader_score": -0.00368422286759521
     },
+    "at1_coco": {
+      "count": 3,
+      "average_score": 0.038208096361440395,
+      "leader": "AT1.MI",
+      "leader_score": 0.06319899161201742
+    },
     "cash": {
       "count": 1,
       "average_score": 0.011689879086582311,
@@ -692,9 +801,9 @@
     },
     "emerging_markets": {
       "count": 2,
-      "average_score": -0.011963087266563997,
+      "average_score": -0.011963125218589991,
       "leader": "IS3M.DE",
-      "leader_score": 0.011385919171395475
+      "leader_score": 0.011385898537665473
     },
     "floating_rate": {
       "count": 1,
@@ -716,13 +825,13 @@
     },
     "intermediate_government": {
       "count": 2,
-      "average_score": 0.003965697760835213,
+      "average_score": 0.0039656887049141585,
       "leader": "IBTM.DE",
       "leader_score": 0.016848311010276264
     },
     "investment_grade": {
       "count": 2,
-      "average_score": -0.010434276645726492,
+      "average_score": -0.010434288689380646,
       "leader": "IEAC.DE",
       "leader_score": -0.0016285558996858849
     },
@@ -734,9 +843,9 @@
     },
     "pimco_eur_listed": {
       "count": 12,
-      "average_score": 0.020943031280007688,
+      "average_score": 0.020943037889689927,
       "leader": "MINT.MI",
-      "leader_score": 0.08186168745914683
+      "leader_score": 0.08186162964930896
     },
     "short_government": {
       "count": 2,
@@ -748,14 +857,14 @@
   "top_momentum": [
     "MINT.MI",
     "IUSU.DE",
+    "AT1.MI",
     "LDCU.MI",
+    "AT1D.MI",
     "EMLI.MI",
     "STHY.MI",
     "EMLB.MI",
     "FLOT.L",
-    "IBTM.DE",
-    "XEON.DE",
-    "IS3M.DE"
+    "IBTM.DE"
   ],
   "quality_note": "Signals are research rules; not personalized advice. Price series are adjusted close proxies and may have listing-currency differences where fallback tickers were used."
 }
