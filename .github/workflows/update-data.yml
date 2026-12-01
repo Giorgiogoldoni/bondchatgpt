@@ -73,6 +73,37 @@ jobs:
         run: python scripts/returns.py
       - name: Calculate daily BTP 2072 total return and XEON comparison
         run: python scripts/individual_bond_total_return.py
+      - name: Validate critical generated datasets
+        run: |
+          python - <<'PY'
+          import json, pathlib, math
+          def load(path):
+              p=pathlib.Path(path)
+              assert p.exists() and p.stat().st_size>100, f"EMPTY/MISSING: {path}"
+              d=json.loads(p.read_text(encoding="utf-8"))
+              assert isinstance(d,dict), f"Invalid root object: {path}"
+              return d
+          latest=load("data/latest.json")
+          quality=load("data/quality.json")
+          signals=load("data/signals.json")
+          bt=load("data/backtest_2018.json")
+          wf=load("data/walk_forward_ranking.json")
+          assert latest.get("symbols_ok",0)>=40, "Too few valid price feeds"
+          assert latest.get("symbols_failed",0)<=5, "Unexpected increase in feed failures"
+          assert quality.get("checks") and all(x.get("quote_currency")=="EUR" for x in quality["checks"]), "Non-EUR feed in validated quality checks"
+          assert all(not str(x.get("feed_ticker","")).endswith(".L") for x in quality["checks"]), "LSE feed should not be used"
+          assert signals.get("assets"), "No signal assets"
+          assert bt.get("results") and len(bt["results"])>=5, "Backtest 2018 results missing"
+          assert bt.get("walk_forward_oos",{}).get("blocks"), "2018 backtest OOS blocks missing"
+          assert bt.get("dual_momentum_walk_forward_oos",{}).get("blocks"), "Dual Momentum OOS blocks missing"
+          assert bt.get("end") and bt.get("period","").startswith("2018-01-01"), "Backtest coverage date missing"
+          assert len(wf.get("ranking_sharpe_common_oos",[]))>=5, "WF engine comparison missing"
+          m=wf.get("selector",{}).get("metrics",{})
+          assert m.get("start") and m.get("end") and m.get("cagr") is not None, "WF selector metrics missing"
+          latest_choice=wf.get("selector",{}).get("choices",[])
+          assert latest_choice and latest_choice[-1].get("selected_engine"), "Latest WF choice missing"
+          print("VALIDATION OK:",latest["symbols_ok"],"EUR price feeds;",len(bt["results"]),"2018 strategies;",len(wf["ranking_sharpe_common_oos"]),"WF engines")
+          PY
       - name: Commit refreshed data and signals
         run: |
           git config user.name "github-actions[bot]"
