@@ -14,6 +14,9 @@ meta={x["ticker"]:x for group,items in universe.items() for x in items}
 groups={x["ticker"]:g for g,items in universe.items() for x in items}
 raw={t:pd.Series({r["date"]:float(r["close"]) for r in rows},dtype=float).sort_index() for t,rows in prices.items()}
 px=pd.DataFrame(raw).sort_index().ffill()
+# Price JSON uses ISO date strings; convert to DatetimeIndex for rolling/time math.
+px.index=pd.to_datetime(px.index,errors="coerce")
+px=px.loc[~px.index.isna()].sort_index()
 if CASH not in px: raise RuntimeError("XEON benchmark missing")
 px=px.loc[px[CASH].dropna().index]
 ret=px.pct_change(fill_method=None).fillna(0)
