@@ -66,8 +66,8 @@ def weights_at(d):
  comp3=[]
  for t in eligible:
   z=sc.get(t,{})
-  score=z.get("composite_score");mom=z.get("momentum_raw");rs=z.get("relative_strength_raw")
-  if score is not None and score>=60 and mom is not None and mom>0 and rs is not None and rs>0:
+  score=z.get("composite_score");mom_raw=z.get("momentum_raw");rs=z.get("relative_strength_raw")
+  if score is not None and score>=60 and mom_raw is not None and mom_raw>0 and rs is not None and rs>0:
    comp3.append((t,float(score)))
  comp3.sort(key=lambda z:z[1],reverse=True)
  chosen=unique_rank(comp3,3)
@@ -83,8 +83,8 @@ def weights_at(d):
  sc=snap(d); comp=[]
  for t in eligible:
   z=sc.get(t,{})
-  score=z.get("composite_score");rs=z.get("relative_strength_raw");mom=z.get("momentum_raw")
-  if score is not None and score>=60 and rs is not None and rs>0 and mom is not None and mom>0:comp.append((t,float(score)))
+  score=z.get("composite_score");rs=z.get("relative_strength_raw");mom_raw=z.get("momentum_raw")
+  if score is not None and score>=60 and rs is not None and rs>0 and mom_raw is not None and mom_raw>0:comp.append((t,float(score)))
  comp.sort(key=lambda z:z[1],reverse=True)
  picked=unique_rank(comp,1)
  composite={"Composite Score Top1":({picked[0]:1.0} if picked else {CASH:1.0})}
