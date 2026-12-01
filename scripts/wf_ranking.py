@@ -62,16 +62,17 @@ def weights_at(d):
  c12=[(t,v) for t,v in c12 if v is not None and v>0]
  c12.sort(key=lambda z:z[1],reverse=True)
  top1={"Momentum Top1 12M":({c12[0][0]:1.0} if c12 else {CASH:1.0})}
- # 6/12 momentum Top 3
- c612=[]
+ # Composite Top 3: score floor 60, positive blended momentum and RS; unique groups.
+ comp3=[]
  for t in eligible:
-  s=series(t,d);m6=mom(s,126);m12=mom(s,252)
-  if m6 is not None and m12 is not None:
-   score=.5*m6+.5*m12
-   if score>0:c612.append((t,score))
- c612.sort(key=lambda z:z[1],reverse=True)
- chosen=unique_rank(c612,3)
- top3={"Momentum Top3 6/12":({t:1/len(chosen) for t in chosen} if chosen else {CASH:1.0})}
+  z=sc.get(t,{})
+  score=z.get("composite_score");mom=z.get("momentum_raw");rs=z.get("relative_strength_raw")
+  if score is not None and score>=60 and mom is not None and mom>0 and rs is not None and rs>0:
+   comp3.append((t,float(score)))
+ comp3.sort(key=lambda z:z[1],reverse=True)
+ chosen=unique_rank(comp3,3)
+ weights3={t:w for t,w in zip(chosen,[.40,.35,.25])}
+ top3={"Composite Top3":(weights3 if chosen else {CASH:1.0})}
  # Adapted Antonacci 12M relative to cash absolute + trend
  anton=[(t,mom(series(t,d),252)) for t in eligible]
  anton=[(t,v) for t,v in anton if v is not None and v>max(0.0,cash12 or 0.0)]
@@ -88,7 +89,7 @@ def weights_at(d):
  composite={"Composite Score Top1":({picked[0]:1.0} if picked else {CASH:1.0})}
  half={"Composite Top1 50% risk":({picked[0]:.5,CASH:.5} if picked else {CASH:1.0})}
  return {**top1,**top3,**antonacci,**composite,**half}
-NAMES=["Momentum Top1 12M","Momentum Top3 6/12","Antonacci Dual Momentum","Composite Score Top1","Composite Top1 50% risk"]
+NAMES=["Momentum Top1 12M","Composite Top3","Antonacci Dual Momentum","Composite Score Top1","Composite Top3 50% Risk"]
 # All candidate engines: signal at month end, execute next session. Save daily returns and weights.
 weights_by_date={d:weights_at(d) for d in monthends}
 held={n:{CASH:1.0} for n in NAMES}
@@ -167,7 +168,7 @@ payload={"generated_at":latest.get("generated_at"),"calculated_at":pd.Timestamp.
  "signal_timing":"Monthly signal at month-end; allocation begins next trading session; no same-close return used.",
  "selector":{"method":"At each month-end, rank five candidate engines using trailing 36 completed monthly returns (minimum 24), excess Sharpe versus XEON. Selected engine is frozen for the next holding period.","training_months":TRAIN_MONTHS,"minimum_training_months":MIN_TRAIN,"selector_oos_start":str(selector_start.date()),"metrics":wf_metrics,"choices":wf_choices},
  "ranking_sharpe_common_oos":ranking,"full_period_metrics":base_results,"common_oos_metrics":common_results,
- "engine_definitions":{"Momentum Top1 12M":"Highest positive 12-month momentum, price above 200-session SMA, equal 100% allocation.","Momentum Top3 6/12":"Top three unique score-groups by 50% 6-month + 50% 12-month momentum; positive score and above 200-session SMA; equal-weight.","Antonacci Dual Momentum":"Top 12-month momentum ETF only if positive, above 200-session SMA and outperforming XEON 12-month momentum; otherwise XEON.","Composite Score Top1":"Top composite score >=60, positive relative strength, above 200-session SMA; 100% position.","Composite Top1 50% risk":"Same Composite Top1 signal, 50% exposure and 50% XEON cash."},
+ "engine_definitions":{"Momentum Top1 12M":"Highest positive 12-month momentum, price above 200-session SMA, equal 100% allocation.","Composite Top3":"Composite score >=60, positive blended momentum and positive relative strength vs XEON; three unique score-groups weighted 40/35/25; above 200-session SMA.","Antonacci Dual Momentum":"Top 12-month momentum ETF only if positive, above 200-session SMA and outperforming XEON 12-month momentum; otherwise XEON.","Composite Score Top1":"Top composite score >=60 with positive momentum and relative strength, above 200-session SMA; 100% position.","Composite Top3 50% Risk":"Same Composite Top3 selection, but total risky exposure capped at 50%; remainder XEON."}},
  "caveats":["Historical universe/survivorship bias: current catalogue used; each ETF enters only after its own history exists.","Adjusted-price proxy for total return; no fees, taxes, spread, slippage or FX hedging costs.","Signals use month-end data and are executed from next trading session.","The adaptive selector's results begin after its training warm-up; fixed engines are compared on the same calendar window."]}
 (DATA/"walk_forward_ranking.json").write_text(json.dumps(payload,indent=2),encoding="utf-8")
 print(json.dumps({"cutoff":cutoff,"common_oos_start":selector_start.date().isoformat(),"ranking":ranking,"selector":wf_metrics,"latest_choice":wf_choices[-1] if wf_choices else None},indent=2))
