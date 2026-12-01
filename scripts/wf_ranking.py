@@ -56,7 +56,7 @@ def weights_at(d):
   ma=sma(s,200)
   if ma is None or s.iloc[-1]<=ma:continue
   eligible.append(t)
- cash12=mom(series(CASH,d),252)
+ cash12=mom(series(CASH,d),252); sc=snap(d)
  # Pure 12M momentum Top 1
  c12=[(t,mom(series(t,d),252)) for t in eligible]
  c12=[(t,v) for t,v in c12 if v is not None and v>0]
@@ -82,12 +82,12 @@ def weights_at(d):
  sc=snap(d); comp=[]
  for t in eligible:
   z=sc.get(t,{})
-  score=z.get("composite_score");rs=z.get("relative_strength_raw")
-  if score is not None and score>=60 and rs is not None and rs>0:comp.append((t,float(score)))
+  score=z.get("composite_score");rs=z.get("relative_strength_raw");mom=z.get("momentum_raw")
+  if score is not None and score>=60 and rs is not None and rs>0 and mom is not None and mom>0:comp.append((t,float(score)))
  comp.sort(key=lambda z:z[1],reverse=True)
  picked=unique_rank(comp,1)
  composite={"Composite Score Top1":({picked[0]:1.0} if picked else {CASH:1.0})}
- half={"Composite Top1 50% risk":({picked[0]:.5,CASH:.5} if picked else {CASH:1.0})}
+ half={"Composite Top3 50% Risk":({t:.5*w for t,w in weights3.items()}|{CASH:.5} if chosen else {CASH:1.0})}
  return {**top1,**top3,**antonacci,**composite,**half}
 NAMES=["Momentum Top1 12M","Composite Top3","Antonacci Dual Momentum","Composite Score Top1","Composite Top3 50% Risk"]
 # All candidate engines: signal at month end, execute next session. Save daily returns and weights.
