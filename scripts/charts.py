@@ -8,7 +8,10 @@ raw=json.loads((DATA/"prices.json").read_text())["prices"]
 series={t:pd.Series({pd.Timestamp(r["date"]):r["close"] for r in rows},dtype=float).sort_index() for t,rows in raw.items()}
 weekly=pd.DataFrame(series).sort_index().resample("W-FRI").last().dropna(how="all")
 bench=weekly["XEON.DE"]
-payload={"generated_at":json.loads((DATA/"latest.json").read_text()).get("generated_at"),"benchmark":"XEON.DE","method":"Approximate RRG: RS-Ratio=(asset/XEON)/52-week SMA(asset/XEON)*100; RS-Momentum=RS-Ratio/13-week SMA(RS-Ratio)*100; weekly, 52-week coordinate history available; no proprietary JdK smoothing.","assets":{}}
+xeon=series["XEON.DE"]
+xeon_mid=xeon.rolling(20,min_periods=20).mean()
+xeon_std=xeon.rolling(20,min_periods=20).std(ddof=0)
+payload={"generated_at":json.loads((DATA/"latest.json").read_text()).get("generated_at"),"benchmark":"XEON.DE","xeon_bands":{"period":20,"deviations":2,"price":[[str(d),float(v)] for d,v in xeon.items()],"middle":[[str(d),None if pd.isna(v) else float(v)] for d,v in xeon_mid.items()],"upper":[[str(d),None if pd.isna(v) else float(v)] for d,v in (xeon_mid+2*xeon_std).items()],"lower":[[str(d),None if pd.isna(v) else float(v)] for d,v in (xeon_mid-2*xeon_std).items()]},"method":"XEON Bollinger bands: 20 daily observations, SMA ± 2 population standard deviations; ETF price chart shown separately on the same date axis. RRG is approximate, weekly, not proprietary JdK.","assets":{}}
 for ticker,s in series.items():
  p={"price":[[str(d),float(v)] for d,v in s.items()],"ma50":[[str(d),None if pd.isna(v) else float(v)] for d,v in s.rolling(50).mean().items()],"ma200":[[str(d),None if pd.isna(v) else float(v)] for d,v in s.rolling(200).mean().items()]}
  if ticker!="XEON.DE" and ticker in weekly:
