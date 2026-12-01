@@ -14,6 +14,8 @@ on:
       - scripts/backtest.py
       - scripts/dynamic_management.py
       - scripts/backtest_2018.py
+      - scripts/wf_ranking.py
+      - wf.html
       - dynamic.html
       - scripts/returns.py
       - scripts/individual_bond_total_return.py
