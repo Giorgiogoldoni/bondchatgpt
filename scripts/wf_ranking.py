@@ -71,7 +71,8 @@ def weights_at(d):
    comp3.append((t,float(score)))
  comp3.sort(key=lambda z:z[1],reverse=True)
  chosen=unique_rank(comp3,3)
- weights3={t:w for t,w in zip(chosen,[.40,.35,.25])}
+ allocation={1:[1.0],2:[.60,.40],3:[.40,.35,.25]}.get(len(chosen),[])
+ weights3={t:w for t,w in zip(chosen,allocation)}
  top3={"Composite Top3":(weights3 if chosen else {CASH:1.0})}
  # Adapted Antonacci 12M relative to cash absolute + trend
  anton=[(t,mom(series(t,d),252)) for t in eligible]
