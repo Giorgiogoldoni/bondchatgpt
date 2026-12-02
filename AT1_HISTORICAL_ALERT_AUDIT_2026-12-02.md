@@ -10,13 +10,11 @@ Test eseguito sui prezzi adjusted pubblicati in `data/prices.json`, aggiornati a
 WATCH = 2-3 condizioni; STRESS = almeno 4. Nessuna soglia è stata ottimizzata sul campione.
 
 ## Risultati XAT1.MI (serie EUR-hedged)
-| Episodio | Primo WATCH | Primo STRESS | Peggior drawdown relativo nella finestra |
+| Episodio | Primo allarme (WATCH/STRESS) | Primo STRESS | Peggior drawdown relativo nella finestra |
 |---|---:|---:|---:|
-| Covid 2020 | 27/02/2020 | 09/03/2020 | -29,63% il 18/03/2020 |
-| Rialzo tassi 2022 | 28/07/2022* | 18/01/2022 | -15,06% il 13/10/2022 |
-| Crisi AT1 marzo 2023 | 01/03/2023 | 13/03/2023 | -21,82% il 28/03/2023 |
-
-*Nel 2022 lo stato STRESS era già presente dal 18/01; il successivo WATCH di luglio è una riclassificazione temporanea, non il primo allarme.
+| Covid 2020 | WATCH 27/02/2020 | 09/03/2020 | -29,63% il 18/03/2020 |
+| Rialzo tassi 2022 | STRESS 18/01/2022 | 18/01/2022 | -15,06% il 13/10/2022 |
+| Crisi AT1 marzo 2023 | WATCH 01/03/2023 | 13/03/2023 | -21,82% il 28/03/2023 |
 
 ### Lettura
 - **2020:** il sistema entra in WATCH 20 giorni di calendario prima del 18 marzo e in STRESS 9 giorni prima. Buona capacità di rilevare il deterioramento, ma non evita la prima parte della discesa.
