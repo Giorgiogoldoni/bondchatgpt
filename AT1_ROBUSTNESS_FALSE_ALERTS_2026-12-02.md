@@ -1,13 +1,16 @@
 # AT1 — robustezza per sottoperiodi e controllo falsi allarmi (02/12/2026)
 
 ## Perimetro e regole
+
+**Nota metodologica aggiunta il 02/12/2026:** questo rapporto eredita il warm-up rigido di 252 osservazioni del backtest originario. Tale filtro esclude l'allarme STRESS del 20/12/2018, che invece compare nella scansione progressiva delle cinque condizioni. Il +30,46% qui riportato è pertanto la variante warm-up 252, non il protocollo monitor-consistente. Vedere [AT1_BACKTEST_RECONCILIATION_2026-12-02.md](AT1_BACKTEST_RECONCILIATION_2026-12-02.md).
 Seconda validazione della regola già testata, senza cambiare le cinque condizioni o le soglie del monitor:
 - strumento: XAT1.MI (sottostante AT1 USD coperto EUR);
 - benchmark difensivo: XEON.DE;
 - uscita alla chiusura della seduta successiva a un segnale STRESS;
 - rientro dopo 5 sedute consecutive STABLE, eseguito alla chiusura della seduta successiva;
 - WATCH non comporta uscita;
-- dati adjusted giornalieri fino al 30/11/2026; costi esclusi nei risultati base.
+- dati adjusted giornalieri fino al 30/11/2026; costi esclusi nei risultati base;
+- periodo 22/06/2018–30/11/2026; warm-up rigido di 252 osservazioni comuni.
 Nessuna ottimizzazione delle soglie.
 
 ## Risultato complessivo aggiornato
