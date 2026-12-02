@@ -10,6 +10,8 @@ Test eseguito sui prezzi adjusted pubblicati in `data/prices.json`, aggiornati a
 WATCH = 2-3 condizioni; STRESS = almeno 4. Nessuna soglia è stata ottimizzata sul campione.
 
 ## Risultati XAT1.MI (serie EUR-hedged)
+
+**Nota di perimetro:** la scansione che ha prodotto la tabella seguente applicava il warm-up di 252 osservazioni del backtest originario e quindi non mostrava gli allarmi precedenti. Una scansione progressiva sul medesimo file prezzi, senza blackout annuale e con le stesse soglie, rileva già STRESS il 20/12/2018 (esecuzione ipotetica il 21/12/2018). La riconciliazione è documentata in [AT1_BACKTEST_RECONCILIATION_2026-12-02.md](AT1_BACKTEST_RECONCILIATION_2026-12-02.md).
 | Episodio | Primo allarme (WATCH/STRESS) | Primo STRESS | Peggior drawdown relativo nella finestra |
 |---|---:|---:|---:|
 | Covid 2020 | WATCH 27/02/2020 | 09/03/2020 | -29,63% il 18/03/2020 |
