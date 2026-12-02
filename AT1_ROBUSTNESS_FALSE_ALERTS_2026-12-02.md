@@ -2,7 +2,7 @@
 
 ## Perimetro e regole
 
-**Nota metodologica aggiunta il 02/12/2026:** questo rapporto eredita il warm-up rigido di 252 osservazioni del backtest originario. Tale filtro esclude l'allarme STRESS del 20/12/2018, che invece compare nella scansione progressiva delle cinque condizioni. Il +30,46% qui riportato è pertanto la variante warm-up 252, non il protocollo monitor-consistente. Vedere [AT1_BACKTEST_RECONCILIATION_2026-12-02.md](AT1_BACKTEST_RECONCILIATION_2026-12-02.md).
+**Nota metodologica aggiunta il 02/12/2026:** il +30,46% e le 6 uscite/5 rientri si riproducono applicando un warm-up rigido di 252 osservazioni, che esclude l'allarme STRESS del 20/12/2018. Non è disponibile nel repository il codice storico originale per certificare che il precedente calcolo usasse esattamente questa istruzione; è la ricostruzione numerica che coincide con i risultati pubblicati. Il dato è quindi la variante warm-up 252, non il protocollo monitor-consistente. Vedere [AT1_BACKTEST_RECONCILIATION_2026-12-02.md](AT1_BACKTEST_RECONCILIATION_2026-12-02.md).
 Seconda validazione della regola già testata, senza cambiare le cinque condizioni o le soglie del monitor:
 - strumento: XAT1.MI (sottostante AT1 USD coperto EUR);
 - benchmark difensivo: XEON.DE;
