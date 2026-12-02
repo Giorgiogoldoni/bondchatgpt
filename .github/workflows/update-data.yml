@@ -21,6 +21,8 @@ on:
       - scripts/individual_bond_total_return.py
       - scripts/charts.py
       - scripts/relative_bands.py
+      - scripts/credit_risk_monitor.py
+      - credit-risk.html
       - relative-bands.html
       - charts.html
       - requirements.txt
@@ -75,6 +77,8 @@ jobs:
         run: python scripts/returns.py
       - name: Calculate daily BTP 2072 total return and XEON comparison
         run: python scripts/individual_bond_total_return.py
+      - name: Build Corporate and AT1 credit risk monitor
+        run: python scripts/credit_risk_monitor.py
       - name: Validate critical generated datasets
         run: |
           python - <<'PY'
@@ -90,6 +94,9 @@ jobs:
           signals=load("data/signals.json")
           bt=load("data/backtest_2018.json")
           wf=load("data/walk_forward_ranking.json")
+          credit=load("data/credit_risk.json")
+          assert len(credit.get("assets",[]))>=8, "Credit risk monitor assets missing"
+          assert credit.get("benchmark")=="XEON.DE", "Credit risk benchmark missing"
           assert latest.get("symbols_ok",0)>=40, "Too few valid price feeds"
           assert latest.get("symbols_failed",0)<=5, "Unexpected increase in feed failures"
           assert quality.get("checks") and all(x.get("quote_currency")=="EUR" for x in quality["checks"]), "Non-EUR feed in validated quality checks"
