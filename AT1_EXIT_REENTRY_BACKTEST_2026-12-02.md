@@ -11,9 +11,12 @@ Valutare se il monitor a cinque condizioni avrebbe migliorato il profilo rischio
 - Rientro in AT1 dopo 1, 5 o 10 chiusure consecutive STABLE, eseguito alla chiusura della seduta successiva.
 - WATCH non provoca vendita.
 - Prezzi adjusted, rendimento total-return proxy; nessun costo, imposta, spread denaro-lettera o slippage.
-- Periodo prezzi: 25/06/2018–30/11/2026. Gli allarmi iniziano solo dopo il periodo minimo di storico richiesto per gli indicatori.
+- Periodo prezzi: 22/06/2018–30/11/2026 (prima data XAT1 comune con XEON).
+- **Warm-up effettivo del vecchio backtest: 252 osservazioni comuni prima di consentire qualsiasi segnale.** Questo filtro annuale non è richiesto dalle cinque condizioni del monitor; è mantenuto qui per documentare e riprodurre esattamente il test originario. La scansione progressiva senza questo blocco rileva un primo STRESS il 20/12/2018, con esecuzione il 21/12/2018.
 
 ## Risultati principali — XAT1.MI
+
+I risultati seguenti appartengono alla variante con warm-up rigido di 252 osservazioni. Il +30,46% è quindi riproducibile, ma non rappresenta il protocollo progressivo del monitor; il confronto aggiornato è in [AT1_EXIT_RULES_COMPARISON_2026-12-02.md](AT1_EXIT_RULES_COMPARISON_2026-12-02.md).
 | Regola rientro | Rendimento cumulato | CAGR | Max drawdown | Uscite | Rientri |
 |---|---:|---:|---:|---:|---:|
 | STRESS → 1 giorno STABLE | +34,94% | 3,62% | -9,43% | 8 | 7 |
