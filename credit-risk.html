@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BONDCHATGPT · Credit Risk Monitor</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#14202b;background:#fff}body{margin:0 auto;max-width:1120px;padding:14px}header{border-bottom:3px solid #163b64;padding:10px 0 16px}h1{font-size:1.55rem;margin:.2rem 0}h2{font-size:1.08rem}.muted{color:#647484;font-size:.88rem}.card{border:1px solid #dce3e9;border-radius:12px;padding:14px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.pill{display:inline-block;border-radius:20px;padding:4px 9px;background:#edf2f7;font-size:.8rem;margin-right:5px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.84rem}td,th{text-align:left;padding:8px;border-bottom:1px solid #e6ebef;white-space:nowrap}th{background:#f7f9fb;position:sticky;top:0}.STABLE{color:#16753a;font-weight:700}.WATCH{color:#9a5b00;font-weight:700}.STRESS{color:#b42318;font-weight:700}.SHORT_HISTORY,.DATA_MISSING{color:#647484;font-weight:700}.note{background:#f7f9fb;border-radius:8px;padding:10px;margin:8px 0}.small{font-size:.8rem;color:#647484}a{color:#165d9c}
+</style></head><body>
+<header><h1>🛡️ Credit Risk Monitor</h1><p class="muted">Corporate EUR · AT1 EUR / EUR-hedged · confronto con XEON</p><p><a class="pill" href="./index.html">← BONDCHATGPT</a><span class="pill">Monitoraggio sperimentale</span></p></header>
+<section class="grid">
+<div class="card"><h2>Stato dati</h2><div id="stamp">Caricamento…</div><p class="small" id="oas"></p></div>
+<div class="card"><h2>Corporate</h2><div id="corp">—</div><p class="small">Spread diretto disponibile solo per High Yield EUR</p></div>
+<div class="card"><h2>AT1</h2><div id="at1">—</div><p class="small">Per ora proxy di mercato, non OAS diretto</p></div>
+</section>
+<section class="card"><h2>Corporate EUR</h2><div class="scroll"><table><thead><tr><th>ETF</th><th>Segmento</th><th>Rel. 1m</th><th>Rel. 3m</th><th>Rel. 6m</th><th>Rel. 12m</th><th>DD rel. 6m</th><th>OAS / spread</th><th>Stato</th></tr></thead><tbody id="corpRows"></tbody></table></div></section>
+<section class="card"><h2>AT1 EUR / copertura EUR</h2><div class="scroll"><table><thead><tr><th>ETF</th><th>Strumento</th><th>Rel. 1m</th><th>Rel. 3m</th><th>Rel. 6m</th><th>Rel. 12m</th><th>DD rel. 6m</th><th>Vol. 63d</th><th>Stato</th></tr></thead><tbody id="at1Rows"></tbody></table></div></section>
+<section class="card"><h2>Interpretazione e limiti</h2><div id="limits"></div><div class="note"><b>Regola:</b> STABLE / WATCH / STRESS sono livelli di attenzione, non segnali automatici di acquisto o vendita. Non usiamo ancora il target XEON +3% come trigger: prima occorre misurare rendimento a scadenza, spread e rischio.</div></section>
+<script>
+const fmt=(x,d=2)=>x==null?"N/D":Number(x).toFixed(d)+"%";
+const bp=x=>x==null?"N/D":(x>0?"+":"")+Number(x).toFixed(0)+" bp";
+function status(s){return '<span class="'+s+'">'+s.replace("_"," ")+'</span>'}
+function row(x,at1){
+ const r=x.relative_return_pct||{},o=x.spread_data||{};
+ const common='<td><b>'+x.ticker+'</b></td><td>'+x.name+'</td><td>'+fmt(r["1m"])+'</td><td>'+fmt(r["3m"])+'</td><td>'+fmt(r["6m"])+'</td><td>'+fmt(r["12m"])+'</td><td>'+fmt(x.relative_drawdown_6m_pct)+'</td>';
+ if(at1)return '<tr>'+common+'<td>'+fmt(x.relative_volatility_63d_pct)+'</td><td>'+status(x.status)+'</td></tr>';
+ const spread=o.level_pct==null?(o.status||"N/D"):fmt(o.level_pct,2)+' · '+bp(o.change_3m_bp)+' / 3m';
+ return '<tr>'+common+'<td>'+spread+'</td><td>'+status(x.status)+'</td></tr>';
+}
+fetch('./data/credit_risk.json?v='+Date.now()).then(r=>r.json()).then(d=>{
+ document.getElementById('stamp').textContent='Aggiornato '+(d.as_of||'N/D');
+ document.getElementById('oas').textContent=d.oas_source.available?'ICE Euro HY OAS collegato':'ICE Euro HY OAS non disponibile';
+ const c=d.assets.filter(x=>x.group==='Corporate'),a=d.assets.filter(x=>x.group==='AT1');
+ document.getElementById('corpRows').innerHTML=c.map(x=>row(x,false)).join('');
+ document.getElementById('at1Rows').innerHTML=a.map(x=>row(x,true)).join('');
+ const counts=xs=>['STABLE','WATCH','STRESS'].map(s=>s+': '+xs.filter(x=>x.status===s).length).join(' · ');
+ document.getElementById('corp').textContent=counts(c);
+ document.getElementById('at1').textContent=counts(a);
+ document.getElementById('limits').innerHTML='<ul>'+d.limitations.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+}).catch(e=>{document.getElementById('stamp').textContent='Errore caricamento dati: '+e});
+</script></body></html>
