@@ -101,22 +101,21 @@
       "relative_volatility_63d_pct": 5.020956894334156,
       "below_ma50": false,
       "below_ma200": true,
-      "score": 3,
+      "score": 2,
       "status": "WATCH",
       "reasons": [
         "sottoperformance relativa 3 mesi",
-        "OAS High Yield +35bp o più in circa un mese",
         "OAS High Yield +60bp o più in circa tre mesi"
       ],
       "spread_data": {
         "series": "BAMLHE00EHYIOAS",
         "date": "2026-11-30",
         "level_pct": 3.59,
-        "change_1m_bp": 36,
+        "change_1m_bp": 0,
         "change_3m_bp": 99,
         "percentile_3y": null,
         "source": "ICE BofA Euro High Yield OAS via FRED",
-        "note": "Delta 1m e 3m ricavati dalle osservazioni pubblicate; percentile non disponibile nel controllo preliminare."
+        "note": "Variazioni preliminari: circa 0 bp su un mese (30/10→30/11) e +99 bp su tre mesi (01/09→30/11); pipeline aggiornerà i valori sulle sedute esatte."
       },
       "method": "Prezzi rettificati ETF/XEON; proxy di mercato, non spread creditizio"
     },
@@ -136,22 +135,21 @@
       "relative_volatility_63d_pct": 5.449865711544113,
       "below_ma50": false,
       "below_ma200": true,
-      "score": 3,
+      "score": 2,
       "status": "WATCH",
       "reasons": [
         "sottoperformance relativa 3 mesi",
-        "OAS High Yield +35bp o più in circa un mese",
         "OAS High Yield +60bp o più in circa tre mesi"
       ],
       "spread_data": {
         "series": "BAMLHE00EHYIOAS",
         "date": "2026-11-30",
         "level_pct": 3.59,
-        "change_1m_bp": 36,
+        "change_1m_bp": 0,
         "change_3m_bp": 99,
         "percentile_3y": null,
         "source": "ICE BofA Euro High Yield OAS via FRED",
-        "note": "Delta 1m e 3m ricavati dalle osservazioni pubblicate; percentile non disponibile nel controllo preliminare."
+        "note": "Variazioni preliminari: circa 0 bp su un mese (30/10→30/11) e +99 bp su tre mesi (01/09→30/11); pipeline aggiornerà i valori sulle sedute esatte."
       },
       "method": "Prezzi rettificati ETF/XEON; proxy di mercato, non spread creditizio"
     },
@@ -171,24 +169,23 @@
       "relative_volatility_63d_pct": 4.609319058962188,
       "below_ma50": false,
       "below_ma200": true,
-      "score": 5,
+      "score": 4,
       "status": "STRESS",
       "reasons": [
         "sottoperformance relativa 3 mesi",
         "sottoperformance relativa 6 mesi",
         "drawdown relativo a 6 mesi",
-        "OAS High Yield +35bp o più in circa un mese",
         "OAS High Yield +60bp o più in circa tre mesi"
       ],
       "spread_data": {
         "series": "BAMLHE00EHYIOAS",
         "date": "2026-11-30",
         "level_pct": 3.59,
-        "change_1m_bp": 36,
+        "change_1m_bp": 0,
         "change_3m_bp": 99,
         "percentile_3y": null,
         "source": "ICE BofA Euro High Yield OAS via FRED",
-        "note": "Delta 1m e 3m ricavati dalle osservazioni pubblicate; percentile non disponibile nel controllo preliminare."
+        "note": "Variazioni preliminari: circa 0 bp su un mese (30/10→30/11) e +99 bp su tre mesi (01/09→30/11); pipeline aggiornerà i valori sulle sedute esatte."
       },
       "method": "Prezzi rettificati ETF/XEON; proxy di mercato, non spread creditizio"
     },
