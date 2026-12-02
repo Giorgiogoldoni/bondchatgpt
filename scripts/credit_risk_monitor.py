@@ -100,11 +100,11 @@ def risk_row(ticker, meta, prices, cash, oas, oas_error):
     t6 = rel["6m"]
     if t3 is not None and t3 <= (-1.5 if is_at1 else -1.0):
         score += 1; reasons.append("sottoperformance relativa 3 mesi")
-    if t6 is not None and t6 <= (-2.5 if is_at1 else -2.0):
+    if t6 is not None and t6 <= (-1.5 if is_at1 else -2.0):
         score += 1; reasons.append("sottoperformance relativa 6 mesi")
     if below50:
         score += 1; reasons.append("rapporto ETF/XEON sotto media 50 sedute")
-    if dd126 is not None and dd126 <= (-4.0 if is_at1 else -3.0):
+    if dd126 is not None and dd126 <= (-3.0 if is_at1 else -3.0):
         score += 1; reasons.append("drawdown relativo a 6 mesi")
     if vol63 > (8.0 if is_at1 else 6.0):
         score += 1; reasons.append("volatilità relativa elevata")
