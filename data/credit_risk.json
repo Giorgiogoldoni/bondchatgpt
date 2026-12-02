@@ -205,10 +205,12 @@
       "relative_volatility_63d_pct": 7.116374998289903,
       "below_ma50": false,
       "below_ma200": true,
-      "score": 1,
-      "status": "STABLE",
+      "score": 3,
+      "status": "WATCH",
       "reasons": [
-        "sottoperformance relativa 3 mesi"
+        "sottoperformance relativa 3 mesi",
+        "sottoperformance relativa 6 mesi",
+        "drawdown relativo a 6 mesi"
       ],
       "spread_data": null,
       "method": "Prezzi rettificati ETF/XEON; proxy di mercato, non spread creditizio"
