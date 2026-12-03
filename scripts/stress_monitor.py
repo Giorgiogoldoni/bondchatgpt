@@ -48,11 +48,13 @@ def ecb_series(key):
     return parse_csv_series(get(url))
 
 def fred_series(series):
-    return parse_csv_series(get(FRED+series),("observation_date","DATE"),(series,))
+    # FRED now exposes only the most recent three years for ICE BofA indices.
+    # Restrict the download window to avoid oversized/slow responses.
+    return parse_csv_series(get(FRED+series+"&cosd=2023-12-01"),("observation_date","DATE"),(series,))
 
 def eurostat_jsonstat():
     # Eurostat harmonised 10Y Maastricht yields, monthly. Query a small country set.
-    params=[("geo","IT"),("geo","DE"),("geo","FR"),("geo","ES"),("geo","NL"),("unit","PC_PA"),("freq","M"),("sinceTimePeriod","2018-01"),("lang","en")]
+    params=[("geo","IT"),("geo","DE"),("geo","FR"),("geo","ES"),("geo","NL"),("int_rt","MCBY"),("freq","M"),("sinceTimePeriod","2018-01"),("lang","en"),("format","JSON")]
     url="https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/irt_lt_mcby_m?"+urlencode(params)
     obj=json.loads(get(url,accept="application/json").decode("utf-8"))
     ids=obj["id"]; sizes=obj["size"]; dims=obj["dimension"]
@@ -75,7 +77,7 @@ def eurostat_jsonstat():
         value=vals.get(str(flat)) if isinstance(vals,dict) else (vals[flat] if flat<len(vals) else None)
         if value is None: continue
         row=dict(zip(ids,labels))
-        if row.get("unit") not in ("PC_PA",None) or row.get("freq") not in ("M",None): continue
+        if row.get("int_rt") not in ("MCBY",None) or row.get("freq") not in ("M",None): continue
         country=row.get("geo"); period=row.get("time")
         if country and period:
             out.setdefault(country,[]).append((pd.Period(period,freq="M").to_timestamp("M"),float(value)))
