@@ -74,6 +74,9 @@ def eurostat_jsonstat():
 
 def percentile_score(s, inverse=False, window=1260):
     s=s.dropna().sort_index()
+    # Preserve a temporal index even when all observations are missing.
+    if s.empty:
+        return pd.Series(index=pd.DatetimeIndex([]), dtype=float)
     if inverse: s=-s
     out=[]
     for i,(d,v) in enumerate(s.items()):
@@ -116,6 +119,9 @@ def combine(parts, weights, max_age_days, daily_index=None):
             s.index=pd.DatetimeIndex(converted)
         s=s[~s.index.duplicated(keep="last")].sort_index()
         sc=percentile_score(s)
+        if sc.empty:
+            print("STRESS_SERIES_EMPTY_AFTER_DROPNA",name)
+            continue
         if not isinstance(sc.index,pd.DatetimeIndex):
             raise TypeError(f"{name}: percentile_score ha prodotto indice {sc.index.dtype}")
         print("STRESS_SERIES_INDEX",name,type(sc.index).__name__,str(sc.index[:3].tolist()))
