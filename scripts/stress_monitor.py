@@ -105,7 +105,19 @@ def combine(parts, weights, max_age_days, daily_index=None):
     rows=[]
     for name,s in parts.items():
         if s is None or s.empty: continue
+        if not isinstance(s.index, pd.DatetimeIndex):
+            sample=list(s.index[:3])
+            if pd.api.types.is_numeric_dtype(s.index.dtype):
+                raise TypeError(f"{name}: indice numerico non valido per una serie temporale: {sample}")
+            converted=pd.to_datetime(s.index,errors="coerce")
+            if converted.isna().any():
+                raise TypeError(f"{name}: impossibile convertire l'indice in date: {sample}")
+            s=s.copy()
+            s.index=pd.DatetimeIndex(converted)
+        s=s[~s.index.duplicated(keep="last")].sort_index()
         sc=percentile_score(s)
+        if not isinstance(sc.index,pd.DatetimeIndex):
+            raise TypeError(f"{name}: percentile_score ha prodotto indice {sc.index.dtype}")
         print("STRESS_SERIES_INDEX",name,type(sc.index).__name__,str(sc.index[:3].tolist()))
         rows.append((name,sc,weights[name]))
     if not rows:return pd.Series(dtype=float),0
