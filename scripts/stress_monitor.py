@@ -106,6 +106,7 @@ def combine(parts, weights, max_age_days, daily_index=None):
     for name,s in parts.items():
         if s is None or s.empty: continue
         sc=percentile_score(s)
+        print("STRESS_SERIES_INDEX",name,type(sc.index).__name__,str(sc.index[:3].tolist()))
         rows.append((name,sc,weights[name]))
     if not rows:return pd.Series(dtype=float),0
     idx=daily_index if daily_index is not None else sorted(set().union(*[set(x[1].index) for x in rows]))
