@@ -1,0 +1,2322 @@
+{
+  "model": "B_bonds_100pct",
+  "status": "RESEARCH_CANDIDATE_NOT_OPERATIONAL",
+  "generated_at": "2026-12-02T17:13:40+00:00",
+  "period_start": "2018-01-01",
+  "period_end": "2026-12-01",
+  "latest_signal": {
+    "signal_date": "2026-12-01",
+    "effective_from": null,
+    "selected": [
+      "MINT.MI",
+      "IUSU.DE",
+      "VAGY.DE"
+    ],
+    "weights": {
+      "MINT.MI": 0.32091234,
+      "IUSU.DE": 0.32754206,
+      "VAGY.DE": 0.3515456
+    },
+    "bond_exposure": 1.0,
+    "xeon_fallback": false,
+    "breadth_regime": 0.6
+  },
+  "target_history": [
+    {
+      "signal_date": "2018-01-31",
+      "effective_from": "2018-02-01",
+      "selected": [
+        "STHE.MI",
+        "IHYG.DE",
+        "EMBE.DE"
+      ],
+      "weights": {
+        "STHE.MI": 0.32349762,
+        "IHYG.DE": 0.36148138,
+        "EMBE.DE": 0.315021
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.2
+    },
+    {
+      "signal_date": "2018-02-28",
+      "effective_from": "2018-03-01",
+      "selected": [
+        "DBXG.DE",
+        "COVR.DE",
+        "IHYG.DE"
+      ],
+      "weights": {
+        "DBXG.DE": 0.107219,
+        "COVR.DE": 0.45,
+        "IHYG.DE": 0.442781
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.2
+    },
+    {
+      "signal_date": "2018-03-29",
+      "effective_from": "2018-04-03",
+      "selected": [
+        "IBCI.DE",
+        "IEGA.DE",
+        "DBXG.DE"
+      ],
+      "weights": {
+        "IBCI.DE": 0.41456532,
+        "IEGA.DE": 0.44671294,
+        "DBXG.DE": 0.13872174
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.2
+    },
+    {
+      "signal_date": "2018-04-30",
+      "effective_from": "2018-05-02",
+      "selected": [
+        "IBCI.DE",
+        "COVR.DE",
+        "IEGA.DE"
+      ],
+      "weights": {
+        "IBCI.DE": 0.26815134,
+        "COVR.DE": 0.45,
+        "IEGA.DE": 0.28184866
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.4
+    },
+    {
+      "signal_date": "2018-05-31",
+      "effective_from": "2018-06-01",
+      "selected": [
+        "STHY.MI",
+        "MINT.MI",
+        "COVR.DE"
+      ],
+      "weights": {
+        "STHY.MI": 0.26021846,
+        "MINT.MI": 0.28978154,
+        "COVR.DE": 0.45
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.4
+    },
+    {
+      "signal_date": "2018-06-29",
+      "effective_from": "2018-07-02",
+      "selected": [
+        "STHY.MI",
+        "ITPS.DE",
+        "MINT.MI"
+      ],
+      "weights": {
+        "STHY.MI": 0.34628145,
+        "ITPS.DE": 0.31087751,
+        "MINT.MI": 0.34284104
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.4
+    },
+    {
+      "signal_date": "2018-07-31",
+      "effective_from": "2018-08-01",
+      "selected": [
+        "STHY.MI",
+        "IHYU.DE",
+        "MINT.MI"
+      ],
+      "weights": {
+        "STHY.MI": 0.34110723,
+        "IHYU.DE": 0.3418615,
+        "MINT.MI": 0.31703128
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.6
+    },
+    {
+      "signal_date": "2018-08-31",
+      "effective_from": "2018-09-03",
+      "selected": [
+        "IHYU.DE",
+        "STHY.MI",
+        "ITPS.DE"
+      ],
+      "weights": {
+        "IHYU.DE": 0.35036281,
+        "STHY.MI": 0.36778233,
+        "ITPS.DE": 0.28185486
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.4
+    },
+    {
+      "signal_date": "2018-09-28",
+      "effective_from": "2018-10-01",
+      "selected": [
+        "IHYU.DE",
+        "STHY.MI",
+        "MINT.MI"
+      ],
+      "weights": {
+        "IHYU.DE": 0.32695762,
+        "STHY.MI": 0.34410845,
+        "MINT.MI": 0.32893393
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.4
+    },
+    {
+      "signal_date": "2018-10-31",
+      "effective_from": "2018-11-01",
+      "selected": [
+        "MINT.MI",
+        "IUSU.DE",
+        "STHY.MI"
+      ],
+      "weights": {
+        "MINT.MI": 0.32967359,
+        "IUSU.DE": 0.33645667,
+        "STHY.MI": 0.33386974
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.4
+    },
+    {
+      "signal_date": "2018-11-30",
+      "effective_from": "2018-12-03",
+      "selected": [
+        "MINT.MI",
+        "IUSU.DE",
+        "LDCU.MI"
+      ],
+      "weights": {
+        "MINT.MI": 0.31994594,
+        "IUSU.DE": 0.33835033,
+        "LDCU.MI": 0.34170373
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.4
+    },
+    {
+      "signal_date": "2018-12-28",
+      "effective_from": "2018-12-31",
+      "selected": [
+        "IBTM.DE",
+        "LDCU.MI",
+        "IUSU.DE"
+      ],
+      "weights": {
+        "IBTM.DE": 0.28600321,
+        "LDCU.MI": 0.36844343,
+        "IUSU.DE": 0.34555336
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.4
+    },
+    {
+      "signal_date": "2019-01-31",
+      "effective_from": "2019-02-01",
+      "selected": [
+        "DBXG.DE",
+        "EMLI.MI",
+        "IEMB.MI"
+      ],
+      "weights": {
+        "DBXG.DE": 0.37897307,
+        "EMLI.MI": 0.32223882,
+        "IEMB.MI": 0.29878811
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2019-02-28",
+      "effective_from": "2019-03-01",
+      "selected": [
+        "IEMB.MI",
+        "EMLI.MI",
+        "IHYU.DE"
+      ],
+      "weights": {
+        "IEMB.MI": 0.33493779,
+        "EMLI.MI": 0.383154,
+        "IHYU.DE": 0.28190821
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2019-03-29",
+      "effective_from": "2019-04-01",
+      "selected": [
+        "IS01.DE",
+        "LQDE.DE",
+        "IHYU.DE"
+      ],
+      "weights": {
+        "IS01.DE": 0.28565499,
+        "LQDE.DE": 0.3476262,
+        "IHYU.DE": 0.36671881
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2019-04-30",
+      "effective_from": "2019-05-02",
+      "selected": [
+        "IEMB.MI",
+        "LQDE.DE",
+        "IHYU.DE"
+      ],
+      "weights": {
+        "IEMB.MI": 0.29743537,
+        "LQDE.DE": 0.31053377,
+        "IHYU.DE": 0.39203086
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2019-05-31",
+      "effective_from": "2019-06-03",
+      "selected": [
+        "LQDE.DE",
+        "IBTM.DE",
+        "ITPS.DE"
+      ],
+      "weights": {
+        "LQDE.DE": 0.34143861,
+        "IBTM.DE": 0.31323965,
+        "ITPS.DE": 0.34532174
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2019-06-28",
+      "effective_from": "2019-07-01",
+      "selected": [
+        "DBXG.DE",
+        "LQDE.DE",
+        "IS01.DE"
+      ],
+      "weights": {
+        "DBXG.DE": 0.36218743,
+        "LQDE.DE": 0.45,
+        "IS01.DE": 0.18781257
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2019-07-31",
+      "effective_from": "2019-08-01",
+      "selected": [
+        "IS01.DE",
+        "DBXG.DE",
+        "LQDE.DE"
+      ],
+      "weights": {
+        "IS01.DE": 0.24959002,
+        "DBXG.DE": 0.30040998,
+        "LQDE.DE": 0.45
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2019-08-30",
+      "effective_from": "2019-09-02",
+      "selected": [
+        "LQDE.DE",
+        "IS01.DE",
+        "IBTM.DE"
+      ],
+      "weights": {
+        "LQDE.DE": 0.38943522,
+        "IS01.DE": 0.20621342,
+        "IBTM.DE": 0.40435136
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2019-09-30",
+      "effective_from": "2019-10-01",
+      "selected": [
+        "AT1.MI",
+        "LQDE.DE",
+        "DBXG.DE"
+      ],
+      "weights": {
+        "AT1.MI": 0.43423706,
+        "LQDE.DE": 0.40498415,
+        "DBXG.DE": 0.16077879
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2019-10-31",
+      "effective_from": "2019-11-01",
+      "selected": [
+        "EMLI.MI",
+        "AT1.MI",
+        "XAT1.MI"
+      ],
+      "weights": {
+        "EMLI.MI": 0.25180144,
+        "AT1.MI": 0.30436716,
+        "XAT1.MI": 0.4438314
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2019-11-29",
+      "effective_from": "2019-12-02",
+      "selected": [
+        "XAT1.MI",
+        "AT1.MI",
+        "LQDE.DE"
+      ],
+      "weights": {
+        "XAT1.MI": 0.45,
+        "AT1.MI": 0.30890435,
+        "LQDE.DE": 0.24109565
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2019-12-30",
+      "effective_from": "2019-12-31",
+      "selected": [
+        "XAT1.MI",
+        "AT1.MI",
+        "EMLI.MI"
+      ],
+      "weights": {
+        "XAT1.MI": 0.4320181,
+        "AT1.MI": 0.26990763,
+        "EMLI.MI": 0.29807426
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2020-01-31",
+      "effective_from": "2020-02-03",
+      "selected": [
+        "XAT1.MI",
+        "AT1.MI",
+        "LQDE.DE"
+      ],
+      "weights": {
+        "XAT1.MI": 0.45,
+        "AT1.MI": 0.29687058,
+        "LQDE.DE": 0.25312942
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2020-02-28",
+      "effective_from": "2020-03-02",
+      "selected": [
+        "IBTM.DE",
+        "LQDE.DE",
+        "ITPS.DE"
+      ],
+      "weights": {
+        "IBTM.DE": 0.31398713,
+        "LQDE.DE": 0.32603329,
+        "ITPS.DE": 0.35997957
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2020-03-31",
+      "effective_from": "2020-04-01",
+      "selected": [
+        "IBTM.DE",
+        "IUSU.DE",
+        "XGSH.MI"
+      ],
+      "weights": {
+        "IBTM.DE": 0.27714152,
+        "IUSU.DE": 0.3908876,
+        "XGSH.MI": 0.33197089
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.2
+    },
+    {
+      "signal_date": "2020-04-30",
+      "effective_from": "2020-05-04",
+      "selected": [
+        "IBTM.DE",
+        "ITPS.DE",
+        "XGSH.MI"
+      ],
+      "weights": {
+        "IBTM.DE": 0.32279015,
+        "ITPS.DE": 0.262669,
+        "XGSH.MI": 0.41454085
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.2
+    },
+    {
+      "signal_date": "2020-05-29",
+      "effective_from": "2020-06-01",
+      "selected": [
+        "XGSH.MI",
+        "EUNA.DE",
+        "LQDE.DE"
+      ],
+      "weights": {
+        "XGSH.MI": 0.38590451,
+        "EUNA.DE": 0.44471617,
+        "LQDE.DE": 0.16937932
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.2
+    },
+    {
+      "signal_date": "2020-06-30",
+      "effective_from": "2020-07-01",
+      "selected": [
+        "LQDE.DE",
+        "CBUS5E.MI",
+        "IS01.DE"
+      ],
+      "weights": {
+        "LQDE.DE": 0.42562871,
+        "CBUS5E.MI": 0.45,
+        "IS01.DE": 0.12437129
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.4
+    },
+    {
+      "signal_date": "2020-07-31",
+      "effective_from": "2020-08-03",
+      "selected": [
+        "CBUS5E.MI",
+        "XGSH.MI",
+        "EUNA.DE"
+      ],
+      "weights": {
+        "CBUS5E.MI": 0.42905791,
+        "XGSH.MI": 0.26443592,
+        "EUNA.DE": 0.30650617
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.6
+    },
+    {
+      "signal_date": "2020-08-31",
+      "effective_from": "2020-09-01",
+      "selected": [
+        "CBUS5E.MI",
+        "IS3M.DE",
+        "XHYA.DE"
+      ],
+      "weights": {
+        "CBUS5E.MI": 0.41844667,
+        "IS3M.DE": 0.45,
+        "XHYA.DE": 0.13155333
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.6
+    },
+    {
+      "signal_date": "2020-09-30",
+      "effective_from": "2020-10-01",
+      "selected": [
+        "EUHA.DE",
+        "IEAC.DE",
+        "EUHI.MI"
+      ],
+      "weights": {
+        "EUHA.DE": 0.27943904,
+        "IEAC.DE": 0.45,
+        "EUHI.MI": 0.27056096
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2020-10-30",
+      "effective_from": "2020-11-02",
+      "selected": [
+        "IEGA.DE",
+        "VGEA.DE",
+        "IEAC.DE"
+      ],
+      "weights": {
+        "IEGA.DE": 0.2779961,
+        "VGEA.DE": 0.29752544,
+        "IEAC.DE": 0.42447845
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2020-11-30",
+      "effective_from": "2020-12-01",
+      "selected": [
+        "VGEA.DE",
+        "EUHI.MI",
+        "XAT1.MI"
+      ],
+      "weights": {
+        "VGEA.DE": 0.45,
+        "EUHI.MI": 0.3222646,
+        "XAT1.MI": 0.2277354
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2020-12-30",
+      "effective_from": "2020-12-31",
+      "selected": [
+        "STHE.MI",
+        "XAT1.MI",
+        "XHYA.DE"
+      ],
+      "weights": {
+        "STHE.MI": 0.38534576,
+        "XAT1.MI": 0.24290504,
+        "XHYA.DE": 0.37174921
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2021-01-29",
+      "effective_from": "2021-02-01",
+      "selected": [
+        "XHYA.DE",
+        "STHE.MI",
+        "XAT1.MI"
+      ],
+      "weights": {
+        "XHYA.DE": 0.37453458,
+        "STHE.MI": 0.3828359,
+        "XAT1.MI": 0.24262952
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2021-02-26",
+      "effective_from": "2021-03-01",
+      "selected": [
+        "STHE.MI",
+        "EUHI.MI",
+        "EUHA.DE"
+      ],
+      "weights": {
+        "STHE.MI": 0.34607907,
+        "EUHI.MI": 0.33833385,
+        "EUHA.DE": 0.31558708
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.4
+    },
+    {
+      "signal_date": "2021-03-31",
+      "effective_from": "2021-04-01",
+      "selected": [
+        "STHY.MI",
+        "EUHA.DE",
+        "STHE.MI"
+      ],
+      "weights": {
+        "STHY.MI": 0.21095898,
+        "EUHA.DE": 0.44210167,
+        "STHE.MI": 0.34693935
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.6
+    },
+    {
+      "signal_date": "2021-04-30",
+      "effective_from": "2021-05-03",
+      "selected": [
+        "XAT1.MI",
+        "EUHA.DE",
+        "STHE.MI"
+      ],
+      "weights": {
+        "XAT1.MI": 0.30499842,
+        "EUHA.DE": 0.40651281,
+        "STHE.MI": 0.28848877
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.4
+    },
+    {
+      "signal_date": "2021-05-31",
+      "effective_from": "2021-06-01",
+      "selected": [
+        "STHE.MI",
+        "EUHI.MI",
+        "EUHA.DE"
+      ],
+      "weights": {
+        "STHE.MI": 0.27813489,
+        "EUHI.MI": 0.33360456,
+        "EUHA.DE": 0.38826055
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.4
+    },
+    {
+      "signal_date": "2021-06-30",
+      "effective_from": "2021-07-01",
+      "selected": [
+        "STHY.MI",
+        "STHE.MI",
+        "AT1.MI"
+      ],
+      "weights": {
+        "STHY.MI": 0.27205157,
+        "STHE.MI": 0.45,
+        "AT1.MI": 0.27794843
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2021-07-30",
+      "effective_from": "2021-08-02",
+      "selected": [
+        "ITPS.DE",
+        "IBCI.DE",
+        "EUHA.DE"
+      ],
+      "weights": {
+        "ITPS.DE": 0.20498551,
+        "IBCI.DE": 0.34501449,
+        "EUHA.DE": 0.45
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2021-08-31",
+      "effective_from": "2021-09-01",
+      "selected": [
+        "IHYU.DE",
+        "ITPS.DE",
+        "STHY.MI"
+      ],
+      "weights": {
+        "IHYU.DE": 0.3259829,
+        "ITPS.DE": 0.33017986,
+        "STHY.MI": 0.34383724
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2021-09-30",
+      "effective_from": "2021-10-01",
+      "selected": [
+        "STHY.MI",
+        "ITPS.DE",
+        "IHYU.DE"
+      ],
+      "weights": {
+        "STHY.MI": 0.35885211,
+        "ITPS.DE": 0.31035456,
+        "IHYU.DE": 0.33079333
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.6
+    },
+    {
+      "signal_date": "2021-10-29",
+      "effective_from": "2021-11-01",
+      "selected": [
+        "STHY.MI",
+        "IHYU.DE",
+        "ITPS.DE"
+      ],
+      "weights": {
+        "STHY.MI": 0.3702543,
+        "IHYU.DE": 0.33577307,
+        "ITPS.DE": 0.29397263
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.6
+    },
+    {
+      "signal_date": "2021-11-30",
+      "effective_from": "2021-12-01",
+      "selected": [
+        "ITPS.DE",
+        "STHY.MI",
+        "LQDE.DE"
+      ],
+      "weights": {
+        "ITPS.DE": 0.33092227,
+        "STHY.MI": 0.37128037,
+        "LQDE.DE": 0.29779736
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.6
+    },
+    {
+      "signal_date": "2021-12-30",
+      "effective_from": "2021-12-31",
+      "selected": [
+        "STHY.MI",
+        "ITPS.DE",
+        "IHYU.DE"
+      ],
+      "weights": {
+        "STHY.MI": 0.3943523,
+        "ITPS.DE": 0.33137771,
+        "IHYU.DE": 0.27426999
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.6
+    },
+    {
+      "signal_date": "2022-01-31",
+      "effective_from": "2022-02-01",
+      "selected": [
+        "MINT.MI",
+        "IUSU.DE",
+        "AT1D.MI"
+      ],
+      "weights": {
+        "MINT.MI": 0.35606627,
+        "IUSU.DE": 0.38000594,
+        "AT1D.MI": 0.2639278
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.4
+    },
+    {
+      "signal_date": "2022-02-28",
+      "effective_from": "2022-03-01",
+      "selected": [
+        "STHY.MI",
+        "MINT.MI",
+        "ITPS.DE"
+      ],
+      "weights": {
+        "STHY.MI": 0.38937203,
+        "MINT.MI": 0.35570787,
+        "ITPS.DE": 0.2549201
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.2
+    },
+    {
+      "signal_date": "2022-03-31",
+      "effective_from": "2022-04-01",
+      "selected": [
+        "STHY.MI",
+        "IBCI.DE",
+        "MINT.MI"
+      ],
+      "weights": {
+        "STHY.MI": 0.38971256,
+        "IBCI.DE": 0.28648971,
+        "MINT.MI": 0.32379773
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.2
+    },
+    {
+      "signal_date": "2022-04-29",
+      "effective_from": "2022-05-02",
+      "selected": [
+        "MINT.MI",
+        "STHY.MI",
+        "IUSU.DE"
+      ],
+      "weights": {
+        "MINT.MI": 0.30815996,
+        "STHY.MI": 0.37272736,
+        "IUSU.DE": 0.31911267
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.2
+    },
+    {
+      "signal_date": "2022-05-31",
+      "effective_from": "2022-06-01",
+      "selected": [
+        "MINT.MI",
+        "STHY.MI",
+        "IUSU.DE"
+      ],
+      "weights": {
+        "MINT.MI": 0.33116593,
+        "STHY.MI": 0.34454362,
+        "IUSU.DE": 0.32429045
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.2
+    },
+    {
+      "signal_date": "2022-06-30",
+      "effective_from": "2022-07-01",
+      "selected": [
+        "MINT.MI",
+        "IUSU.DE",
+        "LDCU.MI"
+      ],
+      "weights": {
+        "MINT.MI": 0.33911551,
+        "IUSU.DE": 0.31653515,
+        "LDCU.MI": 0.34434933
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.2
+    },
+    {
+      "signal_date": "2022-07-29",
+      "effective_from": "2022-08-01",
+      "selected": [
+        "MINT.MI",
+        "IUSU.DE",
+        "LDCU.MI"
+      ],
+      "weights": {
+        "MINT.MI": 0.34797723,
+        "IUSU.DE": 0.31683444,
+        "LDCU.MI": 0.33518833
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.4
+    },
+    {
+      "signal_date": "2022-08-31",
+      "effective_from": "2022-09-01",
+      "selected": [
+        "MINT.MI",
+        "EMLI.MI",
+        "IUSU.DE"
+      ],
+      "weights": {
+        "MINT.MI": 0.34973006,
+        "EMLI.MI": 0.30038962,
+        "IUSU.DE": 0.34988032
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.4
+    },
+    {
+      "signal_date": "2022-09-30",
+      "effective_from": "2022-10-03",
+      "selected": [
+        "IUSU.DE",
+        "MINT.MI",
+        "LDCU.MI"
+      ],
+      "weights": {
+        "IUSU.DE": 0.3187207,
+        "MINT.MI": 0.29658479,
+        "LDCU.MI": 0.38469451
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.2
+    },
+    {
+      "signal_date": "2022-10-31",
+      "effective_from": "2022-11-01",
+      "selected": [
+        "STHY.MI",
+        "MINT.MI",
+        "IHYU.DE"
+      ],
+      "weights": {
+        "STHY.MI": 0.3882195,
+        "MINT.MI": 0.2809946,
+        "IHYU.DE": 0.3307859
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.2
+    },
+    {
+      "signal_date": "2022-11-30",
+      "effective_from": "2022-12-01",
+      "selected": [
+        "EMLI.MI",
+        "STHY.MI",
+        "MINT.MI"
+      ],
+      "weights": {
+        "EMLI.MI": 0.34640565,
+        "STHY.MI": 0.379385,
+        "MINT.MI": 0.27420935
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.2
+    },
+    {
+      "signal_date": "2022-12-30",
+      "effective_from": "2023-01-02",
+      "selected": [
+        "XHYA.DE",
+        "IS3M.DE",
+        "EUHI.MI"
+      ],
+      "weights": {
+        "XHYA.DE": 0.24433273,
+        "IS3M.DE": 0.45,
+        "EUHI.MI": 0.30566727
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.2
+    },
+    {
+      "signal_date": "2023-01-31",
+      "effective_from": "2023-02-01",
+      "selected": [
+        "EMLI.MI",
+        "EUHA.DE",
+        "XAT1.MI"
+      ],
+      "weights": {
+        "EMLI.MI": 0.33789409,
+        "EUHA.DE": 0.36525734,
+        "XAT1.MI": 0.29684857
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.4
+    },
+    {
+      "signal_date": "2023-02-28",
+      "effective_from": "2023-03-01",
+      "selected": [
+        "EUHI.MI",
+        "IS3M.DE",
+        "XHYA.DE"
+      ],
+      "weights": {
+        "EUHI.MI": 0.303231,
+        "IS3M.DE": 0.45,
+        "XHYA.DE": 0.246769
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.4
+    },
+    {
+      "signal_date": "2023-03-31",
+      "effective_from": "2023-04-03",
+      "selected": [
+        "EMLI.MI",
+        "IHYG.DE",
+        "XHYA.DE"
+      ],
+      "weights": {
+        "EMLI.MI": 0.36469671,
+        "IHYG.DE": 0.31692746,
+        "XHYA.DE": 0.31837583
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.4
+    },
+    {
+      "signal_date": "2023-04-28",
+      "effective_from": "2023-05-02",
+      "selected": [
+        "EMLI.MI",
+        "IHYG.DE",
+        "XHYA.DE"
+      ],
+      "weights": {
+        "EMLI.MI": 0.37891153,
+        "IHYG.DE": 0.31105652,
+        "XHYA.DE": 0.31003194
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.6
+    },
+    {
+      "signal_date": "2023-05-31",
+      "effective_from": "2023-06-01",
+      "selected": [
+        "EMLI.MI",
+        "IHYG.DE",
+        "EUHA.DE"
+      ],
+      "weights": {
+        "EMLI.MI": 0.34023668,
+        "IHYG.DE": 0.29266745,
+        "EUHA.DE": 0.36709587
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.6
+    },
+    {
+      "signal_date": "2023-06-30",
+      "effective_from": "2023-07-03",
+      "selected": [
+        "IHYG.DE",
+        "EMLI.MI",
+        "XHYA.DE"
+      ],
+      "weights": {
+        "IHYG.DE": 0.34888405,
+        "EMLI.MI": 0.28320611,
+        "XHYA.DE": 0.36790984
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.6
+    },
+    {
+      "signal_date": "2023-07-31",
+      "effective_from": "2023-08-01",
+      "selected": [
+        "IHYG.DE",
+        "EUHA.DE",
+        "EMLI.MI"
+      ],
+      "weights": {
+        "IHYG.DE": 0.35343878,
+        "EUHA.DE": 0.39218322,
+        "EMLI.MI": 0.25437801
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.6
+    },
+    {
+      "signal_date": "2023-08-31",
+      "effective_from": "2023-09-01",
+      "selected": [
+        "IHYG.DE",
+        "STHE.MI",
+        "EUHI.MI"
+      ],
+      "weights": {
+        "IHYG.DE": 0.32560858,
+        "STHE.MI": 0.31659198,
+        "EUHI.MI": 0.35779944
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2023-09-29",
+      "effective_from": "2023-10-02",
+      "selected": [
+        "STHY.MI",
+        "IHYG.DE",
+        "XHYA.DE"
+      ],
+      "weights": {
+        "STHY.MI": 0.25617027,
+        "IHYG.DE": 0.38255889,
+        "XHYA.DE": 0.36127084
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.6
+    },
+    {
+      "signal_date": "2023-10-31",
+      "effective_from": "2023-11-01",
+      "selected": [
+        "EUHI.MI",
+        "MINT.MI",
+        "XHYA.DE"
+      ],
+      "weights": {
+        "EUHI.MI": 0.42625733,
+        "MINT.MI": 0.20473805,
+        "XHYA.DE": 0.36900462
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.6
+    },
+    {
+      "signal_date": "2023-11-30",
+      "effective_from": "2023-12-01",
+      "selected": [
+        "IHYG.DE",
+        "EUHA.DE",
+        "XHYA.DE"
+      ],
+      "weights": {
+        "IHYG.DE": 0.36041649,
+        "EUHA.DE": 0.32377825,
+        "XHYA.DE": 0.31580526
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2023-12-29",
+      "effective_from": "2024-01-02",
+      "selected": [
+        "XHYA.DE",
+        "IHYG.DE",
+        "EUHA.DE"
+      ],
+      "weights": {
+        "XHYA.DE": 0.3177765,
+        "IHYG.DE": 0.34574838,
+        "EUHA.DE": 0.33647511
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2024-01-31",
+      "effective_from": "2024-02-01",
+      "selected": [
+        "LQDE.DE",
+        "XHYA.DE",
+        "EUHI.MI"
+      ],
+      "weights": {
+        "LQDE.DE": 0.19561205,
+        "XHYA.DE": 0.37219951,
+        "EUHI.MI": 0.43218844
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2024-02-29",
+      "effective_from": "2024-03-01",
+      "selected": [
+        "XHYA.DE",
+        "IHYG.DE",
+        "EUHI.MI"
+      ],
+      "weights": {
+        "XHYA.DE": 0.32310711,
+        "IHYG.DE": 0.32307984,
+        "EUHI.MI": 0.35381304
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2024-03-28",
+      "effective_from": "2024-04-02",
+      "selected": [
+        "STHY.MI",
+        "AT1.MI",
+        "XAT1.MI"
+      ],
+      "weights": {
+        "STHY.MI": 0.38262273,
+        "AT1.MI": 0.27482534,
+        "XAT1.MI": 0.34255193
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2024-04-30",
+      "effective_from": "2024-05-02",
+      "selected": [
+        "STHY.MI",
+        "AT1.MI",
+        "XAT1.MI"
+      ],
+      "weights": {
+        "STHY.MI": 0.35089351,
+        "AT1.MI": 0.28739293,
+        "XAT1.MI": 0.36171356
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2024-05-31",
+      "effective_from": "2024-06-03",
+      "selected": [
+        "XAT1.MI",
+        "AT1.MI",
+        "XHYA.DE"
+      ],
+      "weights": {
+        "XAT1.MI": 0.30036737,
+        "AT1.MI": 0.26214797,
+        "XHYA.DE": 0.43748467
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2024-06-28",
+      "effective_from": "2024-07-01",
+      "selected": [
+        "STHY.MI",
+        "AT1.MI",
+        "IHYU.DE"
+      ],
+      "weights": {
+        "STHY.MI": 0.34661862,
+        "AT1.MI": 0.32295285,
+        "IHYU.DE": 0.33042853
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2024-07-31",
+      "effective_from": "2024-08-01",
+      "selected": [
+        "XAT1.MI",
+        "AT1.MI",
+        "STHY.MI"
+      ],
+      "weights": {
+        "XAT1.MI": 0.35365119,
+        "AT1.MI": 0.3229351,
+        "STHY.MI": 0.32341371
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2024-08-30",
+      "effective_from": "2024-09-02",
+      "selected": [
+        "XAT1.MI",
+        "STHE.MI",
+        "EMBE.DE"
+      ],
+      "weights": {
+        "XAT1.MI": 0.31456698,
+        "STHE.MI": 0.44003121,
+        "EMBE.DE": 0.24540181
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2024-09-30",
+      "effective_from": "2024-10-01",
+      "selected": [
+        "STHE.MI",
+        "XAT1.MI",
+        "EMBE.DE"
+      ],
+      "weights": {
+        "STHE.MI": 0.41597203,
+        "XAT1.MI": 0.32767749,
+        "EMBE.DE": 0.25635048
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2024-10-31",
+      "effective_from": "2024-11-01",
+      "selected": [
+        "XHYA.DE",
+        "STHE.MI",
+        "IHYU.DE"
+      ],
+      "weights": {
+        "XHYA.DE": 0.41089669,
+        "STHE.MI": 0.36969847,
+        "IHYU.DE": 0.21940484
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2024-11-29",
+      "effective_from": "2024-12-02",
+      "selected": [
+        "STHY.MI",
+        "AT1.MI",
+        "IHYU.DE"
+      ],
+      "weights": {
+        "STHY.MI": 0.3428661,
+        "AT1.MI": 0.33978867,
+        "IHYU.DE": 0.31734523
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2024-12-30",
+      "effective_from": "2024-12-31",
+      "selected": [
+        "AT1.MI",
+        "STHY.MI",
+        "MINT.MI"
+      ],
+      "weights": {
+        "AT1.MI": 0.33362379,
+        "STHY.MI": 0.34141214,
+        "MINT.MI": 0.32496407
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2025-01-31",
+      "effective_from": "2025-02-03",
+      "selected": [
+        "AT1.MI",
+        "STHY.MI",
+        "IEMB.MI"
+      ],
+      "weights": {
+        "AT1.MI": 0.32705923,
+        "STHY.MI": 0.34315919,
+        "IEMB.MI": 0.32978158
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2025-02-28",
+      "effective_from": "2025-03-03",
+      "selected": [
+        "AT1.MI",
+        "IEMB.MI",
+        "STHY.MI"
+      ],
+      "weights": {
+        "AT1.MI": 0.31868653,
+        "IEMB.MI": 0.31841254,
+        "STHY.MI": 0.36290093
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2025-03-31",
+      "effective_from": "2025-04-01",
+      "selected": [
+        "EUHI.MI",
+        "LDCE.MI",
+        "EUHA.DE"
+      ],
+      "weights": {
+        "EUHI.MI": 0.36180133,
+        "LDCE.MI": 0.3397018,
+        "EUHA.DE": 0.29849686
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2025-04-30",
+      "effective_from": "2025-05-02",
+      "selected": [
+        "LDCE.MI",
+        "COVR.DE",
+        "CBUS5E.MI"
+      ],
+      "weights": {
+        "LDCE.MI": 0.37161376,
+        "COVR.DE": 0.37766779,
+        "CBUS5E.MI": 0.25071845
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.6
+    },
+    {
+      "signal_date": "2025-05-30",
+      "effective_from": "2025-06-02",
+      "selected": [
+        "EUHI.MI",
+        "XHYA.DE",
+        "XAT1.MI"
+      ],
+      "weights": {
+        "EUHI.MI": 0.39157897,
+        "XHYA.DE": 0.33477528,
+        "XAT1.MI": 0.27364576
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.6
+    },
+    {
+      "signal_date": "2025-06-30",
+      "effective_from": "2025-07-01",
+      "selected": [
+        "STHE.MI",
+        "EMBE.DE",
+        "EUHA.DE"
+      ],
+      "weights": {
+        "STHE.MI": 0.33990218,
+        "EMBE.DE": 0.25009039,
+        "EUHA.DE": 0.41000743
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.6
+    },
+    {
+      "signal_date": "2025-07-31",
+      "effective_from": "2025-08-01",
+      "selected": [
+        "EMBE.DE",
+        "XHYA.DE",
+        "XAT1.MI"
+      ],
+      "weights": {
+        "EMBE.DE": 0.22600379,
+        "XHYA.DE": 0.40637217,
+        "XAT1.MI": 0.36762405
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.6
+    },
+    {
+      "signal_date": "2025-08-29",
+      "effective_from": "2025-09-01",
+      "selected": [
+        "STHE.MI",
+        "LDCE.MI",
+        "XAT1.MI"
+      ],
+      "weights": {
+        "STHE.MI": 0.37282062,
+        "LDCE.MI": 0.34464522,
+        "XAT1.MI": 0.28253416
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.6
+    },
+    {
+      "signal_date": "2025-09-30",
+      "effective_from": "2025-10-01",
+      "selected": [
+        "XAT1.MI",
+        "STHE.MI",
+        "XHYA.DE"
+      ],
+      "weights": {
+        "XAT1.MI": 0.30454635,
+        "STHE.MI": 0.34437957,
+        "XHYA.DE": 0.35107408
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.6
+    },
+    {
+      "signal_date": "2025-10-31",
+      "effective_from": "2025-11-03",
+      "selected": [
+        "EMLI.MI",
+        "EMBE.DE",
+        "XAT1.MI"
+      ],
+      "weights": {
+        "EMLI.MI": 0.34067031,
+        "EMBE.DE": 0.30036156,
+        "XAT1.MI": 0.35896813
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2025-11-28",
+      "effective_from": "2025-12-01",
+      "selected": [
+        "EMBE.DE",
+        "XAT1.MI",
+        "STHE.MI"
+      ],
+      "weights": {
+        "EMBE.DE": 0.29290567,
+        "XAT1.MI": 0.28736669,
+        "STHE.MI": 0.41972765
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2025-12-30",
+      "effective_from": "2025-12-31",
+      "selected": [
+        "XAT1.MI",
+        "EMBE.DE",
+        "STHE.MI"
+      ],
+      "weights": {
+        "XAT1.MI": 0.28681658,
+        "EMBE.DE": 0.31422204,
+        "STHE.MI": 0.39896138
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2026-01-30",
+      "effective_from": "2026-02-02",
+      "selected": [
+        "EMBE.DE",
+        "XAT1.MI",
+        "STHE.MI"
+      ],
+      "weights": {
+        "EMBE.DE": 0.27248475,
+        "XAT1.MI": 0.32874265,
+        "STHE.MI": 0.39877261
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2026-02-27",
+      "effective_from": "2026-03-02",
+      "selected": [
+        "EMLI.MI",
+        "EMBE.DE",
+        "IBCI.DE"
+      ],
+      "weights": {
+        "EMLI.MI": 0.25003053,
+        "EMBE.DE": 0.33473036,
+        "IBCI.DE": 0.41523911
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2026-03-31",
+      "effective_from": "2026-04-01",
+      "selected": [
+        "STHY.MI",
+        "MINT.MI",
+        "VAGY.DE"
+      ],
+      "weights": {
+        "STHY.MI": 0.33750317,
+        "MINT.MI": 0.31947158,
+        "VAGY.DE": 0.34302526
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.6
+    },
+    {
+      "signal_date": "2026-04-30",
+      "effective_from": "2026-05-04",
+      "selected": [
+        "STHY.MI",
+        "IEMB.MI",
+        "IBCI.DE"
+      ],
+      "weights": {
+        "STHY.MI": 0.31774592,
+        "IEMB.MI": 0.29725229,
+        "IBCI.DE": 0.3850018
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2026-05-29",
+      "effective_from": "2026-06-01",
+      "selected": [
+        "STHY.MI",
+        "IEMB.MI",
+        "AT1.MI"
+      ],
+      "weights": {
+        "STHY.MI": 0.37340182,
+        "IEMB.MI": 0.3187296,
+        "AT1.MI": 0.30786858
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2026-06-30",
+      "effective_from": "2026-07-01",
+      "selected": [
+        "IEMB.MI",
+        "AT1.MI",
+        "EMLI.MI"
+      ],
+      "weights": {
+        "IEMB.MI": 0.35745242,
+        "AT1.MI": 0.33901336,
+        "EMLI.MI": 0.30353421
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2026-07-31",
+      "effective_from": "2026-08-03",
+      "selected": [
+        "EMLI.MI",
+        "MINT.MI",
+        "AT1.MI"
+      ],
+      "weights": {
+        "EMLI.MI": 0.36668712,
+        "MINT.MI": 0.33616851,
+        "AT1.MI": 0.29714437
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.8
+    },
+    {
+      "signal_date": "2026-08-31",
+      "effective_from": "2026-09-01",
+      "selected": [
+        "EUHI.MI",
+        "IHYG.DE",
+        "EUHA.DE"
+      ],
+      "weights": {
+        "EUHI.MI": 0.34033785,
+        "IHYG.DE": 0.36185527,
+        "EUHA.DE": 0.29780688
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.6
+    },
+    {
+      "signal_date": "2026-09-30",
+      "effective_from": "2026-10-01",
+      "selected": [
+        "EMLB.MI",
+        "IS3M.DE",
+        "VAGY.DE"
+      ],
+      "weights": {
+        "EMLB.MI": 0.2647819,
+        "IS3M.DE": 0.45,
+        "VAGY.DE": 0.2852181
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.4
+    },
+    {
+      "signal_date": "2026-10-30",
+      "effective_from": "2026-11-02",
+      "selected": [
+        "VAGY.DE",
+        "MINT.MI",
+        "IUSU.DE"
+      ],
+      "weights": {
+        "VAGY.DE": 0.37020962,
+        "MINT.MI": 0.31288937,
+        "IUSU.DE": 0.31690101
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.6
+    },
+    {
+      "signal_date": "2026-11-30",
+      "effective_from": "2026-12-01",
+      "selected": [
+        "VAGY.DE",
+        "MINT.MI",
+        "IUSU.DE"
+      ],
+      "weights": {
+        "VAGY.DE": 0.35301258,
+        "MINT.MI": 0.31900133,
+        "IUSU.DE": 0.32798609
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.6
+    },
+    {
+      "signal_date": "2026-12-01",
+      "effective_from": null,
+      "selected": [
+        "MINT.MI",
+        "IUSU.DE",
+        "VAGY.DE"
+      ],
+      "weights": {
+        "MINT.MI": 0.32091234,
+        "IUSU.DE": 0.32754206,
+        "VAGY.DE": 0.3515456
+      },
+      "bond_exposure": 1.0,
+      "xeon_fallback": false,
+      "breadth_regime": 0.6
+    }
+  ],
+  "rules": {
+    "rebalance": "Monthly, using the last available session of each month; target applies from the next trading session.",
+    "selection": "Top 3 eligible bond ETFs by composite score; at least 252 observations; fresh data; price above MA200; positive momentum; 6-month return above XEON; composite score >=55; one ETF per score_group.",
+    "weights": "Inverse 63-session volatility, maximum 45% per ETF, normalized to 100% bond exposure.",
+    "xeon": "No ordinary XEON sleeve and no portfolio-drawdown-to-cash rule. XEON appears only as a technical fallback if no bond ETF passes every eligibility filter; this exception is explicitly flagged.",
+    "emergency": "No emergency override is implemented in B. It will be designed only after selecting and validating independent early-warning indicators."
+  },
+  "metrics": {
+    "start": "2018-01-02",
+    "end": "2026-12-01",
+    "observations": 2283,
+    "total_return": 0.345856,
+    "cagr": 0.033892,
+    "max_drawdown": -0.112194,
+    "volatility": 0.05576,
+    "sharpe_xeon": 0.4391,
+    "worst_month": -0.046776,
+    "positive_months": 67,
+    "months": 108,
+    "monthly_returns": [
+      {
+        "date": "2018-01-31",
+        "return": -0.000384
+      },
+      {
+        "date": "2018-02-28",
+        "return": -0.011323
+      },
+      {
+        "date": "2018-03-31",
+        "return": 0.006054
+      },
+      {
+        "date": "2018-04-30",
+        "return": -0.003264
+      },
+      {
+        "date": "2018-05-31",
+        "return": -0.006862
+      },
+      {
+        "date": "2018-06-30",
+        "return": 1.5e-05
+      },
+      {
+        "date": "2018-07-31",
+        "return": -0.000163
+      },
+      {
+        "date": "2018-08-31",
+        "return": 0.011769
+      },
+      {
+        "date": "2018-09-30",
+        "return": -0.000601
+      },
+      {
+        "date": "2018-10-31",
+        "return": 0.015535
+      },
+      {
+        "date": "2018-11-30",
+        "return": -0.000795
+      },
+      {
+        "date": "2018-12-31",
+        "return": -0.00621
+      },
+      {
+        "date": "2019-01-31",
+        "return": 0.005098
+      },
+      {
+        "date": "2019-02-28",
+        "return": -0.001702
+      },
+      {
+        "date": "2019-03-31",
+        "return": 0.017514
+      },
+      {
+        "date": "2019-04-30",
+        "return": 0.009642
+      },
+      {
+        "date": "2019-05-31",
+        "return": 0.004153
+      },
+      {
+        "date": "2019-06-30",
+        "return": -0.001287
+      },
+      {
+        "date": "2019-07-31",
+        "return": 0.040948
+      },
+      {
+        "date": "2019-08-31",
+        "return": 0.049939
+      },
+      {
+        "date": "2019-09-30",
+        "return": -0.000993
+      },
+      {
+        "date": "2019-10-31",
+        "return": -0.014231
+      },
+      {
+        "date": "2019-11-30",
+        "return": 0.012552
+      },
+      {
+        "date": "2019-12-31",
+        "return": 0.000126
+      },
+      {
+        "date": "2020-01-31",
+        "return": 0.011489
+      },
+      {
+        "date": "2020-02-29",
+        "return": -0.011216
+      },
+      {
+        "date": "2020-03-31",
+        "return": -0.00607
+      },
+      {
+        "date": "2020-04-30",
+        "return": 0.006529
+      },
+      {
+        "date": "2020-05-31",
+        "return": -0.010964
+      },
+      {
+        "date": "2020-06-30",
+        "return": 0.006699
+      },
+      {
+        "date": "2020-07-31",
+        "return": -0.003501
+      },
+      {
+        "date": "2020-08-31",
+        "return": -0.005029
+      },
+      {
+        "date": "2020-09-30",
+        "return": -0.002296
+      },
+      {
+        "date": "2020-10-31",
+        "return": 0.000897
+      },
+      {
+        "date": "2020-11-30",
+        "return": 0.006021
+      },
+      {
+        "date": "2020-12-31",
+        "return": 0.003915
+      },
+      {
+        "date": "2021-01-31",
+        "return": -0.000752
+      },
+      {
+        "date": "2021-02-28",
+        "return": 0.002819
+      },
+      {
+        "date": "2021-03-31",
+        "return": 0.00908
+      },
+      {
+        "date": "2021-04-30",
+        "return": 0.000177
+      },
+      {
+        "date": "2021-05-31",
+        "return": 0.002738
+      },
+      {
+        "date": "2021-06-30",
+        "return": 0.006122
+      },
+      {
+        "date": "2021-07-31",
+        "return": -0.000585
+      },
+      {
+        "date": "2021-08-31",
+        "return": -0.000929
+      },
+      {
+        "date": "2021-09-30",
+        "return": 0.014283
+      },
+      {
+        "date": "2021-10-31",
+        "return": 0.005845
+      },
+      {
+        "date": "2021-11-30",
+        "return": 0.019565
+      },
+      {
+        "date": "2021-12-31",
+        "return": 0.002997
+      },
+      {
+        "date": "2022-01-31",
+        "return": -0.013747
+      },
+      {
+        "date": "2022-02-28",
+        "return": -0.015671
+      },
+      {
+        "date": "2022-03-31",
+        "return": 0.008466
+      },
+      {
+        "date": "2022-04-30",
+        "return": 0.02587
+      },
+      {
+        "date": "2022-05-31",
+        "return": -0.014227
+      },
+      {
+        "date": "2022-06-30",
+        "return": 0.002147
+      },
+      {
+        "date": "2022-07-31",
+        "return": 0.034163
+      },
+      {
+        "date": "2022-08-31",
+        "return": 0.008197
+      },
+      {
+        "date": "2022-09-30",
+        "return": 0.006124
+      },
+      {
+        "date": "2022-10-31",
+        "return": -0.014885
+      },
+      {
+        "date": "2022-11-30",
+        "return": -0.030233
+      },
+      {
+        "date": "2022-12-31",
+        "return": -0.029391
+      },
+      {
+        "date": "2023-01-31",
+        "return": 0.012329
+      },
+      {
+        "date": "2023-02-28",
+        "return": -0.005379
+      },
+      {
+        "date": "2023-03-31",
+        "return": 0.003478
+      },
+      {
+        "date": "2023-04-30",
+        "return": -0.000518
+      },
+      {
+        "date": "2023-05-31",
+        "return": 0.013528
+      },
+      {
+        "date": "2023-06-30",
+        "return": 0.005804
+      },
+      {
+        "date": "2023-07-31",
+        "return": 0.010501
+      },
+      {
+        "date": "2023-08-31",
+        "return": -0.001893
+      },
+      {
+        "date": "2023-09-30",
+        "return": -0.000206
+      },
+      {
+        "date": "2023-10-31",
+        "return": -0.00301
+      },
+      {
+        "date": "2023-11-30",
+        "return": 0.01501
+      },
+      {
+        "date": "2023-12-31",
+        "return": 0.027978
+      },
+      {
+        "date": "2024-01-31",
+        "return": 0.00032
+      },
+      {
+        "date": "2024-02-29",
+        "return": 0.000237
+      },
+      {
+        "date": "2024-03-31",
+        "return": 6.4e-05
+      },
+      {
+        "date": "2024-04-30",
+        "return": -0.000889
+      },
+      {
+        "date": "2024-05-31",
+        "return": 0.00668
+      },
+      {
+        "date": "2024-06-30",
+        "return": 0.006032
+      },
+      {
+        "date": "2024-07-31",
+        "return": 0.007307
+      },
+      {
+        "date": "2024-08-31",
+        "return": 9e-05
+      },
+      {
+        "date": "2024-09-30",
+        "return": 0.016156
+      },
+      {
+        "date": "2024-10-31",
+        "return": -0.01147
+      },
+      {
+        "date": "2024-11-30",
+        "return": 0.016777
+      },
+      {
+        "date": "2024-12-31",
+        "return": 0.012711
+      },
+      {
+        "date": "2025-01-31",
+        "return": 0.010114
+      },
+      {
+        "date": "2025-02-28",
+        "return": 0.009616
+      },
+      {
+        "date": "2025-03-31",
+        "return": -0.046776
+      },
+      {
+        "date": "2025-04-30",
+        "return": 0.005933
+      },
+      {
+        "date": "2025-05-31",
+        "return": 0.00023
+      },
+      {
+        "date": "2025-06-30",
+        "return": 0.003272
+      },
+      {
+        "date": "2025-07-31",
+        "return": 0.006408
+      },
+      {
+        "date": "2025-08-31",
+        "return": 0.005847
+      },
+      {
+        "date": "2025-09-30",
+        "return": 0.005559
+      },
+      {
+        "date": "2025-10-31",
+        "return": 0.001905
+      },
+      {
+        "date": "2025-11-30",
+        "return": 0.004526
+      },
+      {
+        "date": "2025-12-31",
+        "return": 0.005532
+      },
+      {
+        "date": "2026-01-31",
+        "return": 0.001663
+      },
+      {
+        "date": "2026-02-28",
+        "return": 0.004657
+      },
+      {
+        "date": "2026-03-31",
+        "return": -0.024956
+      },
+      {
+        "date": "2026-04-30",
+        "return": -0.008857
+      },
+      {
+        "date": "2026-05-31",
+        "return": 0.009271
+      },
+      {
+        "date": "2026-06-30",
+        "return": 0.028015
+      },
+      {
+        "date": "2026-07-31",
+        "return": -0.014001
+      },
+      {
+        "date": "2026-08-31",
+        "return": -0.005298
+      },
+      {
+        "date": "2026-09-30",
+        "return": -0.014829
+      },
+      {
+        "date": "2026-10-31",
+        "return": 0.008782
+      },
+      {
+        "date": "2026-11-30",
+        "return": 0.028777
+      },
+      {
+        "date": "2026-12-31",
+        "return": -0.00038
+      }
+    ]
+  },
+  "limitations": [
+    "Current ETF universe creates survivorship bias.",
+    "Yahoo auto_adjust prices are proxies; fees, taxes, bid-ask, slippage and distribution reconciliation are not included.",
+    "The fallback-to-XEON exception means bond exposure can be below 100% when no ETF qualifies.",
+    "This is a research candidate, not an operational investment signal."
+  ]
+}
