@@ -146,11 +146,11 @@ def main():
     b_parts={"Euro HY OAS":hy,"IG underperformance vs XEON":ig,"HY underperformance vs XEON":hy_etf,"AT1 underperformance vs XEON":at1,"Government stress":g_score}
     b_weights={"Euro HY OAS":0.25,"IG underperformance vs XEON":0.15,"HY underperformance vs XEON":0.15,"AT1 underperformance vs XEON":0.20,"Government stress":0.25}
     dates=sorted(set(ciss.index).union(*[set(s.index) for s in b_parts.values() if s is not None and not s.empty]))
-    b_score,b_cov=combine(b_parts,b_weights,10,daily_index=dates)
+    b_score,b_cov=combine(b_parts,b_weights,{"Euro HY OAS":10,"IG underperformance vs XEON":10,"HY underperformance vs XEON":10,"AT1 underperformance vs XEON":10,"Government stress":65},daily_index=dates)
     # Emergency stress: systemic CISS + HY credit + AT1 market confirmation + sovereign stress.
     e_parts={"ECB New CISS":ciss,"Euro HY OAS":hy,"AT1 underperformance vs XEON":at1,"Government stress":g_score}
     e_weights={"ECB New CISS":0.40,"Euro HY OAS":0.20,"AT1 underperformance vs XEON":0.15,"Government stress":0.25}
-    e_score,e_cov=combine(e_parts,e_weights,10,daily_index=dates)
+    e_score,e_cov=combine(e_parts,e_weights,{"ECB New CISS":10,"Euro HY OAS":10,"AT1 underperformance vs XEON":10,"Government stress":65},daily_index=dates)
     all_dates=sorted(set(dates).union(set(g_score.index)))
     hist=[]
     for d in all_dates:
