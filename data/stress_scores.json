@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-03T09:11:42+00:00",
+  "generated_at": "2026-12-03T09:46:26+00:00",
   "as_of": "2026-12-02",
   "status": "RESEARCH_ONLY",
   "scores": {
     "date": "2026-12-02",
-    "bond_stress": NaN,
+    "bond_stress": null,
     "sovereign_stress": null,
-    "emergency_stress": NaN
+    "emergency_stress": null
   },
   "coverage": {
     "bond_stress": 50.0,
@@ -66,7 +66,7 @@
   },
   "errors": {
     "ICE BofA Euro HY OAS / FRED": "The read operation timed out",
-    "Eurostat 10Y government yields monthly": "HTTP Error 406: Not Acceptable"
+    "Eurostat 10Y government yields monthly": "HTTP Error 400: Bad Request"
   },
   "limitations": [
     "Punteggi sperimentali: percentili storici expanding, non soglie calibrate o validazione fuori campione.",
