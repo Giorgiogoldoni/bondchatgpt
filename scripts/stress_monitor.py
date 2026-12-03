@@ -17,7 +17,7 @@ START="2018-01-01"
 ECB="https://data-api.ecb.europa.eu/service/data"
 FRED="https://fred.stlouisfed.org/graph/fredgraph.csv?id="
 CISS_KEY="D.U2.Z0Z.4F.EC.SS_CIN.IDX"
-SOV_KEY="M.U2.Z0Z.4F.EC.SOV_EW.IDX"
+SOV_KEY="D.U2.Z0Z.4F.EC.SOV_EWN.IDX"
 HY_ID="BAMLHE00EHYIOAS"
 
 def get(url, accept="text/csv", attempts=3):
@@ -170,11 +170,11 @@ def main():
     ig=load_etf_ratio("IEAC.DE",prices)
     hy_etf=load_etf_ratio("IHYG.DE",prices)
     at1=load_etf_ratio("XAT1.MI",prices)
-    # Sovereign stress: monthly ECB SovCISS + country spread percentiles.
+    # Sovereign stress: daily ECB NEW SovCISS + monthly country spread percentiles.
     g_parts={"SovCISS":sov}
     g_weights={"SovCISS":0.50,"BTP-Bund":0.25,"OAT-Bund":0.15,"Bonos-Bund":0.10}
     for k,v in spreads.items(): g_parts[k]=v
-    g_score,g_cov=combine(g_parts,g_weights,65)
+    g_score,g_cov=combine(g_parts,g_weights,{"SovCISS":10,"BTP-Bund":65,"OAT-Bund":65,"Bonos-Bund":65})
     # Bond sector stress: direct HY spread, relative IG/HY/AT1 price proxies, sovereign stress.
     b_parts={"Euro HY OAS":hy,"IG underperformance vs XEON":ig,"HY underperformance vs XEON":hy_etf,"AT1 underperformance vs XEON":at1,"Government stress":g_score}
     b_weights={"Euro HY OAS":0.25,"IG underperformance vs XEON":0.15,"HY underperformance vs XEON":0.15,"AT1 underperformance vs XEON":0.20,"Government stress":0.25}
