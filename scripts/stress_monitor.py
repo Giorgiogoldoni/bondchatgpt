@@ -111,7 +111,8 @@ def combine(parts, weights, max_age_days, daily_index=None):
     idx=daily_index if daily_index is not None else sorted(set().union(*[set(x[1].index) for x in rows]))
     frame=pd.DataFrame(index=pd.DatetimeIndex(idx))
     for name,sc,w in rows:
-        frame[name]=sc.reindex(frame.index,method="ffill",tolerance=pd.Timedelta(days=max_age_days))
+        age=max_age_days.get(name,10) if isinstance(max_age_days,dict) else max_age_days
+        frame[name]=sc.reindex(frame.index,method="ffill",tolerance=pd.Timedelta(days=age))
     numerator=pd.Series(0.0,index=frame.index); denominator=pd.Series(0.0,index=frame.index)
     for name,sc,w in rows:
         valid=frame[name].notna()
