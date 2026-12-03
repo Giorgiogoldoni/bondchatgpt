@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T09:52:18+00:00",
+  "generated_at": "2026-12-03T11:30:33+00:00",
   "as_of": "2026-12-02",
   "status": "RESEARCH_ONLY",
   "scores": {
@@ -45,9 +45,9 @@
     "sovciss": {
       "source": "ECB SovCISS",
       "frequency": "monthly",
-      "last_date": "2025-04-01",
-      "latest": 0.104025,
-      "status": "AVAILABLE"
+      "last_date": null,
+      "latest": null,
+      "status": "MISSING"
     },
     "hy_oas": {
       "source": "ICE BofA Euro HY OAS via FRED",
@@ -84,6 +84,7 @@
     }
   },
   "errors": {
+    "ECB SovCISS monthly": "HTTP Error 503: Service Temporarily Unavailable",
     "ICE BofA Euro HY OAS / FRED": "The read operation timed out"
   },
   "limitations": [
