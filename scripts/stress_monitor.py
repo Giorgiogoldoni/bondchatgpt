@@ -94,8 +94,8 @@ def safe_fetch(fn,name,errors):
 def load_etf_ratio(ticker, prices):
     cash=prices.get("XEON.DE",[]); asset=prices.get(ticker,[])
     if not cash or not asset: return pd.Series(dtype=float)
-    a=pd.Series({x["date"]:float(x["close"]) for x in asset})
-    c=pd.Series({x["date"]:float(x["close"]) for x in cash})
+    a=pd.Series({pd.Timestamp(x["date"]):float(x["close"]) for x in asset})
+    c=pd.Series({pd.Timestamp(x["date"]):float(x["close"]) for x in cash})
     f=pd.concat([a.rename("a"),c.rename("c")],axis=1).dropna().sort_index()
     if len(f)<100:return pd.Series(dtype=float)
     ratio=f.a/f.c
