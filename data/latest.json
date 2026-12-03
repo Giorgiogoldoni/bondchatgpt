@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T12:06:27+00:00",
+  "generated_at": "2026-12-03T21:19:04+00:00",
   "provider": "Yahoo Finance via yfinance",
   "price_basis": "auto_adjust=True (adjusted OHLC; volume as reported)",
   "symbols_requested": 49,
