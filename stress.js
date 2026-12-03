@@ -3,7 +3,8 @@ const band=v=>v==null?"Dati insufficienti":v<25?"Tranquillo":v<45?"Attenzione":v
 const cls=v=>v==null?"na":v<25?"low":v<45?"watch":v<65?"mid":v<80?"high":"extreme";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function loadStress(){
- const [a,b]=await Promise.all([fetch("./data/stress_scores.json?x="+Date.now()).then(r=>r.json()),fetch("./data/stress_history.json?x="+Date.now()).then(r=>r.json())]);
+ const readJson=async path=>{const r=await fetch(path+"?x="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(path+" HTTP "+r.status);return r.json();};
+ const [a,b]=await Promise.all([readJson("./data/stress_scores.json"),readJson("./data/stress_history.json")]);
  const root=document.querySelector("[data-stress]");
  const kind=root.dataset.stress;
  const names={bond_stress:"Bond Stress Score",sovereign_stress:"Government Bond Stress",emergency_stress:"Emergency Stress Score"};
@@ -11,7 +12,7 @@ async function loadStress(){
  document.getElementById("score").textContent=fmt(score);
  document.getElementById("status").textContent=band(score);
  document.getElementById("asof").textContent="Data disponibili al "+(a.as_of||"N/D")+" · Copertura "+coverage+"%";
- document.getElementById("description").textContent=names[kind];
+ document.getElementById("description").textContent=names[kind]+(score==null?" · Punteggio non pubblicabile: copertura dati insufficiente.":"");
  const map={bond_stress:"bond_stress",sovereign_stress:"sovereign_stress",emergency_stress:"emergency_stress"};
  const hist=(b.history||[]).filter(x=>x[map[kind]]!=null);
  const last=hist.slice(-260);
