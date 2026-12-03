@@ -121,25 +121,27 @@ for name,targets in [
 
 held={CASH:1.0}; daily=[]; emergency=False; recovery_count=0; emergency_days=0; alert_days=0; entries=[]
 for i,d in enumerate(px.index):
+    # First realize the return using holdings known before today's close.
+    if i:
+        daily.append((d,float(sum(w*ret.loc[d,t] for t,w in held.items() if t in ret.columns))))
+    # Today's close signal can only change holdings from the next trading session.
     sc=daily_scores[d]
     if sc is not None and sc>=2:
         alert_days+=1
         recovery_count=0
         if not emergency:
             emergency=True
-            entries.append({"date":str(d.date()),"event":"ENTER_XEON","score":sc})
+            entries.append({"date":str(d.date()),"event":"ENTER_XEON_NEXT_SESSION","score":sc})
     elif emergency and sc is not None and sc<2:
         recovery_count+=1
         if recovery_count>=10:
             emergency=False
-            entries.append({"date":str(d.date()),"event":"EXIT_XEON_AFTER_10_CLEAR_SESSIONS","score":sc})
+            entries.append({"date":str(d.date()),"event":"EXIT_XEON_NEXT_SESSION_AFTER_10_CLEAR_SESSIONS","score":sc})
             recovery_count=0
     if emergency:
-        held={CASH:1.0}; emergency_days+=1
-    if i:
-        daily.append((d,float(sum(w*ret.loc[d,t] for t,w in held.items() if t in ret.columns))))
-    # Monthly selector updates only outside emergency; emergency state overrides it daily.
-    if d in b_targets and not emergency:
+        held={CASH:1.0}
+        emergency_days+=1
+    elif d in b_targets:
         held={t:float(w) for t,w in b_targets[d].items()}
 results["C_bonds_100pct_emergency_XEON"]=summarize(daily)
 diagnostics["C_bonds_100pct_emergency_XEON"]={
