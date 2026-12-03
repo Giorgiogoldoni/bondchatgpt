@@ -1,0 +1,33 @@
+name: Compare XEON regimes
+on:
+  workflow_dispatch:
+  push:
+    branches: [engine-consolidation]
+    paths:
+      - "scripts/compare_xeon_regimes.py"
+      - ".github/workflows/compare-xeon-regimes.yml"
+      - "scripts/backtest_2018.py"
+      - "scripts/scoring.py"
+      - "data/prices.json"
+      - "universe.json"
+permissions:
+  contents: write
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engine-consolidation
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install numpy pandas
+      - run: python scripts/compare_xeon_regimes.py
+      - name: Commit comparison output
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/xeon_regime_comparison.json
+          git diff --cached --quiet || git commit -m "Add XEON regime comparison results"
+          git push
