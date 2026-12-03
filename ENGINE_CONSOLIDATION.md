@@ -31,7 +31,13 @@ Regole già presenti nel backtest:
 
 Le soglie sono parametri candidati. Non vanno ottimizzate sugli stessi episodi usati per giudicare il modello.
 
-## 3. Risultati già disponibili (non certificazione)
+## 3. Scelta provvisoria: versione B (100% obbligazionario)
+
+La versione B è adottata come **base di lavoro provvisoria** sul ramo `engine-consolidation`, senza modificare `main` e senza promuoverla a segnale operativo. Il portafoglio seleziona fino a tre ETF obbligazionari, con pesi inversamente proporzionali alla volatilità e tetto 45% per ETF; l'esposizione obbligazionaria è normalizzata al 100%. Non esiste una quota XEON ordinaria e non si applica il vecchio automatismo drawdown -5/-8% verso XEON. Eccezione tecnica: se nessun ETF supera i filtri, il modello mantiene il fallback XEON, segnalato esplicitamente nel file di output. L'allarme eccezionale XEON è separato e non è ancora implementato.
+
+Output aggiornato da GitHub Actions: `data/bond_allocation_b.json`, con target mensili, data di efficacia dalla seduta successiva, pesi, esposizione obbligazionaria e metriche. Il confronto A/B/C resta disponibile in `data/xeon_regime_comparison.json`.
+
+## 4. Risultati già disponibili (non certificazione)
 
 Backtest attuale 2018-01-02 / 2026-12-01, dati Yahoo auto_adjust:
 - CAGR 2,80%;
@@ -49,7 +55,7 @@ Walk-forward OOS già pubblicato nel file backtest_2018.json:
 
 Il dato OOS è debole: il modello non è ancora promosso. Il CAGR e il drawdown dell'intero campione non sono sufficienti a giustificare la promozione.
 
-## 4. Early Warning: vincolo di integrità
+## 5. Early Warning: vincolo di integrità
 
 Il test price-only già effettuato ha rilevato gli episodi:
 - COVID: 2020-02-28, dopo che XAT1 aveva già perso circa il 3,8% dal massimo;
@@ -66,7 +72,7 @@ Fonti da integrare solo quando si dispone di storico verificabile e data di pubb
 
 Se una fonte non è disponibile o è stale, il relativo fattore è N/A: non viene sostituito da un altro indicatore e non si ridistribuisce il suo peso in modo opaco.
 
-## 5. Promozione a motore definitivo — criteri obbligatori
+## 6. Promozione a motore definitivo — criteri obbligatori
 
 Il candidato può essere promosso soltanto se supera tutti i seguenti controlli:
 
@@ -81,7 +87,7 @@ Il candidato può essere promosso soltanto se supera tutti i seguenti controlli:
 
 Metriche minime da pubblicare: CAGR, max drawdown, volatilità, Sharpe/Sortino vs XEON, turnover, tempo in rischio, rendimento nei periodi di stress, falsi allarmi, crisi mancate e anticipo mediano.
 
-## 6. Regola di rilascio
+## 7. Regola di rilascio
 
 Fino al superamento dei criteri:
 - il Top 3 resta **candidato di allocazione**;
@@ -89,7 +95,7 @@ Fino al superamento dei criteri:
 - i segnali tecnici per singolo ETF restano diagnostici;
 - nessuna etichetta "motore definitivo" e nessun automatismo BUY/SELL viene attribuito a risultati non validati.
 
-## 7. Debito tecnico prioritario
+## 8. Debito tecnico prioritario
 
 1. Verificare che il backtest Top 3 usi la stessa regola di deduplicazione per score_group in ogni script.
 2. Correggere/gestire i dati non sincronizzati: non usare forward-fill oltre la soglia di stale definita.
