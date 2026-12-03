@@ -117,8 +117,10 @@ def combine(parts, weights, max_age_days, daily_index=None):
         valid=frame[name].notna()
         numerator.loc[valid]+=frame.loc[valid,name]*w
         denominator.loc[valid]+=w
-    score=(numerator/denominator).where(denominator>0)
     coverage=denominator/ sum(weights.values())
+    # Normalize only the factors actually available, but suppress the score
+    # when less than 70% of its original weight is covered.
+    score=(numerator/denominator).where((denominator>0)&(coverage>=0.70))
     return score,coverage
 
 def main():
@@ -154,11 +156,11 @@ def main():
     all_dates=sorted(set(dates).union(set(g_score.index)))
     hist=[]
     for d in all_dates:
-        def getv(s):
+        def getv(s,max_age=10):
             if s is None or s.empty:return None
             x=s.loc[:d]
-            return round(float(x.iloc[-1]),1) if len(x) and (d-x.index[-1]).days<=65 else None
-        hist.append({"date":d.strftime("%Y-%m-%d"),"bond_stress":getv(b_score),"sovereign_stress":getv(g_score),"emergency_stress":getv(e_score)})
+            return round(float(x.iloc[-1]),1) if len(x) and (d-x.index[-1]).days<=max_age else None
+        hist.append({"date":d.strftime("%Y-%m-%d"),"bond_stress":getv(b_score,10),"sovereign_stress":getv(g_score,65),"emergency_stress":getv(e_score,10)})
     latest_date=max((pd.Timestamp(x["date"]) for x in hist),default=pd.Timestamp.utcnow())
     latest=next((x for x in reversed(hist) if x["date"]==latest_date.strftime("%Y-%m-%d")),{})
     factors={
