@@ -1,0 +1,80 @@
+{
+  "generated_at": "2026-12-03T09:11:42+00:00",
+  "as_of": "2026-12-02",
+  "status": "RESEARCH_ONLY",
+  "scores": {
+    "date": "2026-12-02",
+    "bond_stress": NaN,
+    "sovereign_stress": null,
+    "emergency_stress": NaN
+  },
+  "coverage": {
+    "bond_stress": 50.0,
+    "sovereign_stress": 50.0,
+    "emergency_stress": 55.0
+  },
+  "weights": {
+    "bond_stress": {
+      "Euro HY OAS": 0.25,
+      "IG underperformance vs XEON": 0.15,
+      "HY underperformance vs XEON": 0.15,
+      "AT1 underperformance vs XEON": 0.2,
+      "Government stress": 0.25
+    },
+    "sovereign_stress": {
+      "SovCISS": 0.5,
+      "BTP-Bund": 0.25,
+      "OAT-Bund": 0.15,
+      "Bonos-Bund": 0.1
+    },
+    "emergency_stress": {
+      "ECB New CISS": 0.4,
+      "Euro HY OAS": 0.2,
+      "AT1 underperformance vs XEON": 0.15,
+      "Government stress": 0.25
+    }
+  },
+  "factors": {
+    "ciss": {
+      "source": "ECB New CISS",
+      "frequency": "daily",
+      "last_date": "2026-12-01",
+      "latest": 0.034451816582734766,
+      "status": "AVAILABLE"
+    },
+    "sovciss": {
+      "source": "ECB SovCISS",
+      "frequency": "monthly",
+      "last_date": "2025-04-01",
+      "latest": 0.104025,
+      "status": "AVAILABLE"
+    },
+    "hy_oas": {
+      "source": "ICE BofA Euro HY OAS via FRED",
+      "series": "BAMLHE00EHYIOAS",
+      "frequency": "daily",
+      "last_date": null,
+      "latest": null,
+      "status": "MISSING"
+    },
+    "sovereign_spreads": {},
+    "proxies": {
+      "IEAC.DE": "EUR IG ETF vs XEON",
+      "IHYG.DE": "EUR HY ETF vs XEON",
+      "XAT1.MI": "AT1 ETF vs XEON (EUR-hedged USD underlying)"
+    }
+  },
+  "errors": {
+    "ICE BofA Euro HY OAS / FRED": "The read operation timed out",
+    "Eurostat 10Y government yields monthly": "HTTP Error 406: Not Acceptable"
+  },
+  "limitations": [
+    "Punteggi sperimentali: percentili storici expanding, non soglie calibrate o validazione fuori campione.",
+    "I rendimenti sovrani Eurostat sono mensili: BTP-Bund, OAT-Bund e Bonos-Bund non sono un allarme giornaliero.",
+    "SovCISS \u00e8 mensile; New CISS \u00e8 giornaliero ma misura stress sistemico complessivo, non solo obbligazionario.",
+    "iTraxx Main/Crossover e CDS sovrani non sono integrati: serie storiche pubbliche gratuite e licenziabili non ancora verificate.",
+    "IG e AT1 usano proxy di prezzo ETF rispetto a XEON, non spread cash; XAT1 \u00e8 USD underlying coperto in EUR.",
+    "I dati mancanti non vengono rimpiazzati; i fattori disponibili sono normalizzati solo se la copertura raggiunge almeno il 70% del peso originario. La copertura \u00e8 mostrata separatamente.",
+    "Le date di pubblicazione/revisione dei dati storici non sono ancora ricostruite point-in-time: nessun backtest predittivo \u00e8 autorizzato."
+  ]
+}
