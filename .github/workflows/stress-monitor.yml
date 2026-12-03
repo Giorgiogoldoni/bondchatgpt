@@ -27,19 +27,31 @@ jobs:
       - run: pip install pandas
       - name: Build stress scores
         run: python scripts/stress_monitor.py
-      - name: Validate output
+      - name: Validate output and score integrity
         run: |
           python -m json.tool data/stress_scores.json >/dev/null
           python -m json.tool data/stress_history.json >/dev/null
           python - <<'PY'
-          import json
-          x=json.load(open("data/stress_scores.json"))
-          assert x.get("scores") is not None
-          assert x.get("coverage") is not None
-          h=json.load(open("data/stress_history.json"))
-          assert len(h.get("history",[]))>100
-          print("Stress monitor output valid", x.get("as_of"), x.get("coverage"))
+          import json, math
+          def reject_constant(value):
+              raise ValueError(f"Non-standard JSON numeric constant: {value}")
+          with open("data/stress_scores.json", encoding="utf-8") as f:
+              x=json.load(f, parse_constant=reject_constant)
+          with open("data/stress_history.json", encoding="utf-8") as f:
+              h=json.load(f, parse_constant=reject_constant)
+          assert x.get("scores") is not None and x.get("coverage") is not None
+          assert len(h.get("history",[]))>100, "Insufficient historical observations"
+          for key in ("bond_stress","sovereign_stress","emergency_stress"):
+              score=x["scores"].get(key)
+              coverage=x["coverage"].get(key,0)
+              assert score is None or (isinstance(score,(int,float)) and math.isfinite(score) and 1<=score<=100), f"Invalid {key}: {score}"
+              assert score is None or coverage>=70, f"{key} published with coverage below 70%"
+              assert coverage<70 or score is not None, f"{key} has sufficient coverage but no score"
+          assert x.get("status")=="RESEARCH_ONLY"
+          print("JSON valid; score integrity checked", x.get("as_of"), x.get("coverage"))
           PY
+      - name: Check page script syntax
+        run: node --check stress.js
       - name: Commit stress datasets
         run: |
           git config user.name "github-actions[bot]"
