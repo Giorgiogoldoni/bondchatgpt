@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T09:46:26+00:00",
+  "generated_at": "2026-12-03T09:52:18+00:00",
   "as_of": "2026-12-02",
   "status": "RESEARCH_ONLY",
   "scores": {
@@ -38,8 +38,8 @@
     "ciss": {
       "source": "ECB New CISS",
       "frequency": "daily",
-      "last_date": "2026-12-01",
-      "latest": 0.034451816582734766,
+      "last_date": "2026-12-02",
+      "latest": 0.0324735655641473,
       "status": "AVAILABLE"
     },
     "sovciss": {
@@ -57,7 +57,26 @@
       "latest": null,
       "status": "MISSING"
     },
-    "sovereign_spreads": {},
+    "sovereign_spreads": {
+      "BTP-Bund": {
+        "last_date": "2026-10-31",
+        "latest_bp": 126.4,
+        "frequency": "monthly",
+        "source": "Eurostat / ECB Maastricht 10Y yields"
+      },
+      "OAT-Bund": {
+        "last_date": "2026-10-31",
+        "latest_bp": 147.4,
+        "frequency": "monthly",
+        "source": "Eurostat / ECB Maastricht 10Y yields"
+      },
+      "Bonos-Bund": {
+        "last_date": "2026-10-31",
+        "latest_bp": 65.0,
+        "frequency": "monthly",
+        "source": "Eurostat / ECB Maastricht 10Y yields"
+      }
+    },
     "proxies": {
       "IEAC.DE": "EUR IG ETF vs XEON",
       "IHYG.DE": "EUR HY ETF vs XEON",
@@ -65,8 +84,7 @@
     }
   },
   "errors": {
-    "ICE BofA Euro HY OAS / FRED": "The read operation timed out",
-    "Eurostat 10Y government yields monthly": "HTTP Error 400: Bad Request"
+    "ICE BofA Euro HY OAS / FRED": "The read operation timed out"
   },
   "limitations": [
     "Punteggi sperimentali: percentili storici expanding, non soglie calibrate o validazione fuori campione.",
