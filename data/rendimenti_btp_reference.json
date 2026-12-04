@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-04T10:54:52+00:00",
+  "generated_at": "2026-12-04T18:30:23+00:00",
   "isin": "IT0005441883",
   "provider": "RendimentiBTP.it",
   "provider_url": "https://www.rendimentibtp.it/scheda.aspx?isin=IT0005441883",
-  "source_date_text": "4 dicembre 11:45 -->",
-  "last_price": 55.26,
+  "source_date_text": "4 dicembre 17:45 -->",
+  "last_price": 55.41,
   "net_coupon_yield_pct": 3.4,
   "data_type": "current_quote_cross_check",
   "historical_series_available": false,
