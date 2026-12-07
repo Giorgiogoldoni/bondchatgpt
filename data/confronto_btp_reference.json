@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-05T03:17:55+00:00",
+  "generated_at": "2026-12-07T23:25:39+00:00",
   "isin": "IT0005441883",
   "provider": "ConfrontoBTP.it",
   "provider_url": "https://www.confrontobtp.it/?storico=IT0005441883",
   "data_type": "two_point_price_history_cross_check",
   "points": [
     {
-      "date": "2026-12-04",
-      "source_timestamp": "04/12/2026 17:35",
-      "price": 55.41,
-      "estimated_net_ytm_pct": 3.83
+      "date": "2026-12-07",
+      "source_timestamp": "07/12/2026 17:35",
+      "price": 55.62,
+      "estimated_net_ytm_pct": 3.81
     },
     {
-      "date": "2026-11-04",
-      "source_timestamp": "04/11/2026 17:35",
-      "price": 54.92,
-      "estimated_net_ytm_pct": 3.86
+      "date": "2026-11-06",
+      "source_timestamp": "06/11/2026 17:29",
+      "price": 55.1,
+      "estimated_net_ytm_pct": 3.85
     }
   ],
   "historical_series_available": false,
