@@ -13,7 +13,9 @@ The report recipient is configured in `.github/workflows/email-report.yml` as `g
 
 ## Report contents
 
-- Top 3 and Top 5 portfolios, with whole-number inverse-volatility weights summing to 100%.
+- The walk-forward dynamic portfolio: latest completed month-end engine and allocation, plus a clearly labelled provisional intramonth snapshot when available.
+- Historical changes in MINT weight within the adaptive selector.
+- Separate exploratory Top 3 and Top 5 portfolios, with whole-number inverse-volatility weights summing to 100%; these are not the walk-forward strategy.
 - Selection based on Composite Score, positive momentum, upward trend, full 12-month score history, and one ETF per category.
 - Currency/fund-currency and hedging status for each ETF.
 - MINT.MI versus XEON.DE: absolute returns, relative-band signals, and historical rotation backtests.
