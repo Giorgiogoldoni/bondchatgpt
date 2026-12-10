@@ -2,7 +2,7 @@ name: BONDCHATGPT email report
 
 on:
   workflow_run:
-    workflows: ["BONDCHATGPT data update # signal and backtest pipeline"]
+    workflows: ["BONDCHATGPT data update"]
     types: [completed]
     branches: [main]
   workflow_dispatch:
