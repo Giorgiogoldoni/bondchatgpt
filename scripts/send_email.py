@@ -145,6 +145,47 @@ def metric_row(label, metrics):
     )
 
 
+def rounded_weight_map(weights):
+    """Convert decimal portfolio weights to whole percentages summing to 100."""
+    items = [(ticker, max(0.0, float(weight))) for ticker, weight in (weights or {}).items()]
+    total = sum(weight for _, weight in items)
+    if total <= 0:
+        return {}
+    exact = [(ticker, weight / total * 100) for ticker, weight in items]
+    rounded = {ticker: int(value) for ticker, value in exact}
+    remainder = 100 - sum(rounded.values())
+    ranked = sorted(exact, key=lambda item: item[1] - int(item[1]), reverse=True)
+    for ticker, _ in ranked[:remainder]:
+        rounded[ticker] += 1
+    return rounded
+
+
+def allocation_table(choice, universe):
+    weights = rounded_weight_map(choice.get("weights", {}))
+    rows = []
+    for ticker, weight in sorted(weights.items(), key=lambda item: (-item[1], item[0])):
+        rows.append(
+            f"<tr><td><b>{ticker}</b></td><td align='right'><b>{weight}%</b></td>"
+            f"<td>{currency_label(ticker, universe)}</td></tr>"
+        )
+    return "<table><thead><tr><th>ETF</th><th>Peso modello</th><th>Valuta / copertura</th></tr></thead><tbody>" + "".join(rows) + "</tbody></table>"
+
+
+def mint_history_table(choices):
+    events = []
+    previous = None
+    for choice in choices:
+        weight = rounded_weight_map(choice.get("weights", {})).get("MINT.MI", 0)
+        if weight != previous:
+            events.append((choice.get("signal_date", "n/d"), choice.get("selected_engine") or "XEON / attesa", weight))
+            previous = weight
+    rows = [
+        f"<tr><td>{date}</td><td>{engine}</td><td align='right'>{weight}%</td></tr>"
+        for date, engine, weight in events[-14:]
+    ]
+    return "<table><thead><tr><th>Data segnale</th><th>Motore selezionato</th><th>Peso MINT</th></tr></thead><tbody>" + "".join(rows) + "</tbody></table>"
+
+
 def build_report():
     signals = load("signals.json")
     latest = load("latest.json")
@@ -167,7 +208,38 @@ def build_report():
     as_of = signals.get("as_of", "n/d")
     generated = signals.get("generated_at", "n/d")
     regime = signals.get("regime", {})
-    selector = wf.get("selector", {}).get("metrics", {})
+    selector_block = wf.get("selector", {})
+    selector = selector_block.get("metrics", {})
+    choices = selector_block.get("choices", [])
+    latest_choice = choices[-1] if choices else {}
+    # Separate the last completed monthly signal from an unfinished current month.
+    provisional_choice = None
+    confirmed_choice = latest_choice
+    if choices and as_of != "n/d" and latest_choice.get("signal_date", "")[:7] == as_of[:7]:
+        try:
+            if int(as_of[8:10]) < 25:
+                provisional_choice = latest_choice
+                confirmed_choice = next(
+                    (c for c in reversed(choices[:-1]) if c.get("signal_date", "")[:7] < as_of[:7]),
+                    {}
+                )
+        except (ValueError, IndexError):
+            pass
+    engine_defs = wf.get("engine_definitions", {})
+    confirmed_engine = confirmed_choice.get("selected_engine", "n/d")
+    confirmed_date = confirmed_choice.get("signal_date", "n/d")
+    confirmed_desc = engine_defs.get(confirmed_engine, "Definizione non disponibile.")
+    dynamic_table = allocation_table(confirmed_choice, universe) if confirmed_choice else "<p>Allocazione non disponibile.</p>"
+    provisional_html = ""
+    if provisional_choice:
+        provisional_engine = provisional_choice.get("selected_engine", "n/d")
+        provisional_html = (
+            "<h4>Fotografia inframensile provvisoria — non è il segnale di fine mese</h4>"
+            f"<p>Dati al {provisional_choice.get('signal_date','n/d')}; motore {provisional_engine}. "
+            "La composizione può cambiare prima del prossimo segnale mensile definitivo.</p>"
+            f"{allocation_table(provisional_choice, universe)}"
+        )
+    mint_history_html = mint_history_table(choices)
     failed_tickers = ", ".join(x.get("ticker", "?") for x in latest.get("failures", [])) or "nessuno"
     quality = (
         f"{latest.get('symbols_ok','n/d')}/{latest.get('symbols_requested','n/d')} feed validi; "
@@ -208,6 +280,15 @@ def build_report():
 <p><b>Dati al:</b> {as_of} &nbsp; <b>Elaborazione:</b> {generated}<br>
 <b>Regime:</b> {regime.get('label','n/d')} · ampiezza trend: {pct(regime.get('breadth'))}<br>
 <b>Qualità dati:</b> {quality}</p>
+<h3>Portafoglio dinamico — selettore walk-forward</h3>
+<p><b>Ultimo segnale mensile completato:</b> {confirmed_date} · <b>motore:</b> {confirmed_engine}<br>
+{confirmed_desc}<br>
+Finestra di selezione: 36 mesi completati (minimo 24); il motore è scelto in base allo Sharpe in eccesso rispetto a XEON. Pesi visualizzati come percentuali intere.</p>
+{dynamic_table}
+{provisional_html}
+<h4>Storico delle variazioni del peso MINT nel selettore</h4>
+{mint_history_html}
+<p><b>Distinzione:</b> questo è il portafoglio dinamico selezionato dal walk-forward. I Top 3 e Top 5 qui sotto sono portafogli esplorativi separati, non la stessa strategia e non sostituiscono il selettore.</p>
 <h3>Portafoglio Top 3 — allocazione modello</h3>
 <p>Selezione per Composite Score, trend rialzista e momentum positivo; una sola esposizione per categoria.
 Pesi calcolati in modo inversamente proporzionale alla volatilità a 63 sedute e arrotondati a percentuali intere.</p>
