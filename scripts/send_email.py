@@ -326,9 +326,14 @@ Sharpe vs XEON {num(selector.get('sharpe_xeon'),3)}. Il selettore usa 36 mesi co
     plain = (
         f"BONDCHATGPT — Bollettino obbligazionario\nDati al {as_of}; elaborazione {generated}\n"
         f"Regime: {regime.get('label','n/d')}; qualità: {quality}\n"
-        "Top 3 e Top 5: vedere versione HTML per allocazioni e dettagli.\n"
-        f"MINT segnale assoluto: {abs_state}; MINT/XEON relativi: {rel_state}.\n"
-        f"{fx_warning}\nDashboard: https://giorgiogoldoni.github.io/bondchatgpt/"
+        f"Portafoglio dinamico confermato al {confirmed_date}: {confirmed_engine}; "
+        f"pesi {rounded_weight_map(confirmed_choice.get('weights', {}))}.\n"
+        + (f"Fotografia inframensile provvisoria al {provisional_choice.get('signal_date')}: "
+           f"{provisional_choice.get('selected_engine')}; pesi {rounded_weight_map(provisional_choice.get('weights', {}))}.\n"
+           if provisional_choice else "")
+        + "Top 3 e Top 5 sono modelli esplorativi separati, non il selettore walk-forward.\n"
+        + f"MINT segnale assoluto: {abs_state}; MINT/XEON relativi: {rel_state}.\n"
+        + f"{fx_warning}\nDashboard: https://giorgiogoldoni.github.io/bondchatgpt/"
     )
     return as_of, plain, html
 
@@ -345,7 +350,7 @@ def main():
 
     as_of, plain, html = build_report()
     msg = EmailMessage()
-    msg["Subject"] = f"BONDCHATGPT | Top 3, Top 5 e MINT vs XEON | {as_of}"
+    msg["Subject"] = f"BONDCHATGPT | Portafoglio dinamico e MINT vs XEON | {as_of}"
     msg["From"] = username
     msg["To"] = recipient
     msg.set_content(plain)
