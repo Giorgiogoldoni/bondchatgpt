@@ -106,6 +106,13 @@ def currency_label(ticker, universe):
                 if fund == "USD":
                     return "USD, copertura non indicata"
                 return str(fund)
+    # Some universe entries omit an explicit currency field even though the fund name
+    # identifies a USD exposure. Flag it as unverified rather than treating EUR trading
+    # currency as currency hedging.
+    for items in universe.get("categories", {}).values():
+        for item in items:
+            if item.get("ticker") == ticker and "USD" in item.get("name", "").upper():
+                return "USD, copertura non indicata"
     return "esposizione da verificare"
 
 
@@ -180,10 +187,15 @@ def build_report():
     rel_state = " · ".join(f"{k}: {v}" for k, v in signals_rel.items())
     rel_drawdown = signals_rel.get("drawdown", "n/d").upper()
     abs_state = mint_signal.get("score_signal", mint_signal.get("signal", "n/d"))
+    usd_top3 = sum(1 for a, _ in top3 if "USD" in currency_label(a.get("ticker", ""), universe))
+    usd_top5 = sum(1 for a, _ in top5 if "USD" in currency_label(a.get("ticker", ""), universe))
     fx_warning = (
         "MINT.MI è negoziato a Milano in EUR ma il fondo è denominato in USD: "
         "la quotazione in EUR non elimina il rischio cambio EUR/USD. "
-        "Il confronto con XEON misura quindi anche l'effetto valutario."
+        "Il confronto con XEON misura quindi anche l'effetto valutario. "
+        f"Attenzione: esposizioni USD (copertura non indicata) in {usd_top3}/3 ETF del Top 3 "
+        f"e {usd_top5}/5 ETF del Top 5. La diversificazione per categoria non equivale "
+        "a diversificazione valutaria; questo rischio va valutato prima di adottare i pesi."
     )
 
     html = f"""<!doctype html><html><body style="font-family:Arial,sans-serif;color:#17202a;line-height:1.45">
