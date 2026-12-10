@@ -186,6 +186,25 @@ def mint_history_table(choices):
     return "<table><thead><tr><th>Data segnale</th><th>Motore selezionato</th><th>Peso MINT</th></tr></thead><tbody>" + "".join(rows) + "</tbody></table>"
 
 
+def engine_comparison_table(wf):
+    rows = []
+    for item in wf.get("ranking_sharpe_common_oos", []):
+        rows.append(
+            f"<tr><td>{item.get('engine','n/d')}</td>"
+            f"<td align='right'>{pct(item.get('cagr'))}</td>"
+            f"<td align='right'>{pct(item.get('max_drawdown'))}</td>"
+            f"<td align='right'>{num(item.get('sharpe_xeon'),3)}</td></tr>"
+        )
+    metrics = wf.get("selector", {}).get("metrics", {})
+    rows.append(
+        f"<tr><td><b>Walk-forward adattivo</b></td>"
+        f"<td align='right'><b>{pct(metrics.get('cagr'))}</b></td>"
+        f"<td align='right'><b>{pct(metrics.get('max_drawdown'))}</b></td>"
+        f"<td align='right'><b>{num(metrics.get('sharpe_xeon'),3)}</b></td></tr>"
+    )
+    return "<table><thead><tr><th>Motore (periodo comune OOS)</th><th>CAGR</th><th>Max drawdown</th><th>Sharpe vs XEON</th></tr></thead><tbody>" + "".join(rows) + "</tbody></table>"
+
+
 def build_report():
     signals = load("signals.json")
     latest = load("latest.json")
@@ -240,6 +259,7 @@ def build_report():
             f"{allocation_table(provisional_choice, universe)}"
         )
     mint_history_html = mint_history_table(choices)
+    engine_table = engine_comparison_table(wf)
     failed_tickers = ", ".join(x.get("ticker", "?") for x in latest.get("failures", [])) or "nessuno"
     quality = (
         f"{latest.get('symbols_ok','n/d')}/{latest.get('symbols_requested','n/d')} feed validi; "
@@ -319,6 +339,10 @@ volatilità 63g {pct(mint_signal.get('volatility_63d'))}.<br>
 <p><b>Walk-forward selector:</b> periodo {selector.get('start','n/d')}–{selector.get('end','n/d')};
 CAGR {pct(selector.get('cagr'))}; max drawdown {pct(selector.get('max_drawdown'))};
 Sharpe vs XEON {num(selector.get('sharpe_xeon'),3)}. Il selettore usa 36 mesi completati (minimo 24) per scegliere il motore successivo.</p>
+<h4>Confronto OOS: motori fissi e selettore adattivo</h4>
+<p>Confronto sullo stesso periodo fuori campione del selettore. Il selettore adattivo va giudicato anche rispetto ai singoli motori: una rotazione non è automaticamente migliore del miglior motore stabile.</p>
+{engine_table}
+<p>Il risultato storico più alto tra i motori fissi è un confronto, non una scelta automatica per il futuro. I risultati sono proxy senza costi, fiscalità, spread o slippage.</p>
 <p><b>Dashboard:</b> <a href="https://giorgiogoldoni.github.io/bondchatgpt/">BONDCHATGPT</a></p>
 <hr><small>Report automatico di ricerca quantitativa. I segnali sono regole sistematiche, non consulenza personalizzata. Verificare sempre KID, valuta, copertura, costi, liquidità e negoziabilità.</small>
 </body></html>"""
