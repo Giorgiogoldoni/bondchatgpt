@@ -1,6 +1,11 @@
 name: BONDCHATGPT email report
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/send_email.py
+      - .github/workflows/email-report.yml
   workflow_run:
     workflows: ["BONDCHATGPT data update"]
     types: [completed]
@@ -16,7 +21,7 @@ concurrency:
 
 jobs:
   send-report:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout latest published data
