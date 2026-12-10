@@ -1,6 +1,6 @@
 # BONDCHATGPT email report
 
-The dedicated report is sent only after the `BONDCHATGPT data update # signal and backtest pipeline` workflow completes successfully. A manual run is also available from GitHub Actions.
+The dedicated report is sent only after the `BONDCHATGPT data update` workflow completes successfully. A manual run is also available from GitHub Actions.
 
 ## Required repository secrets
 
