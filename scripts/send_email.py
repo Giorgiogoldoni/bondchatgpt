@@ -17,7 +17,8 @@ ROME = ZoneInfo("Europe/Rome")
 
 
 def load(name):
-    path = DATA / name
+    # universe.json is maintained at repository root; the market datasets live in /data.
+    path = (ROOT / name) if name == "universe.json" else (DATA / name)
     if not path.exists() or path.stat().st_size == 0:
         raise RuntimeError(f"Dataset missing or empty: {path}")
     with path.open(encoding="utf-8") as f:
@@ -167,9 +168,13 @@ def build_report():
     generated = signals.get("generated_at", "n/d")
     regime = signals.get("regime", {})
     selector = wf.get("selector", {}).get("metrics", {})
+    failed_tickers = ", ".join(x.get("ticker", "?") for x in latest.get("failures", [])) or "nessuno"
     quality = (
         f"{latest.get('symbols_ok','n/d')}/{latest.get('symbols_requested','n/d')} feed validi; "
-        f"{latest.get('symbols_failed','n/d')} non validi."
+        f"{latest.get('symbols_failed','n/d')} non validi; "
+        f"stato {latest.get('data_status','n/d')}; "
+        f"ultima data comune {latest.get('latest_common_date','n/d')}; "
+        f"strumenti con problemi: {failed_tickers}."
     )
 
     methods = [
