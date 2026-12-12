@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T02:56:59+00:00",
+  "generated_at": "2026-12-12T11:42:44+00:00",
   "isin": "IT0005441883",
   "provider": "Atlantis Data Solutions",
   "provider_url": "https://atlantisdatasolutions.com/bond/IT0005441883",
@@ -67,8 +67,7 @@
     },
     {
       "date": "2026-12-10",
-      "clean_price": 55.9,
-      "ytm_percent": 4.45
+      "clean_price": 55.924018
     }
   ],
   "note": "Free tier returns the most recent 12 points; the complete series comes with an API key or a paid RapidAPI plan, and is charted on the bond page."
