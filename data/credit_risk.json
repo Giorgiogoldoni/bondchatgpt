@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-11T11:25:05+00:00",
-  "prices_generated_at": "2026-12-11T11:22:26+00:00",
-  "as_of": "2026-12-11",
+  "generated_at": "2026-12-12T02:58:48+00:00",
+  "prices_generated_at": "2026-12-12T02:56:41+00:00",
+  "as_of": "2026-12-10",
   "benchmark": "XEON.DE",
   "status_policy": "STABLE 0-1; WATCH 2-3; STRESS >=4. Scores are monitoring alerts, not buy/sell signals.",
   "oas_source": {
     "provider": "FRED / ICE Data Indices",
     "series": "BAMLHE00EHYIOAS",
     "url": "https://fred.stlouisfed.org/series/BAMLHE00EHYIOAS",
-    "available": true,
-    "error": null
+    "available": false,
+    "error": "FRED unavailable: The read operation timed out"
   },
   "limitations": [
     "Corporate EUR Investment Grade: direct EUR OAS feed is not integrated; price-relative proxy only.",
@@ -23,16 +23,16 @@
       "ticker": "IEAC.DE",
       "name": "Corporate EUR Investment Grade",
       "group": "Corporate",
-      "date": "2026-12-11",
-      "observations": 2534,
+      "date": "2026-12-10",
+      "observations": 2533,
       "relative_return_pct": {
-        "1m": 0.6137969685258371,
-        "3m": 1.2481050231493818,
-        "6m": -1.4766159100984666,
-        "12m": -1.2998933965561288
+        "1m": 0.6306478337424926,
+        "3m": 1.236127612431992,
+        "6m": -1.4375810617035412,
+        "12m": -1.134181734977302
       },
-      "relative_drawdown_6m_pct": -1.8468913756369387,
-      "relative_volatility_63d_pct": 2.9058619826114915,
+      "relative_drawdown_6m_pct": -1.8147565525613252,
+      "relative_volatility_63d_pct": 2.9068278840256023,
       "below_ma50": false,
       "below_ma200": true,
       "score": 0,
@@ -45,16 +45,16 @@
       "ticker": "ECR3.DE",
       "name": "Corporate EUR 0-3Y",
       "group": "Corporate",
-      "date": "2026-12-11",
-      "observations": 1771,
+      "date": "2026-12-10",
+      "observations": 1770,
       "relative_return_pct": {
-        "1m": 0.18350367790889166,
-        "3m": 0.36444619858297944,
-        "6m": -0.4505836800181573,
-        "12m": -0.531613642953177
+        "1m": 0.12577569491880602,
+        "3m": 0.39741323745310364,
+        "6m": -0.47603293098871236,
+        "12m": -0.5134371607750765
       },
-      "relative_drawdown_6m_pct": -0.6215202065817493,
-      "relative_volatility_63d_pct": 1.0664996785148488,
+      "relative_drawdown_6m_pct": -0.6070245485097825,
+      "relative_volatility_63d_pct": 1.0659713119205243,
       "below_ma50": false,
       "below_ma200": true,
       "score": 0,
@@ -67,16 +67,16 @@
       "ticker": "XBLC.DE",
       "name": "Corporate EUR broad",
       "group": "Corporate",
-      "date": "2026-12-11",
-      "observations": 2497,
+      "date": "2026-12-10",
+      "observations": 2496,
       "relative_return_pct": {
-        "1m": 0.5730160844923171,
-        "3m": 1.1913886481937475,
-        "6m": -1.5470160227560426,
-        "12m": -1.3779992582369505
+        "1m": 0.6110110581403205,
+        "3m": 1.2607174302699642,
+        "6m": -1.569359003129711,
+        "12m": -1.1738738443518137
       },
-      "relative_drawdown_6m_pct": -1.8900176991156314,
-      "relative_volatility_63d_pct": 2.641569270553135,
+      "relative_drawdown_6m_pct": -1.8167441330372958,
+      "relative_volatility_63d_pct": 2.635254049793677,
       "below_ma50": false,
       "below_ma200": true,
       "score": 0,
@@ -89,33 +89,26 @@
       "ticker": "IHYG.DE",
       "name": "Corporate EUR High Yield",
       "group": "Corporate",
-      "date": "2026-12-11",
-      "observations": 2534,
+      "date": "2026-12-10",
+      "observations": 2533,
       "relative_return_pct": {
-        "1m": -0.7684577051080499,
-        "3m": -0.9894622470929981,
-        "6m": -2.437836168155827,
-        "12m": -1.5021087576777892
+        "1m": -0.7738198882741298,
+        "3m": -0.9439027555154467,
+        "6m": -2.3118758409816587,
+        "12m": -1.28868573520311
       },
-      "relative_drawdown_6m_pct": -2.6764162320014995,
-      "relative_volatility_63d_pct": 4.90216302607332,
+      "relative_drawdown_6m_pct": -2.5594758125004446,
+      "relative_volatility_63d_pct": 4.899034131063678,
       "below_ma50": false,
       "below_ma200": true,
-      "score": 3,
-      "status": "WATCH",
+      "score": 1,
+      "status": "STABLE",
       "reasons": [
-        "sottoperformance relativa 6 mesi",
-        "OAS High Yield +60bp o più in circa tre mesi",
-        "OAS High Yield nell'80° percentile o superiore"
+        "sottoperformance relativa 6 mesi"
       ],
       "spread_data": {
-        "series": "BAMLHE00EHYIOAS",
-        "date": "2026-12-09",
-        "level_pct": 3.59,
-        "change_1m_bp": 33.999999999999986,
-        "change_3m_bp": 90.99999999999997,
-        "percentile_3y": 91.53439153439153,
-        "source": "ICE BofA Euro High Yield OAS via FRED"
+        "status": "N/A",
+        "warning": "FRED unavailable: The read operation timed out"
       },
       "method": "Prezzi rettificati ETF/XEON; proxy di mercato, non spread creditizio"
     },
@@ -123,33 +116,26 @@
       "ticker": "XHYA.DE",
       "name": "Corporate EUR High Yield",
       "group": "Corporate",
-      "date": "2026-12-11",
-      "observations": 2477,
+      "date": "2026-12-10",
+      "observations": 2476,
       "relative_return_pct": {
-        "1m": -0.6064498666324081,
-        "3m": -0.903263507522567,
-        "6m": -2.246854838116663,
-        "12m": -1.33835086661247
+        "1m": -0.9871867527228462,
+        "3m": -0.8565187871705793,
+        "6m": -2.259427533594649,
+        "12m": -1.2807063176841882
       },
-      "relative_drawdown_6m_pct": -2.6817971350167613,
-      "relative_volatility_63d_pct": 5.388444551406047,
+      "relative_drawdown_6m_pct": -2.500680434684488,
+      "relative_volatility_63d_pct": 5.383158761535099,
       "below_ma50": false,
       "below_ma200": true,
-      "score": 3,
-      "status": "WATCH",
+      "score": 1,
+      "status": "STABLE",
       "reasons": [
-        "sottoperformance relativa 6 mesi",
-        "OAS High Yield +60bp o più in circa tre mesi",
-        "OAS High Yield nell'80° percentile o superiore"
+        "sottoperformance relativa 6 mesi"
       ],
       "spread_data": {
-        "series": "BAMLHE00EHYIOAS",
-        "date": "2026-12-09",
-        "level_pct": 3.59,
-        "change_1m_bp": 33.999999999999986,
-        "change_3m_bp": 90.99999999999997,
-        "percentile_3y": 91.53439153439153,
-        "source": "ICE BofA Euro High Yield OAS via FRED"
+        "status": "N/A",
+        "warning": "FRED unavailable: The read operation timed out"
       },
       "method": "Prezzi rettificati ETF/XEON; proxy di mercato, non spread creditizio"
     },
@@ -157,53 +143,16 @@
       "ticker": "AYE2.DE",
       "name": "Corporate EUR High Yield ESG",
       "group": "Corporate",
-      "date": "2026-12-11",
-      "observations": 1423,
+      "date": "2026-12-10",
+      "observations": 1422,
       "relative_return_pct": {
-        "1m": -0.5734803454196524,
-        "3m": -1.440626130544831,
-        "6m": -3.419421833265246,
-        "12m": -3.05729286842481
+        "1m": -0.35225698496874625,
+        "3m": -0.9526032049507194,
+        "6m": -3.0140843930872463,
+        "12m": -2.655211691827053
       },
-      "relative_drawdown_6m_pct": -3.877884978526247,
-      "relative_volatility_63d_pct": 4.519354157941724,
-      "below_ma50": true,
-      "below_ma200": true,
-      "score": 6,
-      "status": "STRESS",
-      "reasons": [
-        "sottoperformance relativa 3 mesi",
-        "sottoperformance relativa 6 mesi",
-        "rapporto ETF/XEON sotto media 50 sedute",
-        "drawdown relativo a 6 mesi",
-        "OAS High Yield +60bp o più in circa tre mesi",
-        "OAS High Yield nell'80° percentile o superiore"
-      ],
-      "spread_data": {
-        "series": "BAMLHE00EHYIOAS",
-        "date": "2026-12-09",
-        "level_pct": 3.59,
-        "change_1m_bp": 33.999999999999986,
-        "change_3m_bp": 90.99999999999997,
-        "percentile_3y": 91.53439153439153,
-        "source": "ICE BofA Euro High Yield OAS via FRED"
-      },
-      "method": "Prezzi rettificati ETF/XEON; proxy di mercato, non spread creditizio"
-    },
-    {
-      "ticker": "XAT1.MI",
-      "name": "AT1 USD, EUR-hedged",
-      "group": "AT1",
-      "date": "2026-12-11",
-      "observations": 2147,
-      "relative_return_pct": {
-        "1m": -0.6448048000806339,
-        "3m": -0.8268558910742407,
-        "6m": -2.3854423842861294,
-        "12m": -2.223943550334617
-      },
-      "relative_drawdown_6m_pct": -3.105487177137012,
-      "relative_volatility_63d_pct": 7.109406185694728,
+      "relative_drawdown_6m_pct": -3.453744831908412,
+      "relative_volatility_63d_pct": 4.441492040308927,
       "below_ma50": false,
       "below_ma200": true,
       "score": 2,
@@ -211,6 +160,33 @@
       "reasons": [
         "sottoperformance relativa 6 mesi",
         "drawdown relativo a 6 mesi"
+      ],
+      "spread_data": {
+        "status": "N/A",
+        "warning": "FRED unavailable: The read operation timed out"
+      },
+      "method": "Prezzi rettificati ETF/XEON; proxy di mercato, non spread creditizio"
+    },
+    {
+      "ticker": "XAT1.MI",
+      "name": "AT1 USD, EUR-hedged",
+      "group": "AT1",
+      "date": "2026-12-10",
+      "observations": 2146,
+      "relative_return_pct": {
+        "1m": -0.5684860966568839,
+        "3m": -0.5563589934807212,
+        "6m": -2.6722283968005134,
+        "12m": -1.9097952516461403
+      },
+      "relative_drawdown_6m_pct": -2.835417761984238,
+      "relative_volatility_63d_pct": 7.0888627995221745,
+      "below_ma50": false,
+      "below_ma200": true,
+      "score": 1,
+      "status": "STABLE",
+      "reasons": [
+        "sottoperformance relativa 6 mesi"
       ],
       "spread_data": null,
       "method": "Prezzi rettificati ETF/XEON; proxy di mercato, non spread creditizio"
@@ -241,24 +217,21 @@
       "ticker": "EAT1.MI",
       "name": "AT1 EUR Dist",
       "group": "AT1",
-      "date": "2026-12-11",
-      "observations": 216,
+      "date": "2026-12-10",
+      "observations": 215,
       "relative_return_pct": {
-        "1m": 0.3372371997332646,
-        "3m": -1.869174428469833,
-        "6m": -1.6532907540622532,
+        "1m": 1.1852961333139955,
+        "3m": -0.7971074408796852,
+        "6m": -0.5783044839780538,
         "12m": null
       },
-      "relative_drawdown_6m_pct": -1.8940078408691607,
-      "relative_volatility_63d_pct": 6.967452668850235,
+      "relative_drawdown_6m_pct": -0.8037195574255418,
+      "relative_volatility_63d_pct": 6.6193613622193155,
       "below_ma50": false,
-      "below_ma200": true,
-      "score": 2,
+      "below_ma200": false,
+      "score": 0,
       "status": "SHORT_HISTORY",
-      "reasons": [
-        "sottoperformance relativa 3 mesi",
-        "sottoperformance relativa 6 mesi"
-      ],
+      "reasons": [],
       "spread_data": null,
       "method": "Prezzi rettificati ETF/XEON; proxy di mercato, non spread creditizio"
     }
