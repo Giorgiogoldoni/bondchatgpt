@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-12T11:44:43+00:00",
-  "prices_generated_at": "2026-12-12T11:42:23+00:00",
+  "generated_at": "2026-12-15T07:12:18+00:00",
+  "prices_generated_at": "2026-12-15T07:08:51+00:00",
   "as_of": "2026-12-11",
   "benchmark": "XEON.DE",
   "status_policy": "STABLE 0-1; WATCH 2-3; STRESS >=4. Scores are monitoring alerts, not buy/sell signals.",
@@ -24,7 +24,7 @@
       "name": "Corporate EUR Investment Grade",
       "group": "Corporate",
       "date": "2026-12-11",
-      "observations": 2534,
+      "observations": 2532,
       "relative_return_pct": {
         "1m": 0.5780843870968333,
         "3m": 1.2121672958782304,
@@ -68,7 +68,7 @@
       "name": "Corporate EUR broad",
       "group": "Corporate",
       "date": "2026-12-11",
-      "observations": 2497,
+      "observations": 2496,
       "relative_return_pct": {
         "1m": 0.6529486603090939,
         "3m": 1.2718126889556425,
@@ -90,7 +90,7 @@
       "name": "Corporate EUR High Yield",
       "group": "Corporate",
       "date": "2026-12-11",
-      "observations": 2534,
+      "observations": 2532,
       "relative_return_pct": {
         "1m": -0.8092371014855382,
         "3m": -1.0301508212217425,
@@ -180,7 +180,7 @@
         "1m": -0.4449496762174987,
         "3m": -0.6273669669177862,
         "6m": -2.189088590567756,
-        "12m": -2.0272522532922332
+        "12m": -2.0272585757560635
       },
       "relative_drawdown_6m_pct": -2.9105817690916025,
       "relative_volatility_63d_pct": 7.090222457185227,

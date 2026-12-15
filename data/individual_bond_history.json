@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T11:42:44+00:00",
+  "generated_at": "2026-12-15T07:09:17+00:00",
   "isin": "IT0005441883",
   "provider": "Atlantis Data Solutions",
   "provider_url": "https://atlantisdatasolutions.com/bond/IT0005441883",
@@ -9,20 +9,10 @@
   "history_status": "PREVIEW_ONLY",
   "api_key_configured": false,
   "points_returned": 12,
-  "total_points_available": 1460,
-  "first_date": "2026-11-25",
-  "last_date": "2026-12-10",
+  "total_points_available": 1462,
+  "first_date": "2026-11-27",
+  "last_date": "2026-12-14",
   "points": [
-    {
-      "date": "2026-11-25",
-      "clean_price": 54.81,
-      "ytm_percent": 4.54
-    },
-    {
-      "date": "2026-11-26",
-      "clean_price": 54.85,
-      "ytm_percent": 4.54
-    },
     {
       "date": "2026-11-27",
       "clean_price": 54.83,
@@ -68,6 +58,14 @@
     {
       "date": "2026-12-10",
       "clean_price": 55.924018
+    },
+    {
+      "date": "2026-12-11",
+      "clean_price": 55.849008
+    },
+    {
+      "date": "2026-12-14",
+      "clean_price": 56.14
     }
   ],
   "note": "Free tier returns the most recent 12 points; the complete series comes with an API key or a paid RapidAPI plan, and is charted on the bond page."
