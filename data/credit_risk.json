@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-16T09:44:36+00:00",
-  "prices_generated_at": "2026-12-16T09:41:43+00:00",
+  "generated_at": "2026-12-16T19:45:04+00:00",
+  "prices_generated_at": "2026-12-16T19:42:54+00:00",
   "as_of": "2026-12-16",
   "benchmark": "XEON.DE",
   "status_policy": "STABLE 0-1; WATCH 2-3; STRESS >=4. Scores are monitoring alerts, not buy/sell signals.",
@@ -26,13 +26,13 @@
       "date": "2026-12-16",
       "observations": 2533,
       "relative_return_pct": {
-        "1m": 1.0670909278976737,
-        "3m": 1.2872828026034178,
-        "6m": -1.429361475242108,
-        "12m": -1.1794662954682789
+        "1m": 1.0333810345411587,
+        "3m": 1.2534994665016397,
+        "6m": -1.4622387024606387,
+        "12m": -1.2124268726653509
       },
-      "relative_drawdown_6m_pct": -1.7019137158925335,
-      "relative_volatility_63d_pct": 2.795063138071288,
+      "relative_drawdown_6m_pct": -1.7347000361018439,
+      "relative_volatility_63d_pct": 2.7948286278887227,
       "below_ma50": false,
       "below_ma200": true,
       "score": 0,
@@ -48,15 +48,15 @@
       "date": "2026-12-16",
       "observations": 1774,
       "relative_return_pct": {
-        "1m": 0.34086452984520843,
-        "3m": 0.3200889262412465,
-        "6m": -0.3516194210869017,
-        "12m": -0.4569247181065439
+        "1m": 0.3548639483559324,
+        "3m": 0.3340854461685083,
+        "6m": -0.3377166169783563,
+        "12m": -0.4430366060472535
       },
-      "relative_drawdown_6m_pct": -0.5210652085785306,
-      "relative_volatility_63d_pct": 1.0445532969179552,
+      "relative_drawdown_6m_pct": -0.5071860453116916,
+      "relative_volatility_63d_pct": 1.0461985202304818,
       "below_ma50": false,
-      "below_ma200": true,
+      "below_ma200": false,
       "score": 0,
       "status": "STABLE",
       "reasons": [],
@@ -70,13 +70,13 @@
       "date": "2026-12-16",
       "observations": 2497,
       "relative_return_pct": {
-        "1m": 0.9461844981979217,
-        "3m": 1.2287924938133798,
-        "6m": -1.4637682239014072,
-        "12m": -1.2863537407691417
+        "1m": 1.0369399352479602,
+        "3m": 1.3198020089376428,
+        "6m": -1.3751794493522929,
+        "12m": -1.197605462133422
       },
-      "relative_drawdown_6m_pct": -1.7516120796976287,
-      "relative_volatility_63d_pct": 2.5290596679725432,
+      "relative_drawdown_6m_pct": -1.663282090510887,
+      "relative_volatility_63d_pct": 2.5440086498104515,
       "below_ma50": false,
       "below_ma200": true,
       "score": 0,
@@ -92,13 +92,13 @@
       "date": "2026-12-16",
       "observations": 2533,
       "relative_return_pct": {
-        "1m": 0.14193541271645405,
-        "3m": -1.3266240460437895,
-        "6m": -2.4297731076568296,
-        "12m": -1.5990250547709528
+        "1m": -0.05815030097129359,
+        "3m": -1.5237755467448655,
+        "6m": -2.624720493105015,
+        "12m": -1.7956322924715606
       },
-      "relative_drawdown_6m_pct": -2.7060344940818326,
-      "relative_volatility_63d_pct": 4.843644508667943,
+      "relative_drawdown_6m_pct": -2.9004299034129266,
+      "relative_volatility_63d_pct": 4.8473050938703,
       "below_ma50": true,
       "below_ma200": true,
       "score": 3,
@@ -121,20 +121,21 @@
       "date": "2026-12-16",
       "observations": 2480,
       "relative_return_pct": {
-        "1m": 0.22490600941378336,
-        "3m": -1.1382408515701603,
-        "6m": -2.304149136732414,
-        "12m": -1.5719483033109327
+        "1m": 0.12112082115609546,
+        "3m": -1.2406144699973254,
+        "6m": -2.4053154303968594,
+        "12m": -1.673872807727228
       },
-      "relative_drawdown_6m_pct": -2.687147243300092,
-      "relative_volatility_63d_pct": 5.331275679139011,
-      "below_ma50": false,
+      "relative_drawdown_6m_pct": -2.7879169336433196,
+      "relative_volatility_63d_pct": 5.350579163416629,
+      "below_ma50": true,
       "below_ma200": true,
-      "score": 2,
+      "score": 3,
       "status": "WATCH",
       "reasons": [
         "sottoperformance relativa 3 mesi",
-        "sottoperformance relativa 6 mesi"
+        "sottoperformance relativa 6 mesi",
+        "rapporto ETF/XEON sotto media 50 sedute"
       ],
       "spread_data": {
         "status": "N/A",
@@ -149,13 +150,13 @@
       "date": "2026-12-16",
       "observations": 1426,
       "relative_return_pct": {
-        "1m": -0.1945425335005191,
-        "3m": -2.027931380060577,
-        "6m": -3.7343706884411354,
-        "12m": -3.2732635343212246
+        "1m": -0.07736129072211106,
+        "3m": -1.9129027127924636,
+        "6m": -3.6213455456691634,
+        "12m": -3.1596970072327424
       },
-      "relative_drawdown_6m_pct": -4.2073652479625245,
-      "relative_volatility_63d_pct": 4.375911174363867,
+      "relative_drawdown_6m_pct": -4.09489544646866,
+      "relative_volatility_63d_pct": 4.341748337197549,
       "below_ma50": true,
       "below_ma200": true,
       "score": 4,
@@ -179,20 +180,19 @@
       "date": "2026-12-16",
       "observations": 2150,
       "relative_return_pct": {
-        "1m": -0.2681923255375973,
-        "3m": -1.4664632310191772,
-        "6m": -2.5645413585988486,
-        "12m": -2.4571492837891173
+        "1m": -0.09529405141326386,
+        "3m": -1.2956423179326326,
+        "6m": -2.395624109123129,
+        "12m": -2.2880458559534356
       },
-      "relative_drawdown_6m_pct": -3.335290280745473,
-      "relative_volatility_63d_pct": 7.035837214865444,
-      "below_ma50": true,
+      "relative_drawdown_6m_pct": -3.1677092264268403,
+      "relative_volatility_63d_pct": 7.009108749567994,
+      "below_ma50": false,
       "below_ma200": true,
-      "score": 3,
+      "score": 2,
       "status": "WATCH",
       "reasons": [
         "sottoperformance relativa 6 mesi",
-        "rapporto ETF/XEON sotto media 50 sedute",
         "drawdown relativo a 6 mesi"
       ],
       "spread_data": null,
@@ -202,16 +202,16 @@
       "ticker": "EATA.MI",
       "name": "AT1 EUR Acc",
       "group": "AT1",
-      "date": "2026-12-15",
-      "observations": 218,
+      "date": "2026-12-16",
+      "observations": 219,
       "relative_return_pct": {
-        "1m": 0.3898433338613394,
-        "3m": -0.2864845374157765,
-        "6m": -1.1690274083765662,
+        "1m": 0.738213171460611,
+        "3m": 1.7391192419502488e-05,
+        "6m": -1.248694044704679,
         "12m": null
       },
-      "relative_drawdown_6m_pct": -2.2466973209378294,
-      "relative_volatility_63d_pct": 4.77035780969855,
+      "relative_drawdown_6m_pct": -2.2928968735533073,
+      "relative_volatility_63d_pct": 4.724114513878544,
       "below_ma50": false,
       "below_ma200": true,
       "score": 0,
