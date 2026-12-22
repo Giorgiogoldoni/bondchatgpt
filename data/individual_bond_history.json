@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T02:59:39+00:00",
+  "generated_at": "2026-12-22T17:17:51+00:00",
   "isin": "IT0005441883",
   "provider": "Atlantis Data Solutions",
   "provider_url": "https://atlantisdatasolutions.com/bond/IT0005441883",
@@ -25,11 +25,13 @@
     },
     {
       "date": "2026-12-07",
-      "clean_price": 55.693662
+      "clean_price": 55.62,
+      "ytm_percent": 4.48
     },
     {
       "date": "2026-12-08",
-      "clean_price": 56.286767
+      "clean_price": 56.15,
+      "ytm_percent": 4.43
     },
     {
       "date": "2026-12-09",
