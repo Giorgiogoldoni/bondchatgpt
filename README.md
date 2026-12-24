@@ -40,3 +40,7 @@ The workflow runs twice daily (UTC) and can be launched manually from Actions. S
 
 ---
 Research and analytics tool; not personalized investment advice.
+
+## KAMA CLOUD ELASTIC 2.0
+
+Protocollo di integrazione e controlli: [docs/KAMA_CLOUD_ELASTIC_2_0.md](docs/KAMA_CLOUD_ELASTIC_2_0.md). PredictorChatGPT resta il repository master. Il modulo è sperimentale, separato dai motori esistenti e non abilita segnali operativi finché dati, parità, backtest e holdout non sono verificati.
