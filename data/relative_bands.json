@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-24T16:55:43.919050+00:00",
-  "as_of": "2026-12-24",
+  "generated_at": "2026-12-25T02:08:35.416852+00:00",
+  "as_of": "2026-12-23",
   "benchmark": "XEON.DE",
   "method": "Signals use adjusted-price proxy. Triggers evaluated after close and assumed executed next session. Relative Bollinger: ratio ETF/XEON rebased to 100; 40d SMA +/-2 SD; enter after lower-band undercut/reclaim; exit on center reclaim. Relative Drawdown: 60d relative peak, -4% drawdown and rebound 1.5% from rolling trough; exit near 60d high. Relative Z-Score: 60d ratio, enter on reclaim -2, exit reclaim 0. Walking on the Band: 3 prior sessions within 1% of a declining lower band, then an up-close reclaim; upper-band mirror reversal is an early exit. While flat strategy earns XEON; while invested ETF replaces XEON. No costs, taxes, slippage; survivorship and feed limitations.",
   "parameters": {
@@ -30,59 +30,59 @@
       "ticker": "EMBE.DE",
       "name": "iShares J.P. Morgan EM Bond EUR Hedged UCITS ETF",
       "category": "emerging_markets",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 63.360001,
-      "ratio": 97.00995484838084,
-      "bb_mid": 97.66821096901535,
-      "bb_lower": 95.98555105847004,
-      "bb_upper": 99.35087087956066,
-      "drawdown_relative": -0.02503674772271225,
-      "zscore": -0.973360497635666,
+      "ratio": 97.00991114312878,
+      "bb_mid": 97.70553729748136,
+      "bb_lower": 96.01646992786405,
+      "bb_upper": 99.39460466709866,
+      "drawdown_relative": -0.025036747722712027,
+      "zscore": -0.9505626481129817,
       "above_sma200": false,
       "signals": {
         "bb": "NEUTRAL",
         "drawdown": "NEUTRAL",
         "zscore": "NEUTRAL",
-        "walking_band": "NEUTRAL"
+        "walking_band": "BUY"
       },
       "backtests": {
         "relative_bollinger": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.06527,
           "cagr": 0.00707,
           "max_drawdown": -0.2184,
-          "volatility": 0.05166,
+          "volatility": 0.05167,
           "sharpe_xeon": -0.0341,
           "trades": 22
         },
         "relative_drawdown": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.21062,
           "cagr": 0.02153,
           "max_drawdown": -0.22917,
-          "volatility": 0.07147,
+          "volatility": 0.07149,
           "sharpe_xeon": 0.1883,
           "trades": 8
         },
         "relative_zscore": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
-          "total_return": 0.05945,
+          "end": "2026-12-23",
+          "total_return": 0.05946,
           "cagr": 0.00646,
           "max_drawdown": -0.21688,
-          "volatility": 0.05143,
+          "volatility": 0.05144,
           "sharpe_xeon": -0.0462,
           "trades": 16
         },
         "walking_band": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
-          "total_return": 0.07378,
-          "cagr": 0.00796,
+          "end": "2026-12-23",
+          "total_return": 0.07379,
+          "cagr": 0.00797,
           "max_drawdown": -0.21688,
-          "volatility": 0.05269,
+          "volatility": 0.05271,
           "sharpe_xeon": -0.0158,
           "trades": 26
         }
@@ -402,37 +402,37 @@
       "ticker": "STUS.DE",
       "name": "PIMCO US Short-Term High Yield Corporate Bond UCITS ETF EUR Hedged Acc",
       "category": "pimco_eur_listed",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 122.989998,
       "ratio": 97.30748726797282,
-      "bb_mid": 97.49186010078463,
-      "bb_lower": 96.68304652703074,
-      "bb_upper": 98.30067367453853,
+      "bb_mid": 97.51404039988701,
+      "bb_lower": 96.67777519855392,
+      "bb_upper": 98.3503056012201,
       "drawdown_relative": -0.011966678994502322,
-      "zscore": -0.8139043674719478,
+      "zscore": -0.8414978671253445,
       "above_sma200": null,
       "signals": {
         "bb": "NEUTRAL",
         "drawdown": "NEUTRAL",
         "zscore": "NEUTRAL",
-        "walking_band": "NEUTRAL"
+        "walking_band": "WATCH"
       },
       "backtests": {
         "relative_bollinger": {
           "start": "2026-05-20",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": -0.00723,
-          "cagr": -0.01209,
+          "cagr": -0.01215,
           "max_drawdown": -0.0263,
-          "volatility": 0.02283,
-          "sharpe_xeon": -1.4897,
+          "volatility": 0.02291,
+          "sharpe_xeon": -1.4944,
           "trades": 2
         },
         "relative_drawdown": {
           "start": "2026-05-20",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.01407,
-          "cagr": 0.02368,
+          "cagr": 0.02379,
           "max_drawdown": -0.00014,
           "volatility": 0.0015,
           "sharpe_xeon": null,
@@ -440,22 +440,22 @@
         },
         "relative_zscore": {
           "start": "2026-05-20",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": -0.01267,
-          "cagr": -0.02114,
+          "cagr": -0.02124,
           "max_drawdown": -0.0263,
-          "volatility": 0.02076,
-          "sharpe_xeon": -2.0649,
+          "volatility": 0.02083,
+          "sharpe_xeon": -2.0716,
           "trades": 1
         },
         "walking_band": {
           "start": "2026-05-20",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": -0.01035,
-          "cagr": -0.01728,
+          "cagr": -0.01736,
           "max_drawdown": -0.02714,
-          "volatility": 0.02305,
-          "sharpe_xeon": -1.6957,
+          "volatility": 0.02313,
+          "sharpe_xeon": -1.7011,
           "trades": 5
         }
       },
@@ -525,14 +525,14 @@
       "ticker": "CBUS5E.MI",
       "name": "UBS Bloomberg US Liquid Corporates 1-5 UCITS ETF EUR Hedged Acc",
       "category": "us_corporate_acc",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 15.144,
       "ratio": 96.73471114961606,
-      "bb_mid": 96.95851246850239,
-      "bb_lower": 96.48108067488032,
-      "bb_upper": 97.43594426212447,
+      "bb_mid": 96.96800088509033,
+      "bb_lower": 96.49374128275399,
+      "bb_upper": 97.44226048742668,
       "drawdown_relative": -0.00871559092639651,
-      "zscore": -0.7027697359037584,
+      "zscore": -0.6701370707048232,
       "above_sma200": false,
       "signals": {
         "bb": "NEUTRAL",
@@ -543,39 +543,39 @@
       "backtests": {
         "relative_bollinger": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.1081,
-          "cagr": 0.0115,
+          "cagr": 0.01151,
           "max_drawdown": -0.08616,
-          "volatility": 0.01955,
+          "volatility": 0.01956,
           "sharpe_xeon": 0.074,
           "trades": 25
         },
         "relative_drawdown": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.22368,
           "cagr": 0.02275,
           "max_drawdown": -0.01377,
           "volatility": 0.0145,
-          "sharpe_xeon": 0.8562,
+          "sharpe_xeon": 0.8564,
           "trades": 1
         },
         "relative_zscore": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.06875,
           "cagr": 0.00744,
           "max_drawdown": -0.09978,
-          "volatility": 0.02013,
-          "sharpe_xeon": -0.1272,
+          "volatility": 0.02014,
+          "sharpe_xeon": -0.1273,
           "trades": 13
         },
         "walking_band": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.09129,
-          "cagr": 0.00978,
+          "cagr": 0.00979,
           "max_drawdown": -0.08817,
           "volatility": 0.01998,
           "sharpe_xeon": -0.0122,
@@ -845,59 +845,59 @@
       "ticker": "STHE.MI",
       "name": "PIMCO US Short-Term High Yield Corporate Bond UCITS ETF EUR Hedged Dist",
       "category": "pimco_eur_listed",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 67.82,
-      "ratio": 117.18696126888328,
-      "bb_mid": 117.26881525517085,
-      "bb_lower": 116.21531239569322,
-      "bb_upper": 118.32231811464848,
-      "drawdown_relative": -0.010668288117112956,
-      "zscore": -0.5385238504845365,
+      "ratio": 117.18698554315488,
+      "bb_mid": 117.29083049331697,
+      "bb_lower": 116.20802154255445,
+      "bb_upper": 118.3736394440795,
+      "drawdown_relative": -0.010668172039573487,
+      "zscore": -0.5563754399297237,
       "above_sma200": false,
       "signals": {
         "bb": "NEUTRAL",
         "drawdown": "NEUTRAL",
         "zscore": "NEUTRAL",
-        "walking_band": "WATCH"
+        "walking_band": "BUY"
       },
       "backtests": {
         "relative_bollinger": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.04655,
           "cagr": 0.00508,
           "max_drawdown": -0.2257,
-          "volatility": 0.0499,
+          "volatility": 0.04991,
           "sharpe_xeon": -0.0756,
           "trades": 20
         },
         "relative_drawdown": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.24798,
-          "cagr": 0.02499,
+          "cagr": 0.025,
           "max_drawdown": -0.13057,
-          "volatility": 0.03977,
-          "sharpe_xeon": 0.3763,
+          "volatility": 0.03978,
+          "sharpe_xeon": 0.3764,
           "trades": 3
         },
         "relative_zscore": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
-          "total_return": 0.06052,
+          "end": "2026-12-23",
+          "total_return": 0.06051,
           "cagr": 0.00657,
           "max_drawdown": -0.21886,
-          "volatility": 0.05004,
+          "volatility": 0.05005,
           "sharpe_xeon": -0.0464,
           "trades": 16
         },
         "walking_band": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.04808,
           "cagr": 0.00525,
           "max_drawdown": -0.21743,
-          "volatility": 0.05018,
+          "volatility": 0.05019,
           "sharpe_xeon": -0.0717,
           "trades": 44
         }
@@ -1181,14 +1181,14 @@
       "ticker": "DBXG.DE",
       "name": "Xtrackers Eurozone Government Bond UCITS ETF 1C",
       "category": "euro_government_acc",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 236.229996,
       "ratio": 64.05485678065163,
-      "bb_mid": 65.01479545661003,
-      "bb_lower": 63.17443569390401,
-      "bb_upper": 66.85515521931605,
+      "bb_mid": 65.0137356805071,
+      "bb_lower": 63.171060723320736,
+      "bb_upper": 66.85641063769346,
       "drawdown_relative": -0.041933145303345465,
-      "zscore": -0.3544707989625506,
+      "zscore": -0.3079996147927936,
       "above_sma200": false,
       "signals": {
         "bb": "NEUTRAL",
@@ -1199,41 +1199,41 @@
       "backtests": {
         "relative_bollinger": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.27922,
-          "cagr": 0.02782,
+          "cagr": 0.02783,
           "max_drawdown": -0.33805,
-          "volatility": 0.08435,
-          "sharpe_xeon": 0.2432,
+          "volatility": 0.08437,
+          "sharpe_xeon": 0.2433,
           "trades": 26
         },
         "relative_drawdown": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": -0.09574,
           "cagr": -0.01115,
           "max_drawdown": -0.34986,
-          "volatility": 0.12351,
-          "sharpe_xeon": -0.1086,
+          "volatility": 0.12354,
+          "sharpe_xeon": -0.1087,
           "trades": 14
         },
         "relative_zscore": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": -0.08901,
-          "cagr": -0.01033,
+          "cagr": -0.01034,
           "max_drawdown": -0.38168,
-          "volatility": 0.08932,
+          "volatility": 0.08934,
           "sharpe_xeon": -0.1821,
           "trades": 16
         },
         "walking_band": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.12906,
           "cagr": 0.01362,
           "max_drawdown": -0.33327,
-          "volatility": 0.08093,
+          "volatility": 0.08094,
           "sharpe_xeon": 0.081,
           "trades": 24
         }
@@ -1573,14 +1573,14 @@
       "ticker": "XAT1.MI",
       "name": "Invesco USD AT1 CoCo Bond UCITS ETF EUR Hedged Dist",
       "category": "at1_coco",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 15.428,
-      "ratio": 111.55200380777941,
-      "bb_mid": 112.16247872939707,
-      "bb_lower": 111.30077579672911,
-      "bb_upper": 113.02418166206502,
+      "ratio": 111.5519860913456,
+      "bb_mid": 112.17370844471081,
+      "bb_lower": 111.33321235959791,
+      "bb_upper": 113.01420452982372,
       "drawdown_relative": -0.013045191093449593,
-      "zscore": -0.34063741460533575,
+      "zscore": -0.29863975643354956,
       "above_sma200": false,
       "signals": {
         "bb": "NEUTRAL",
@@ -1591,42 +1591,42 @@
       "backtests": {
         "relative_bollinger": {
           "start": "2018-06-22",
-          "end": "2026-12-24",
-          "total_return": 0.14092,
+          "end": "2026-12-23",
+          "total_return": 0.14093,
           "cagr": 0.01562,
           "max_drawdown": -0.28874,
-          "volatility": 0.08313,
-          "sharpe_xeon": 0.0955,
+          "volatility": 0.08315,
+          "sharpe_xeon": 0.0956,
           "trades": 19
         },
         "relative_drawdown": {
           "start": "2018-06-22",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.07782,
           "cagr": 0.00885,
           "max_drawdown": -0.19222,
-          "volatility": 0.08023,
+          "volatility": 0.08025,
           "sharpe_xeon": 0.0132,
           "trades": 3
         },
         "relative_zscore": {
           "start": "2018-06-22",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.24251,
-          "cagr": 0.02585,
+          "cagr": 0.02586,
           "max_drawdown": -0.14374,
-          "volatility": 0.05158,
+          "volatility": 0.05159,
           "sharpe_xeon": 0.3045,
           "trades": 13
         },
         "walking_band": {
           "start": "2018-06-22",
-          "end": "2026-12-24",
-          "total_return": 0.44593,
-          "cagr": 0.0443,
+          "end": "2026-12-23",
+          "total_return": 0.44594,
+          "cagr": 0.04432,
           "max_drawdown": -0.07592,
-          "volatility": 0.04779,
-          "sharpe_xeon": 0.6946,
+          "volatility": 0.0478,
+          "sharpe_xeon": 0.6947,
           "trades": 25
         }
       },
@@ -1909,37 +1909,37 @@
       "ticker": "EUNA.DE",
       "name": "iShares Core Global Aggregate Bond EUR Hedged UCITS ETF",
       "category": "aggregate",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 4.8929,
       "ratio": 89.43655636375027,
-      "bb_mid": 89.55823431661696,
-      "bb_lower": 88.90236720056738,
-      "bb_upper": 90.21410143266654,
+      "bb_mid": 89.55459392215785,
+      "bb_lower": 88.89435413383364,
+      "bb_upper": 90.21483371048205,
       "drawdown_relative": -0.007581538631545981,
-      "zscore": 0.2926154384868207,
+      "zscore": 0.31997640541817923,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
         "drawdown": "NEUTRAL",
         "zscore": "NEUTRAL",
-        "walking_band": "NEUTRAL"
+        "walking_band": "SELL"
       },
       "backtests": {
         "relative_bollinger": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": -0.00888,
           "cagr": -0.00099,
           "max_drawdown": -0.16507,
-          "volatility": 0.02581,
-          "sharpe_xeon": -0.4167,
+          "volatility": 0.02582,
+          "sharpe_xeon": -0.4168,
           "trades": 21
         },
         "relative_drawdown": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.12325,
-          "cagr": 0.01303,
+          "cagr": 0.01304,
           "max_drawdown": -0.05357,
           "volatility": 0.01524,
           "sharpe_xeon": 0.1946,
@@ -1947,17 +1947,17 @@
         },
         "relative_zscore": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.04477,
           "cagr": 0.00489,
           "max_drawdown": -0.13537,
           "volatility": 0.02584,
-          "sharpe_xeon": -0.1905,
+          "sharpe_xeon": -0.1906,
           "trades": 18
         },
         "walking_band": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": -0.01113,
           "cagr": -0.00125,
           "max_drawdown": -0.16685,
@@ -2237,35 +2237,35 @@
       "ticker": "XGSH.MI",
       "name": "Xtrackers II Global Government Bond UCITS ETF 1C EUR Hedged",
       "category": "global_government_hedged_acc",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 207.199997,
       "ratio": 84.32718387277956,
-      "bb_mid": 84.44227919262444,
-      "bb_lower": 83.66000619718238,
-      "bb_upper": 85.2245521880665,
+      "bb_mid": 84.43397399670178,
+      "bb_lower": 83.6397256492884,
+      "bb_upper": 85.22822234411517,
       "drawdown_relative": -0.009771514098688483,
-      "zscore": 0.34343810435031596,
+      "zscore": 0.370942583929076,
       "above_sma200": false,
       "signals": {
         "bb": "NEUTRAL",
         "drawdown": "NEUTRAL",
         "zscore": "NEUTRAL",
-        "walking_band": "NEUTRAL"
+        "walking_band": "SELL"
       },
       "backtests": {
         "relative_bollinger": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": -0.00102,
           "cagr": -0.00011,
           "max_drawdown": -0.12543,
           "volatility": 0.02863,
-          "sharpe_xeon": -0.3424,
+          "sharpe_xeon": -0.3425,
           "trades": 22
         },
         "relative_drawdown": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.13949,
           "cagr": 0.01466,
           "max_drawdown": -0.03059,
@@ -2275,21 +2275,21 @@
         },
         "relative_zscore": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.00987,
           "cagr": 0.0011,
           "max_drawdown": -0.15044,
-          "volatility": 0.02866,
-          "sharpe_xeon": -0.3,
+          "volatility": 0.02867,
+          "sharpe_xeon": -0.3001,
           "trades": 16
         },
         "walking_band": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": -0.00969,
           "cagr": -0.00108,
           "max_drawdown": -0.14113,
-          "volatility": 0.03175,
+          "volatility": 0.03176,
           "sharpe_xeon": -0.3349,
           "trades": 47
         }
@@ -2565,14 +2565,14 @@
       "ticker": "VGEA.DE",
       "name": "Vanguard EUR Eurozone Government Bond UCITS ETF Acc",
       "category": "euro_government_acc",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 23.683001,
       "ratio": 85.99604085161548,
-      "bb_mid": 86.1038492006427,
-      "bb_lower": 85.02188357738167,
-      "bb_upper": 87.18581482390373,
+      "bb_mid": 86.08723066289309,
+      "bb_lower": 84.97838523382,
+      "bb_upper": 87.19607609196618,
       "drawdown_relative": -0.012849120563328875,
-      "zscore": 0.36767541795901565,
+      "zscore": 0.3944259382505664,
       "above_sma200": false,
       "signals": {
         "bb": "NEUTRAL",
@@ -2583,42 +2583,42 @@
       "backtests": {
         "relative_bollinger": {
           "start": "2019-02-19",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.14473,
-          "cagr": 0.01738,
+          "cagr": 0.01739,
           "max_drawdown": -0.13919,
-          "volatility": 0.0342,
+          "volatility": 0.03421,
           "sharpe_xeon": 0.1579,
           "trades": 24
         },
         "relative_drawdown": {
           "start": "2019-02-19",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.1203,
           "cagr": 0.01459,
           "max_drawdown": -0.09376,
-          "volatility": 0.03246,
+          "volatility": 0.03247,
           "sharpe_xeon": 0.0818,
           "trades": 3
         },
         "relative_zscore": {
           "start": "2019-02-19",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.1759,
-          "cagr": 0.02087,
+          "cagr": 0.02088,
           "max_drawdown": -0.11127,
-          "volatility": 0.03624,
+          "volatility": 0.03625,
           "sharpe_xeon": 0.2433,
           "trades": 20
         },
         "walking_band": {
           "start": "2019-02-19",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.16027,
-          "cagr": 0.01913,
+          "cagr": 0.01914,
           "max_drawdown": -0.14829,
           "volatility": 0.03656,
-          "sharpe_xeon": 0.1962,
+          "sharpe_xeon": 0.1963,
           "trades": 36
         }
       },
@@ -2901,14 +2901,14 @@
       "ticker": "IEGA.DE",
       "name": "iShares Core \u20ac Govt Bond UCITS ETF",
       "category": "intermediate_government",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 106.660004,
       "ratio": 88.15814398562918,
-      "bb_mid": 88.17928543442562,
-      "bb_lower": 87.06123499221518,
-      "bb_upper": 89.29733587663607,
+      "bb_mid": 88.15948997912872,
+      "bb_lower": 87.01224620235956,
+      "bb_upper": 89.30673375589788,
       "drawdown_relative": -0.01208003645739908,
-      "zscore": 0.5010869876042449,
+      "zscore": 0.526728782787946,
       "above_sma200": false,
       "signals": {
         "bb": "NEUTRAL",
@@ -2919,9 +2919,9 @@
       "backtests": {
         "relative_bollinger": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.15253,
-          "cagr": 0.01594,
+          "cagr": 0.01595,
           "max_drawdown": -0.13772,
           "volatility": 0.0336,
           "sharpe_xeon": 0.181,
@@ -2929,7 +2929,7 @@
         },
         "relative_drawdown": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.13228,
           "cagr": 0.01394,
           "max_drawdown": -0.08916,
@@ -2939,22 +2939,22 @@
         },
         "relative_zscore": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.1902,
-          "cagr": 0.01959,
+          "cagr": 0.0196,
           "max_drawdown": -0.11542,
-          "volatility": 0.03703,
-          "sharpe_xeon": 0.2622,
+          "volatility": 0.03704,
+          "sharpe_xeon": 0.2623,
           "trades": 23
         },
         "walking_band": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
-          "total_return": 0.16305,
-          "cagr": 0.01697,
+          "end": "2026-12-23",
+          "total_return": 0.16304,
+          "cagr": 0.01698,
           "max_drawdown": -0.15066,
-          "volatility": 0.03558,
-          "sharpe_xeon": 0.2007,
+          "volatility": 0.03559,
+          "sharpe_xeon": 0.2008,
           "trades": 42
         }
       },
@@ -3245,37 +3245,37 @@
       "ticker": "PJSR.MI",
       "name": "PIMCO Euro Short Maturity UCITS ETF Acc",
       "category": "pimco_eur_listed",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 108.480003,
       "ratio": 100.10506680385612,
-      "bb_mid": 100.10083928390469,
-      "bb_lower": 99.95134421269492,
-      "bb_upper": 100.25033435511446,
+      "bb_mid": 100.0970918953818,
+      "bb_lower": 99.94067688113158,
+      "bb_upper": 100.25350690963201,
       "drawdown_relative": -0.0017877692200167772,
-      "zscore": 0.5160806535646613,
+      "zscore": 0.5278376284612756,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
         "drawdown": "SELL",
         "zscore": "NEUTRAL",
-        "walking_band": "NEUTRAL"
+        "walking_band": "SELL"
       },
       "backtests": {
         "relative_bollinger": {
           "start": "2025-09-03",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.03155,
-          "cagr": 0.02407,
+          "cagr": 0.02412,
           "max_drawdown": -0.00177,
-          "volatility": 0.00457,
-          "sharpe_xeon": 0.5619,
+          "volatility": 0.00458,
+          "sharpe_xeon": 0.5627,
           "trades": 4
         },
         "relative_drawdown": {
           "start": "2025-09-03",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.02819,
-          "cagr": 0.02152,
+          "cagr": 0.02156,
           "max_drawdown": -0.00028,
           "volatility": 0.00194,
           "sharpe_xeon": null,
@@ -3283,22 +3283,22 @@
         },
         "relative_zscore": {
           "start": "2025-09-03",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.03083,
-          "cagr": 0.02352,
+          "cagr": 0.02357,
           "max_drawdown": -0.00177,
-          "volatility": 0.00494,
-          "sharpe_xeon": 0.4075,
+          "volatility": 0.00495,
+          "sharpe_xeon": 0.4081,
           "trades": 4
         },
         "walking_band": {
           "start": "2025-09-03",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.02544,
-          "cagr": 0.01942,
+          "cagr": 0.01947,
           "max_drawdown": -0.00232,
-          "volatility": 0.00575,
-          "sharpe_xeon": -0.3556,
+          "volatility": 0.00576,
+          "sharpe_xeon": -0.3561,
           "trades": 15
         }
       },
@@ -3460,14 +3460,14 @@
       "ticker": "GOVB.MI",
       "name": "PIMCO Advantage Global Government Bond UCITS ETF EUR Hedged Acc",
       "category": "pimco_eur_listed",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 24.525,
       "ratio": 99.05019096193935,
-      "bb_mid": 98.8348830535285,
-      "bb_lower": 98.42836134951135,
-      "bb_upper": 99.24140475754565,
-      "drawdown_relative": -0.0036877856837247425,
-      "zscore": 0.5552691809800117,
+      "bb_mid": 98.82363763671063,
+      "bb_lower": 98.41666476247495,
+      "bb_upper": 99.2306105109463,
+      "drawdown_relative": -0.003793832585713308,
+      "zscore": 0.5301364260696422,
       "above_sma200": null,
       "signals": {
         "bb": "NEUTRAL",
@@ -3478,19 +3478,19 @@
       "backtests": {
         "relative_bollinger": {
           "start": "2026-05-21",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.00539,
-          "cagr": 0.00908,
+          "cagr": 0.00912,
           "max_drawdown": -0.0147,
-          "volatility": 0.01955,
-          "sharpe_xeon": -0.6867,
+          "volatility": 0.01961,
+          "sharpe_xeon": -0.6889,
           "trades": 1
         },
         "relative_drawdown": {
           "start": "2026-05-21",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.0139,
-          "cagr": 0.02351,
+          "cagr": 0.02362,
           "max_drawdown": -0.00014,
           "volatility": 0.0015,
           "sharpe_xeon": null,
@@ -3498,22 +3498,22 @@
         },
         "relative_zscore": {
           "start": "2026-05-21",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.00886,
-          "cagr": 0.01496,
+          "cagr": 0.01503,
           "max_drawdown": -0.0147,
-          "volatility": 0.02137,
-          "sharpe_xeon": -0.3662,
+          "volatility": 0.02144,
+          "sharpe_xeon": -0.3674,
           "trades": 1
         },
         "walking_band": {
           "start": "2026-05-21",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.00278,
-          "cagr": 0.00468,
+          "cagr": 0.0047,
           "max_drawdown": -0.0205,
-          "volatility": 0.02412,
-          "sharpe_xeon": -0.7274,
+          "volatility": 0.0242,
+          "sharpe_xeon": -0.7298,
           "trades": 1
         }
       },
@@ -3555,26 +3555,26 @@
       "ticker": "IBGS.DE",
       "name": "iShares \u20ac Govt Bond 1-3yr UCITS ETF",
       "category": "short_government",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 140.514999,
-      "ratio": 95.86988584831899,
-      "bb_mid": 95.8273868250021,
-      "bb_lower": 95.53365007139648,
-      "bb_upper": 96.12112357860771,
+      "ratio": 95.86989654097697,
+      "bb_mid": 95.82196245040394,
+      "bb_lower": 95.523445409176,
+      "bb_upper": 96.12047949163188,
       "drawdown_relative": -0.0025968671609571947,
-      "zscore": 0.7467968170691338,
+      "zscore": 0.7736092646085806,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
         "drawdown": "SELL",
         "zscore": "NEUTRAL",
-        "walking_band": "NEUTRAL"
+        "walking_band": "SELL"
       },
       "backtests": {
         "relative_bollinger": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
-          "total_return": 0.08959,
+          "end": "2026-12-23",
+          "total_return": 0.08958,
           "cagr": 0.00961,
           "max_drawdown": -0.04715,
           "volatility": 0.01158,
@@ -3583,7 +3583,7 @@
         },
         "relative_drawdown": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.0956,
           "cagr": 0.01023,
           "max_drawdown": -0.02476,
@@ -3593,21 +3593,21 @@
         },
         "relative_zscore": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.12269,
           "cagr": 0.01298,
           "max_drawdown": -0.03057,
-          "volatility": 0.01216,
+          "volatility": 0.01217,
           "sharpe_xeon": 0.2393,
           "trades": 22
         },
         "walking_band": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.07961,
           "cagr": 0.00857,
           "max_drawdown": -0.05376,
-          "volatility": 0.0119,
+          "volatility": 0.01191,
           "sharpe_xeon": -0.1376,
           "trades": 121
         }
@@ -3866,59 +3866,59 @@
       "ticker": "IBCI.DE",
       "name": "iShares \u20ac Inflation Linked Govt Bond UCITS ETF",
       "category": "inflation_linked",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 232.789993,
       "ratio": 103.3156607606776,
-      "bb_mid": 103.00818133619865,
-      "bb_lower": 101.68541714591066,
-      "bb_upper": 104.33094552648663,
+      "bb_mid": 102.99437182329049,
+      "bb_lower": 101.67324450367275,
+      "bb_upper": 104.31549914290824,
       "drawdown_relative": -0.008042530485613542,
-      "zscore": 0.7674704726611127,
+      "zscore": 0.7935264541106517,
       "above_sma200": false,
       "signals": {
         "bb": "NEUTRAL",
         "drawdown": "NEUTRAL",
         "zscore": "NEUTRAL",
-        "walking_band": "WATCH"
+        "walking_band": "SELL"
       },
       "backtests": {
         "relative_bollinger": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.20511,
           "cagr": 0.02101,
           "max_drawdown": -0.08102,
-          "volatility": 0.03081,
-          "sharpe_xeon": 0.353,
+          "volatility": 0.03082,
+          "sharpe_xeon": 0.3531,
           "trades": 23
         },
         "relative_drawdown": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.26766,
-          "cagr": 0.02678,
+          "cagr": 0.02679,
           "max_drawdown": -0.06979,
           "volatility": 0.03228,
-          "sharpe_xeon": 0.5118,
+          "sharpe_xeon": 0.5119,
           "trades": 5
         },
         "relative_zscore": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.24296,
-          "cagr": 0.02453,
+          "cagr": 0.02454,
           "max_drawdown": -0.05956,
-          "volatility": 0.03268,
-          "sharpe_xeon": 0.4387,
+          "volatility": 0.03269,
+          "sharpe_xeon": 0.4388,
           "trades": 18
         },
         "walking_band": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.14623,
-          "cagr": 0.01532,
+          "cagr": 0.01533,
           "max_drawdown": -0.09703,
-          "volatility": 0.03396,
+          "volatility": 0.03397,
           "sharpe_xeon": 0.1623,
           "trades": 42
         }
@@ -4218,14 +4218,14 @@
       "ticker": "XBLC.DE",
       "name": "Xtrackers II EUR Corporate Bond UCITS ETF 1C",
       "category": "euro_corporate_short_acc",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 163.0,
       "ratio": 99.9376701424117,
-      "bb_mid": 99.80133478820869,
-      "bb_lower": 99.17463758819811,
-      "bb_upper": 100.42803198821927,
+      "bb_mid": 99.78930698914607,
+      "bb_lower": 99.15492432353257,
+      "bb_upper": 100.42368965475957,
       "drawdown_relative": -0.004755521147819408,
-      "zscore": 0.8523147167935243,
+      "zscore": 0.8798310818302966,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -4236,29 +4236,29 @@
       "backtests": {
         "relative_bollinger": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.06049,
           "cagr": 0.00657,
           "max_drawdown": -0.15118,
-          "volatility": 0.02491,
-          "sharpe_xeon": -0.1328,
+          "volatility": 0.02492,
+          "sharpe_xeon": -0.1329,
           "trades": 23
         },
         "relative_drawdown": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.27438,
-          "cagr": 0.02738,
+          "cagr": 0.02739,
           "max_drawdown": -0.0287,
-          "volatility": 0.0191,
-          "sharpe_xeon": 0.9036,
+          "volatility": 0.01911,
+          "sharpe_xeon": 0.9037,
           "trades": 3
         },
         "relative_zscore": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.13623,
-          "cagr": 0.01433,
+          "cagr": 0.01434,
           "max_drawdown": -0.12866,
           "volatility": 0.02425,
           "sharpe_xeon": 0.1785,
@@ -4266,11 +4266,11 @@
         },
         "walking_band": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.02204,
           "cagr": 0.00243,
           "max_drawdown": -0.15713,
-          "volatility": 0.02657,
+          "volatility": 0.02658,
           "sharpe_xeon": -0.2765,
           "trades": 67
         }
@@ -4554,59 +4554,59 @@
       "ticker": "AYE2.DE",
       "name": "iShares EUR High Yield Corporate Bond ESG UCITS ETF EUR Acc",
       "category": "euro_high_yield_acc",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 5.798,
       "ratio": 100.0091923368783,
-      "bb_mid": 99.62917573212391,
-      "bb_lower": 98.82225513822969,
-      "bb_upper": 100.43609632601813,
+      "bb_mid": 99.61914037665362,
+      "bb_lower": 98.8216799755202,
+      "bb_upper": 100.41660077778704,
       "drawdown_relative": -0.0038118055849835075,
-      "zscore": 0.9145787954849363,
+      "zscore": 0.9082233888193842,
       "above_sma200": false,
       "signals": {
         "bb": "NEUTRAL",
         "drawdown": "SELL",
         "zscore": "NEUTRAL",
-        "walking_band": "WATCH"
+        "walking_band": "NEUTRAL"
       },
       "backtests": {
         "relative_bollinger": {
           "start": "2021-04-01",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.11095,
-          "cagr": 0.01853,
+          "cagr": 0.01854,
           "max_drawdown": -0.08841,
-          "volatility": 0.02981,
+          "volatility": 0.02982,
           "sharpe_xeon": -0.0011,
           "trades": 13
         },
         "relative_drawdown": {
           "start": "2021-04-01",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.04554,
-          "cagr": 0.0078,
+          "cagr": 0.00781,
           "max_drawdown": -0.11863,
-          "volatility": 0.03329,
-          "sharpe_xeon": -0.3112,
+          "volatility": 0.0333,
+          "sharpe_xeon": -0.3114,
           "trades": 1
         },
         "relative_zscore": {
           "start": "2021-04-01",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.08017,
-          "cagr": 0.01355,
+          "cagr": 0.01356,
           "max_drawdown": -0.13909,
-          "volatility": 0.03418,
-          "sharpe_xeon": -0.1384,
+          "volatility": 0.03419,
+          "sharpe_xeon": -0.1385,
           "trades": 10
         },
         "walking_band": {
           "start": "2021-04-01",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.09552,
-          "cagr": 0.01605,
+          "cagr": 0.01606,
           "max_drawdown": -0.1255,
-          "volatility": 0.033,
+          "volatility": 0.03301,
           "sharpe_xeon": -0.071,
           "trades": 30
         }
@@ -4874,14 +4874,14 @@
       "ticker": "IEAC.DE",
       "name": "iShares Core \u20ac Corp Bond UCITS ETF",
       "category": "investment_grade",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 117.68,
       "ratio": 100.3457172864574,
-      "bb_mid": 100.17886945712114,
-      "bb_lower": 99.54097742852278,
-      "bb_upper": 100.8167614857195,
+      "bb_mid": 100.16485830313073,
+      "bb_lower": 99.51745205477883,
+      "bb_upper": 100.81226455148263,
       "drawdown_relative": -0.003805124875948418,
-      "zscore": 0.9187732504806247,
+      "zscore": 0.9490771888143112,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -4892,41 +4892,41 @@
       "backtests": {
         "relative_bollinger": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.06192,
           "cagr": 0.00672,
-          "max_drawdown": -0.15414,
-          "volatility": 0.02499,
+          "max_drawdown": -0.15413,
+          "volatility": 0.025,
           "sharpe_xeon": -0.1269,
           "trades": 25
         },
         "relative_drawdown": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.27653,
-          "cagr": 0.02758,
+          "cagr": 0.02759,
           "max_drawdown": -0.02704,
           "volatility": 0.02001,
-          "sharpe_xeon": 0.8685,
+          "sharpe_xeon": 0.8687,
           "trades": 3
         },
         "relative_zscore": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.15787,
           "cagr": 0.01647,
           "max_drawdown": -0.12972,
-          "volatility": 0.02364,
-          "sharpe_xeon": 0.2705,
+          "volatility": 0.02365,
+          "sharpe_xeon": 0.2706,
           "trades": 21
         },
         "walking_band": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.04603,
           "cagr": 0.00503,
           "max_drawdown": -0.14586,
-          "volatility": 0.02601,
+          "volatility": 0.02602,
           "sharpe_xeon": -0.1852,
           "trades": 59
         }
@@ -5210,25 +5210,25 @@
       "ticker": "COVR.DE",
       "name": "PIMCO Covered Bond UCITS ETF Dist",
       "category": "pimco_eur_listed",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 103.665001,
-      "ratio": 97.16176704322561,
-      "bb_mid": 96.96864479614428,
-      "bb_lower": 96.31755503886107,
-      "bb_upper": 97.61973455342748,
+      "ratio": 97.16175215638712,
+      "bb_mid": 96.95083838430233,
+      "bb_lower": 96.2827278517949,
+      "bb_upper": 97.61894891680976,
       "drawdown_relative": -0.004627528254503743,
-      "zscore": 0.9867746047090806,
+      "zscore": 1.0182828740376344,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
         "drawdown": "SELL",
         "zscore": "NEUTRAL",
-        "walking_band": "NEUTRAL"
+        "walking_band": "SELL"
       },
       "backtests": {
         "relative_bollinger": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.01507,
           "cagr": 0.00167,
           "max_drawdown": -0.14963,
@@ -5238,19 +5238,19 @@
         },
         "relative_drawdown": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.15112,
-          "cagr": 0.0158,
+          "cagr": 0.01581,
           "max_drawdown": -0.03147,
           "volatility": 0.0105,
-          "sharpe_xeon": 0.5689,
+          "sharpe_xeon": 0.5691,
           "trades": 2
         },
         "relative_zscore": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.08791,
-          "cagr": 0.00943,
+          "cagr": 0.00944,
           "max_drawdown": -0.09577,
           "volatility": 0.02113,
           "sharpe_xeon": -0.0264,
@@ -5258,12 +5258,12 @@
         },
         "walking_band": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.04378,
           "cagr": 0.00479,
           "max_drawdown": -0.144,
           "volatility": 0.02245,
-          "sharpe_xeon": -0.2252,
+          "sharpe_xeon": -0.2253,
           "trades": 70
         }
       },
@@ -5538,14 +5538,14 @@
       "ticker": "EAT1.MI",
       "name": "Invesco EUR AT1 CoCo Bond UCITS ETF Dist",
       "category": "at1_coco",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 4.9855,
       "ratio": 99.15274785825477,
-      "bb_mid": 98.77093157277204,
-      "bb_lower": 97.83681427898694,
-      "bb_upper": 99.70504886655715,
+      "bb_mid": 98.74527149523207,
+      "bb_lower": 97.79788760421623,
+      "bb_upper": 99.69265538624792,
       "drawdown_relative": -0.011454617931388467,
-      "zscore": 1.0885494456213767,
+      "zscore": 1.1219971392181103,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -5556,19 +5556,19 @@
       "backtests": {
         "relative_bollinger": {
           "start": "2026-02-09",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.02562,
-          "cagr": 0.02948,
+          "cagr": 0.02957,
           "max_drawdown": -0.00795,
-          "volatility": 0.01397,
-          "sharpe_xeon": 0.4804,
+          "volatility": 0.014,
+          "sharpe_xeon": 0.4815,
           "trades": 1
         },
         "relative_drawdown": {
           "start": "2026-02-09",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.01952,
-          "cagr": 0.02245,
+          "cagr": 0.02253,
           "max_drawdown": -0.00022,
           "volatility": 0.00171,
           "sharpe_xeon": null,
@@ -5576,22 +5576,22 @@
         },
         "relative_zscore": {
           "start": "2026-02-09",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.04365,
-          "cagr": 0.0503,
+          "cagr": 0.05046,
           "max_drawdown": -0.00795,
-          "volatility": 0.01909,
-          "sharpe_xeon": 1.3719,
+          "volatility": 0.01914,
+          "sharpe_xeon": 1.375,
           "trades": 2
         },
         "walking_band": {
           "start": "2026-02-09",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.03202,
-          "cagr": 0.03686,
+          "cagr": 0.03698,
           "max_drawdown": -0.00795,
-          "volatility": 0.01899,
-          "sharpe_xeon": 0.7216,
+          "volatility": 0.01904,
+          "sharpe_xeon": 0.7232,
           "trades": 3
         }
       },
@@ -5657,14 +5657,14 @@
       "ticker": "EATA.MI",
       "name": "Invesco EUR AT1 CoCo Bond UCITS ETF Acc",
       "category": "at1_coco",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 5.186,
       "ratio": 98.87692247041615,
-      "bb_mid": 98.46614445263828,
-      "bb_lower": 97.6449131757889,
-      "bb_upper": 99.28737572948765,
+      "bb_mid": 98.43836244184642,
+      "bb_lower": 97.59915070270942,
+      "bb_upper": 99.27757418098342,
       "drawdown_relative": -0.0016280125996387396,
-      "zscore": 1.194715727493637,
+      "zscore": 1.221468220911812,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -5675,19 +5675,19 @@
       "backtests": {
         "relative_bollinger": {
           "start": "2026-02-09",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.00275,
-          "cagr": 0.00316,
+          "cagr": 0.00317,
           "max_drawdown": -0.03176,
-          "volatility": 0.02455,
-          "sharpe_xeon": -0.7391,
+          "volatility": 0.02461,
+          "sharpe_xeon": -0.7407,
           "trades": 1
         },
         "relative_drawdown": {
           "start": "2026-02-09",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.01952,
-          "cagr": 0.02245,
+          "cagr": 0.02253,
           "max_drawdown": -0.00022,
           "volatility": 0.00171,
           "sharpe_xeon": null,
@@ -5695,22 +5695,22 @@
         },
         "relative_zscore": {
           "start": "2026-02-09",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.01506,
-          "cagr": 0.01731,
+          "cagr": 0.01737,
           "max_drawdown": -0.02443,
-          "volatility": 0.02237,
-          "sharpe_xeon": -0.2073,
+          "volatility": 0.02242,
+          "sharpe_xeon": -0.2077,
           "trades": 1
         },
         "walking_band": {
           "start": "2026-02-09",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": -0.00165,
           "cagr": -0.0019,
           "max_drawdown": -0.03565,
-          "volatility": 0.02515,
-          "sharpe_xeon": -0.9167,
+          "volatility": 0.0252,
+          "sharpe_xeon": -0.9188,
           "trades": 1
         }
       },
@@ -5752,59 +5752,59 @@
       "ticker": "IHYG.DE",
       "name": "iShares \u20ac High Yield Corp Bond UCITS ETF",
       "category": "high_yield",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 88.0,
       "ratio": 119.51379835987632,
-      "bb_mid": 119.00951262022184,
-      "bb_lower": 118.15023058460703,
-      "bb_upper": 119.86879465583665,
+      "bb_mid": 118.99154826356319,
+      "bb_lower": 118.1455761173453,
+      "bb_upper": 119.83752040978108,
       "drawdown_relative": -0.0034472869352659696,
-      "zscore": 1.222010654873981,
+      "zscore": 1.2613583399055344,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
         "drawdown": "SELL",
         "zscore": "NEUTRAL",
-        "walking_band": "WATCH"
+        "walking_band": "NEUTRAL"
       },
       "backtests": {
         "relative_bollinger": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.03111,
           "cagr": 0.00342,
           "max_drawdown": -0.25139,
-          "volatility": 0.05482,
-          "sharpe_xeon": -0.0935,
+          "volatility": 0.05483,
+          "sharpe_xeon": -0.0936,
           "trades": 20
         },
         "relative_drawdown": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.31489,
-          "cagr": 0.03097,
+          "cagr": 0.03098,
           "max_drawdown": -0.10791,
-          "volatility": 0.03743,
-          "sharpe_xeon": 0.5581,
+          "volatility": 0.03744,
+          "sharpe_xeon": 0.5582,
           "trades": 3
         },
         "relative_zscore": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": -0.0245,
           "cagr": -0.00276,
           "max_drawdown": -0.24521,
-          "volatility": 0.05655,
-          "sharpe_xeon": -0.1963,
+          "volatility": 0.05657,
+          "sharpe_xeon": -0.1964,
           "trades": 15
         },
         "walking_band": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
-          "total_return": 0.03076,
+          "end": "2026-12-23",
+          "total_return": 0.03077,
           "cagr": 0.00338,
           "max_drawdown": -0.24188,
-          "volatility": 0.05464,
+          "volatility": 0.05465,
           "sharpe_xeon": -0.0947,
           "trades": 46
         }
@@ -6088,14 +6088,14 @@
       "ticker": "LDCE.MI",
       "name": "PIMCO Advantage Euro Low Duration Corporate Bond UCITS ETF Dist",
       "category": "pimco_eur_listed",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 98.839996,
-      "ratio": 102.16312682149551,
-      "bb_mid": 101.9142382218722,
-      "bb_lower": 101.35776421853694,
-      "bb_upper": 102.47071222520745,
-      "drawdown_relative": -0.0034003046901726064,
-      "zscore": 1.2402083518814668,
+      "ratio": 102.16314408383278,
+      "bb_mid": 101.90102462406782,
+      "bb_lower": 101.34366239122484,
+      "bb_upper": 102.45838685691079,
+      "drawdown_relative": -0.0034003046901728284,
+      "zscore": 1.2837585471290203,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -6106,42 +6106,42 @@
       "backtests": {
         "relative_bollinger": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.07916,
-          "cagr": 0.00852,
+          "cagr": 0.00853,
           "max_drawdown": -0.08893,
           "volatility": 0.01563,
-          "sharpe_xeon": -0.101,
+          "sharpe_xeon": -0.1011,
           "trades": 19
         },
         "relative_drawdown": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.12165,
-          "cagr": 0.01287,
+          "cagr": 0.01288,
           "max_drawdown": -0.01335,
           "volatility": 0.00477,
-          "sharpe_xeon": 0.7051,
+          "sharpe_xeon": 0.7053,
           "trades": 1
         },
         "relative_zscore": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.09818,
           "cagr": 0.01049,
           "max_drawdown": -0.08696,
-          "volatility": 0.01442,
+          "volatility": 0.01443,
           "sharpe_xeon": 0.0252,
           "trades": 15
         },
         "walking_band": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.07084,
           "cagr": 0.00766,
           "max_drawdown": -0.08546,
           "volatility": 0.01711,
-          "sharpe_xeon": -0.1409,
+          "sharpe_xeon": -0.141,
           "trades": 84
         }
       },
@@ -6408,35 +6408,35 @@
       "ticker": "PJS1.MI",
       "name": "PIMCO Euro Short Maturity UCITS ETF Dist",
       "category": "pimco_eur_listed",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 97.160004,
-      "ratio": 99.16771186696832,
-      "bb_mid": 99.10298656740919,
-      "bb_lower": 98.97238656321977,
-      "bb_upper": 99.23358657159861,
-      "drawdown_relative": -0.000457642451077267,
-      "zscore": 1.2707198828501118,
+      "ratio": 99.16768649621177,
+      "bb_mid": 99.09689888043025,
+      "bb_lower": 98.95648037056792,
+      "bb_upper": 99.23731739029257,
+      "drawdown_relative": -0.000457642451077378,
+      "zscore": 1.3024996975583931,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
         "drawdown": "SELL",
         "zscore": "NEUTRAL",
-        "walking_band": "NEUTRAL"
+        "walking_band": "SELL"
       },
       "backtests": {
         "relative_bollinger": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.06969,
           "cagr": 0.00754,
           "max_drawdown": -0.05314,
           "volatility": 0.00832,
-          "sharpe_xeon": -0.3089,
+          "sharpe_xeon": -0.309,
           "trades": 23
         },
         "relative_drawdown": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.0956,
           "cagr": 0.01023,
           "max_drawdown": -0.02476,
@@ -6446,22 +6446,22 @@
         },
         "relative_zscore": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.07412,
           "cagr": 0.008,
           "max_drawdown": -0.05141,
           "volatility": 0.0083,
-          "sharpe_xeon": -0.2547,
+          "sharpe_xeon": -0.2548,
           "trades": 18
         },
         "walking_band": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
-          "total_return": 0.06778,
-          "cagr": 0.00733,
+          "end": "2026-12-23",
+          "total_return": 0.06777,
+          "cagr": 0.00734,
           "max_drawdown": -0.05504,
           "volatility": 0.00785,
-          "sharpe_xeon": -0.3833,
+          "sharpe_xeon": -0.3834,
           "trades": 113
         }
       },
@@ -6719,14 +6719,14 @@
       "ticker": "AT1D.MI",
       "name": "Invesco USD AT1 CoCo Bond UCITS ETF Dist",
       "category": "at1_coco",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 17.346001,
-      "ratio": 126.43973162814639,
-      "bb_mid": 123.81259396283102,
-      "bb_lower": 118.49128887657956,
-      "bb_upper": 129.13389904908246,
-      "drawdown_relative": -0.06341562579636117,
-      "zscore": 1.3416060700610717,
+      "ratio": 126.43978229734738,
+      "bb_mid": 123.66699525921392,
+      "bb_lower": 118.32182330933301,
+      "bb_upper": 129.01216720909483,
+      "drawdown_relative": -0.06341562579636106,
+      "zscore": 1.3884808800900281,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -6737,42 +6737,42 @@
       "backtests": {
         "relative_bollinger": {
           "start": "2018-09-25",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.36962,
-          "cagr": 0.03888,
+          "cagr": 0.03889,
           "max_drawdown": -0.21394,
-          "volatility": 0.07831,
+          "volatility": 0.07832,
           "sharpe_xeon": 0.3739,
           "trades": 15
         },
         "relative_drawdown": {
           "start": "2018-09-25",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.10938,
           "cagr": 0.01267,
           "max_drawdown": -0.25477,
-          "volatility": 0.08416,
+          "volatility": 0.08418,
           "sharpe_xeon": 0.0549,
           "trades": 5
         },
         "relative_zscore": {
           "start": "2018-09-25",
-          "end": "2026-12-24",
-          "total_return": 0.24666,
+          "end": "2026-12-23",
+          "total_return": 0.24665,
           "cagr": 0.0271,
           "max_drawdown": -0.21513,
-          "volatility": 0.07778,
-          "sharpe_xeon": 0.2315,
+          "volatility": 0.07779,
+          "sharpe_xeon": 0.2316,
           "trades": 11
         },
         "walking_band": {
           "start": "2018-09-25",
-          "end": "2026-12-24",
-          "total_return": 0.30624,
-          "cagr": 0.03293,
+          "end": "2026-12-23",
+          "total_return": 0.30623,
+          "cagr": 0.03294,
           "max_drawdown": -0.21394,
-          "volatility": 0.07897,
-          "sharpe_xeon": 0.2998,
+          "volatility": 0.07899,
+          "sharpe_xeon": 0.2999,
           "trades": 16
         }
       },
@@ -7071,14 +7071,14 @@
       "ticker": "AT1.MI",
       "name": "Invesco USD AT1 CoCo Bond UCITS ETF Acc",
       "category": "at1_coco",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 28.25,
       "ratio": 128.63423821700576,
-      "bb_mid": 125.86802799657303,
-      "bb_lower": 120.45712401676649,
-      "bb_upper": 131.2789319763796,
+      "bb_mid": 125.7199125250017,
+      "bb_lower": 120.29532040497568,
+      "bb_upper": 131.14450464502772,
       "drawdown_relative": -0.062386934975314,
-      "zscore": 1.3721942711010564,
+      "zscore": 1.4195720616402996,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -7089,42 +7089,42 @@
       "backtests": {
         "relative_bollinger": {
           "start": "2018-06-19",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.58494,
-          "cagr": 0.05558,
+          "cagr": 0.0556,
           "max_drawdown": -0.08633,
-          "volatility": 0.05017,
-          "sharpe_xeon": 0.8711,
+          "volatility": 0.05018,
+          "sharpe_xeon": 0.8713,
           "trades": 14
         },
         "relative_drawdown": {
           "start": "2018-06-19",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.14874,
           "cagr": 0.01642,
           "max_drawdown": -0.27102,
-          "volatility": 0.08252,
+          "volatility": 0.08254,
           "sharpe_xeon": 0.1045,
           "trades": 7
         },
         "relative_zscore": {
           "start": "2018-06-19",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.3974,
-          "cagr": 0.04008,
+          "cagr": 0.04009,
           "max_drawdown": -0.08633,
-          "volatility": 0.04782,
-          "sharpe_xeon": 0.6073,
+          "volatility": 0.04783,
+          "sharpe_xeon": 0.6074,
           "trades": 10
         },
         "walking_band": {
           "start": "2018-06-19",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.59693,
-          "cagr": 0.05651,
+          "cagr": 0.05653,
           "max_drawdown": -0.08633,
-          "volatility": 0.05142,
-          "sharpe_xeon": 0.8679,
+          "volatility": 0.05144,
+          "sharpe_xeon": 0.8681,
           "trades": 18
         }
       },
@@ -7439,14 +7439,14 @@
       "ticker": "EUHA.DE",
       "name": "PIMCO Advantage Euro Short-Term High Yield Corporate Bond UCITS ETF Acc",
       "category": "pimco_eur_listed",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 12.3885,
       "ratio": 113.20679676152503,
-      "bb_mid": 112.68909102180177,
-      "bb_lower": 111.90476339113619,
-      "bb_upper": 113.47341865246736,
+      "bb_mid": 112.67327443787538,
+      "bb_lower": 111.90645648321785,
+      "bb_upper": 113.4400923925329,
       "drawdown_relative": -0.0003724974651652113,
-      "zscore": 1.3797109925578228,
+      "zscore": 1.4250674165939161,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -7457,41 +7457,41 @@
       "backtests": {
         "relative_bollinger": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": -0.0022,
           "cagr": -0.00025,
           "max_drawdown": -0.24007,
-          "volatility": 0.06374,
-          "sharpe_xeon": -0.1288,
+          "volatility": 0.06376,
+          "sharpe_xeon": -0.1289,
           "trades": 21
         },
         "relative_drawdown": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.30759,
-          "cagr": 0.03033,
+          "cagr": 0.03034,
           "max_drawdown": -0.06204,
-          "volatility": 0.03675,
-          "sharpe_xeon": 0.5554,
+          "volatility": 0.03676,
+          "sharpe_xeon": 0.5555,
           "trades": 2
         },
         "relative_zscore": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.00456,
           "cagr": 0.00051,
           "max_drawdown": -0.23134,
-          "volatility": 0.06443,
+          "volatility": 0.06444,
           "sharpe_xeon": -0.1154,
           "trades": 15
         },
         "walking_band": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": -0.0251,
           "cagr": -0.00283,
           "max_drawdown": -0.23828,
-          "volatility": 0.06397,
+          "volatility": 0.06398,
           "sharpe_xeon": -0.1681,
           "trades": 42
         }
@@ -7767,14 +7767,14 @@
       "ticker": "IBTM.DE",
       "name": "iShares USD Treasury Bond 7-10yr UCITS ETF",
       "category": "intermediate_government",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 154.089996,
-      "ratio": 100.88282584111667,
-      "bb_mid": 98.87106989133255,
-      "bb_lower": 95.47694444045575,
-      "bb_upper": 102.26519534220935,
-      "drawdown_relative": -0.011182631905530038,
-      "zscore": 1.3949336184779677,
+      "ratio": 100.8828366381383,
+      "bb_mid": 98.75782494934252,
+      "bb_lower": 95.33687430383323,
+      "bb_upper": 102.17877559485181,
+      "drawdown_relative": -0.011182631905529816,
+      "zscore": 1.4397038263029291,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -7785,41 +7785,41 @@
       "backtests": {
         "relative_bollinger": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
-          "total_return": 0.04214,
-          "cagr": 0.00461,
-          "max_drawdown": -0.14925,
-          "volatility": 0.04044,
-          "sharpe_xeon": -0.1159,
+          "end": "2026-12-23",
+          "total_return": 0.03789,
+          "cagr": 0.00415,
+          "max_drawdown": -0.15273,
+          "volatility": 0.04043,
+          "sharpe_xeon": -0.1271,
           "trades": 25
         },
         "relative_drawdown": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.09278,
-          "cagr": 0.00993,
+          "cagr": 0.00994,
           "max_drawdown": -0.13997,
-          "volatility": 0.04878,
-          "sharpe_xeon": 0.0183,
+          "volatility": 0.0488,
+          "sharpe_xeon": 0.0184,
           "trades": 7
         },
         "relative_zscore": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.02766,
           "cagr": 0.00305,
           "max_drawdown": -0.1242,
-          "volatility": 0.04516,
+          "volatility": 0.04517,
           "sharpe_xeon": -0.133,
           "trades": 16
         },
         "walking_band": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.05321,
           "cagr": 0.00579,
           "max_drawdown": -0.1244,
-          "volatility": 0.04185,
+          "volatility": 0.04186,
           "sharpe_xeon": -0.0828,
           "trades": 29
         }
@@ -8143,14 +8143,14 @@
       "ticker": "IS3M.DE",
       "name": "iShares \u20ac Ultrashort Bond UCITS ETF",
       "category": "short_government",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 100.855003,
       "ratio": 102.809351936576,
-      "bb_mid": 102.70654714645389,
-      "bb_lower": 102.56366521447185,
-      "bb_upper": 102.84942907843592,
+      "bb_mid": 102.70103040118848,
+      "bb_lower": 102.55739460380201,
+      "bb_upper": 102.84466619857494,
       "drawdown_relative": -0.000617018241684586,
-      "zscore": 1.4104895609126944,
+      "zscore": 1.4653285400089053,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -8161,7 +8161,7 @@
       "backtests": {
         "relative_bollinger": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.09551,
           "cagr": 0.01022,
           "max_drawdown": -0.04281,
@@ -8171,7 +8171,7 @@
         },
         "relative_drawdown": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.0956,
           "cagr": 0.01023,
           "max_drawdown": -0.02476,
@@ -8181,9 +8181,9 @@
         },
         "relative_zscore": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.0983,
-          "cagr": 0.0105,
+          "cagr": 0.01051,
           "max_drawdown": -0.04251,
           "volatility": 0.01014,
           "sharpe_xeon": 0.0318,
@@ -8191,9 +8191,9 @@
         },
         "walking_band": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.09257,
-          "cagr": 0.00991,
+          "cagr": 0.00992,
           "max_drawdown": -0.02273,
           "volatility": 0.00596,
           "sharpe_xeon": -0.0633,
@@ -8454,14 +8454,14 @@
       "ticker": "ECR3.DE",
       "name": "Amundi EUR Corporate Bond 0-3Y ESG UCITS ETF Acc",
       "category": "euro_corporate_short_acc",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 54.813999,
       "ratio": 99.06878277034053,
-      "bb_mid": 98.97235508404495,
-      "bb_lower": 98.81721069468684,
-      "bb_upper": 99.12749947340306,
+      "bb_mid": 98.96570567739403,
+      "bb_lower": 98.80482342774411,
+      "bb_upper": 99.12658792704394,
       "drawdown_relative": -0.0007503500342170843,
-      "zscore": 1.4141261597644872,
+      "zscore": 1.4657618632580418,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -8472,7 +8472,7 @@
       "backtests": {
         "relative_bollinger": {
           "start": "2019-12-27",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.09729,
           "cagr": 0.01337,
           "max_drawdown": -0.05162,
@@ -8482,9 +8482,9 @@
         },
         "relative_drawdown": {
           "start": "2019-12-27",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.10628,
-          "cagr": 0.01455,
+          "cagr": 0.01456,
           "max_drawdown": -0.01743,
           "volatility": 0.00459,
           "sharpe_xeon": null,
@@ -8492,22 +8492,22 @@
         },
         "relative_zscore": {
           "start": "2019-12-27",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.11966,
           "cagr": 0.0163,
           "max_drawdown": -0.04365,
           "volatility": 0.00979,
-          "sharpe_xeon": 0.1894,
+          "sharpe_xeon": 0.1895,
           "trades": 14
         },
         "walking_band": {
           "start": "2019-12-27",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.09606,
-          "cagr": 0.0132,
+          "cagr": 0.01321,
           "max_drawdown": -0.05341,
           "volatility": 0.0103,
-          "sharpe_xeon": -0.133,
+          "sharpe_xeon": -0.1331,
           "trades": 89
         }
       },
@@ -8765,60 +8765,60 @@
       "ticker": "EUHI.MI",
       "name": "PIMCO Advantage Euro Short-Term High Yield Corporate Bond UCITS ETF Dist",
       "category": "pimco_eur_listed",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 9.076,
-      "ratio": 113.07909457135044,
-      "bb_mid": 112.51977547976158,
-      "bb_lower": 111.76807558902254,
-      "bb_upper": 113.27147537050061,
-      "drawdown_relative": -0.0011493058898597308,
-      "zscore": 1.4791187972657172,
+      "ratio": 113.07904829148603,
+      "bb_mid": 112.4928625100121,
+      "bb_lower": 111.74636915220411,
+      "bb_upper": 113.2393558678201,
+      "drawdown_relative": -0.0011493058898596198,
+      "zscore": 1.5369202707156937,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
         "drawdown": "SELL",
         "zscore": "NEUTRAL",
-        "walking_band": "WATCH"
+        "walking_band": "NEUTRAL"
       },
       "backtests": {
         "relative_bollinger": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.03208,
-          "cagr": 0.00352,
-          "max_drawdown": -0.22926,
-          "volatility": 0.0501,
+          "cagr": 0.00353,
+          "max_drawdown": -0.22927,
+          "volatility": 0.05011,
           "sharpe_xeon": -0.1057,
           "trades": 23
         },
         "relative_drawdown": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.30736,
-          "cagr": 0.03031,
+          "cagr": 0.03032,
           "max_drawdown": -0.06029,
-          "volatility": 0.03372,
-          "sharpe_xeon": 0.5983,
+          "volatility": 0.03373,
+          "sharpe_xeon": 0.5985,
           "trades": 2
         },
         "relative_zscore": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.14662,
-          "cagr": 0.01536,
-          "max_drawdown": -0.1276,
+          "cagr": 0.01537,
+          "max_drawdown": -0.12761,
           "volatility": 0.03384,
           "sharpe_xeon": 0.165,
           "trades": 14
         },
         "walking_band": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": -0.00391,
           "cagr": -0.00044,
           "max_drawdown": -0.23568,
-          "volatility": 0.05012,
-          "sharpe_xeon": -0.1832,
+          "volatility": 0.05013,
+          "sharpe_xeon": -0.1833,
           "trades": 40
         }
       },
@@ -9093,14 +9093,14 @@
       "ticker": "LQDE.DE",
       "name": "iShares USD Corp Bond UCITS ETF",
       "category": "investment_grade",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 89.599998,
-      "ratio": 113.64782515340018,
-      "bb_mid": 111.29469034502272,
-      "bb_lower": 107.88757980746472,
-      "bb_upper": 114.70180088258071,
+      "ratio": 113.64787385337871,
+      "bb_mid": 111.17870961654401,
+      "bb_lower": 107.7842765394017,
+      "bb_upper": 114.57314269368632,
       "drawdown_relative": -0.003635471100507659,
-      "zscore": 1.5567667713933864,
+      "zscore": 1.6005405299381934,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -9111,42 +9111,42 @@
       "backtests": {
         "relative_bollinger": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.27231,
-          "cagr": 0.0272,
+          "cagr": 0.02721,
           "max_drawdown": -0.0885,
-          "volatility": 0.04909,
+          "volatility": 0.0491,
           "sharpe_xeon": 0.3591,
           "trades": 23
         },
         "relative_drawdown": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.1054,
           "cagr": 0.01123,
           "max_drawdown": -0.12365,
-          "volatility": 0.06119,
+          "volatility": 0.0612,
           "sharpe_xeon": 0.0462,
           "trades": 6
         },
         "relative_zscore": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.30688,
-          "cagr": 0.03027,
+          "cagr": 0.03028,
           "max_drawdown": -0.0885,
-          "volatility": 0.04931,
-          "sharpe_xeon": 0.4159,
+          "volatility": 0.04932,
+          "sharpe_xeon": 0.416,
           "trades": 21
         },
         "walking_band": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.31844,
-          "cagr": 0.03128,
+          "cagr": 0.03129,
           "max_drawdown": -0.0885,
-          "volatility": 0.05228,
-          "sharpe_xeon": 0.4148,
+          "volatility": 0.05229,
+          "sharpe_xeon": 0.4149,
           "trades": 33
         }
       },
@@ -9461,14 +9461,14 @@
       "ticker": "ITPS.DE",
       "name": "iShares US TIPS UCITS ETF",
       "category": "inflation_linked",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 236.839996,
       "ratio": 114.95389790943698,
-      "bb_mid": 112.82787669818791,
-      "bb_lower": 109.76624070529066,
-      "bb_upper": 115.88951269108516,
+      "bb_mid": 112.73841143357954,
+      "bb_lower": 109.7228512033642,
+      "bb_upper": 115.75397166379489,
       "drawdown_relative": -0.0054061934708317105,
-      "zscore": 1.573246233463253,
+      "zscore": 1.6257955014276713,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -9479,42 +9479,42 @@
       "backtests": {
         "relative_bollinger": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.23101,
-          "cagr": 0.02343,
+          "cagr": 0.02344,
           "max_drawdown": -0.10747,
-          "volatility": 0.03913,
+          "volatility": 0.03914,
           "sharpe_xeon": 0.3459,
           "trades": 21
         },
         "relative_drawdown": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.18788,
           "cagr": 0.01937,
           "max_drawdown": -0.08272,
-          "volatility": 0.03517,
+          "volatility": 0.03518,
           "sharpe_xeon": 0.269,
           "trades": 6
         },
         "relative_zscore": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.17364,
-          "cagr": 0.018,
+          "cagr": 0.01801,
           "max_drawdown": -0.0877,
-          "volatility": 0.04073,
+          "volatility": 0.04074,
           "sharpe_xeon": 0.2017,
           "trades": 14
         },
         "walking_band": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.3001,
-          "cagr": 0.02967,
+          "cagr": 0.02968,
           "max_drawdown": -0.08076,
           "volatility": 0.03905,
-          "sharpe_xeon": 0.4998,
+          "sharpe_xeon": 0.4999,
           "trades": 28
         }
       },
@@ -9829,14 +9829,14 @@
       "ticker": "IS01.DE",
       "name": "iShares USD Corporate Bond UCITS ETF Acc",
       "category": "us_corporate_acc",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 5.759,
       "ratio": 112.97418404237982,
-      "bb_mid": 110.46901103924361,
-      "bb_lower": 106.85092458640769,
-      "bb_upper": 114.08709749207954,
+      "bb_mid": 110.38247652627311,
+      "bb_lower": 106.8455392655418,
+      "bb_upper": 113.91941378700442,
       "drawdown_relative": -0.00560902041583311,
-      "zscore": 1.5892635022309698,
+      "zscore": 1.628510428443707,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -9847,41 +9847,41 @@
       "backtests": {
         "relative_bollinger": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.44211,
-          "cagr": 0.04164,
+          "cagr": 0.04165,
           "max_drawdown": -0.08887,
-          "volatility": 0.06432,
-          "sharpe_xeon": 0.5021,
+          "volatility": 0.06433,
+          "sharpe_xeon": 0.5022,
           "trades": 25
         },
         "relative_drawdown": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.56326,
-          "cagr": 0.05104,
+          "cagr": 0.05106,
           "max_drawdown": -0.10833,
-          "volatility": 0.12641,
+          "volatility": 0.12644,
           "sharpe_xeon": 0.3716,
           "trades": 14
         },
         "relative_zscore": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.88993,
-          "cagr": 0.0735,
+          "cagr": 0.07352,
           "max_drawdown": -0.08887,
-          "volatility": 0.07654,
-          "sharpe_xeon": 0.8209,
+          "volatility": 0.07656,
+          "sharpe_xeon": 0.8211,
           "trades": 21
         },
         "walking_band": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.21605,
-          "cagr": 0.02203,
+          "cagr": 0.02204,
           "max_drawdown": -0.08887,
-          "volatility": 0.06413,
+          "volatility": 0.06414,
           "sharpe_xeon": 0.2111,
           "trades": 25
         }
@@ -10218,353 +10218,17 @@
       }
     },
     {
-      "ticker": "XHYA.DE",
-      "name": "Xtrackers EUR High Yield Corporate Bond UCITS ETF 1C",
-      "category": "euro_high_yield_acc",
-      "date": "2026-12-24",
-      "price": 24.264999,
-      "ratio": 120.17998956780458,
-      "bb_mid": 119.42429710237172,
-      "bb_lower": 118.37921279995587,
-      "bb_upper": 120.46938140478758,
-      "drawdown_relative": -0.003918853557062341,
-      "zscore": 1.591073106601697,
-      "above_sma200": true,
-      "signals": {
-        "bb": "NEUTRAL",
-        "drawdown": "SELL",
-        "zscore": "NEUTRAL",
-        "walking_band": "WATCH"
-      },
-      "backtests": {
-        "relative_bollinger": {
-          "start": "2018-01-02",
-          "end": "2026-12-24",
-          "total_return": 0.00159,
-          "cagr": 0.00018,
-          "max_drawdown": -0.24256,
-          "volatility": 0.05174,
-          "sharpe_xeon": -0.1647,
-          "trades": 18
-        },
-        "relative_drawdown": {
-          "start": "2018-01-02",
-          "end": "2026-12-24",
-          "total_return": 0.29567,
-          "cagr": 0.02928,
-          "max_drawdown": -0.10792,
-          "volatility": 0.0386,
-          "sharpe_xeon": 0.5007,
-          "trades": 3
-        },
-        "relative_zscore": {
-          "start": "2018-01-02",
-          "end": "2026-12-24",
-          "total_return": -0.03583,
-          "cagr": -0.00406,
-          "max_drawdown": -0.2411,
-          "volatility": 0.05399,
-          "sharpe_xeon": -0.2331,
-          "trades": 16
-        },
-        "walking_band": {
-          "start": "2018-01-02",
-          "end": "2026-12-24",
-          "total_return": 0.02452,
-          "cagr": 0.0027,
-          "max_drawdown": -0.23234,
-          "volatility": 0.05354,
-          "sharpe_xeon": -0.1108,
-          "trades": 37
-        }
-      },
-      "recent_trades": {
-        "relative_bollinger": [
-          {
-            "date": "2022-05-03 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2022-07-19 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2023-03-20 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2023-03-29 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2023-10-06 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2023-11-01 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2024-04-03 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2024-05-07 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2024-06-18 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2024-06-24 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2025-01-14 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2025-01-17 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2025-04-10 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2025-04-23 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2025-10-14 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2025-10-21 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2026-03-04 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-04-08 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2026-09-17 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-11-04 00:00:00",
-            "signal": "SELL"
-          }
-        ],
-        "relative_drawdown": [
-          {
-            "date": "2020-03-20 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2020-06-03 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2022-03-17 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2022-08-01 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2022-10-03 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2022-11-11 00:00:00",
-            "signal": "SELL"
-          }
-        ],
-        "relative_zscore": [
-          {
-            "date": "2021-11-29 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2021-12-07 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2022-02-01 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2022-07-21 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2023-03-16 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2023-03-29 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2023-10-10 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2023-11-01 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2024-04-22 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2024-05-15 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2025-04-14 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2025-04-23 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2025-10-14 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2025-10-21 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2025-10-27 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2025-11-03 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2026-03-04 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-04-15 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2026-09-17 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-11-10 00:00:00",
-            "signal": "SELL"
-          }
-        ],
-        "walking_band": [
-          {
-            "date": "2025-09-24 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2025-09-25 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2025-10-14 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2025-10-21 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2025-11-12 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2025-11-25 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2025-11-26 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2025-12-08 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2026-03-17 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-04-08 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2026-07-30 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-08-06 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2026-08-19 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-08-20 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2026-08-21 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-08-25 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2026-09-17 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-11-04 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2026-11-26 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-11-27 00:00:00",
-            "signal": "SELL"
-          }
-        ]
-      }
-    },
-    {
       "ticker": "VUCE.DE",
       "name": "Vanguard USD Corporate Bond UCITS ETF Acc",
       "category": "us_corporate_acc",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 56.771999,
       "ratio": 108.71521009169842,
-      "bb_mid": 106.44005220885865,
-      "bb_lower": 103.19146397418663,
-      "bb_upper": 109.68864044353066,
+      "bb_mid": 106.32869571636957,
+      "bb_lower": 103.09472452255046,
+      "bb_upper": 109.56266691018867,
       "drawdown_relative": -0.0036649873556469093,
-      "zscore": 1.6004632591969146,
+      "zscore": 1.6540514419997443,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -10575,42 +10239,42 @@
       "backtests": {
         "relative_bollinger": {
           "start": "2019-06-18",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.19779,
-          "cagr": 0.0243,
+          "cagr": 0.02431,
           "max_drawdown": -0.08024,
-          "volatility": 0.05265,
-          "sharpe_xeon": 0.2291,
+          "volatility": 0.05267,
+          "sharpe_xeon": 0.2292,
           "trades": 21
         },
         "relative_drawdown": {
           "start": "2019-06-18",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.19983,
-          "cagr": 0.02453,
+          "cagr": 0.02454,
           "max_drawdown": -0.0685,
-          "volatility": 0.04137,
-          "sharpe_xeon": 0.2856,
+          "volatility": 0.04138,
+          "sharpe_xeon": 0.2857,
           "trades": 4
         },
         "relative_zscore": {
           "start": "2019-06-18",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.25744,
-          "cagr": 0.03094,
+          "cagr": 0.03095,
           "max_drawdown": -0.08024,
-          "volatility": 0.04522,
-          "sharpe_xeon": 0.4002,
+          "volatility": 0.04523,
+          "sharpe_xeon": 0.4003,
           "trades": 19
         },
         "walking_band": {
           "start": "2019-06-18",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.16088,
-          "cagr": 0.02004,
+          "cagr": 0.02005,
           "max_drawdown": -0.08024,
-          "volatility": 0.0473,
-          "sharpe_xeon": 0.164,
+          "volatility": 0.04731,
+          "sharpe_xeon": 0.1641,
           "trades": 31
         }
       },
@@ -10898,17 +10562,353 @@
       }
     },
     {
+      "ticker": "XHYA.DE",
+      "name": "Xtrackers EUR High Yield Corporate Bond UCITS ETF 1C",
+      "category": "euro_high_yield_acc",
+      "date": "2026-12-23",
+      "price": 24.264999,
+      "ratio": 120.17998956780458,
+      "bb_mid": 119.39446270278636,
+      "bb_lower": 118.36995012096989,
+      "bb_upper": 120.41897528460282,
+      "drawdown_relative": -0.003918853557062341,
+      "zscore": 1.6581359994354097,
+      "above_sma200": true,
+      "signals": {
+        "bb": "NEUTRAL",
+        "drawdown": "SELL",
+        "zscore": "NEUTRAL",
+        "walking_band": "NEUTRAL"
+      },
+      "backtests": {
+        "relative_bollinger": {
+          "start": "2018-01-02",
+          "end": "2026-12-23",
+          "total_return": 0.00159,
+          "cagr": 0.00018,
+          "max_drawdown": -0.24256,
+          "volatility": 0.05175,
+          "sharpe_xeon": -0.1647,
+          "trades": 18
+        },
+        "relative_drawdown": {
+          "start": "2018-01-02",
+          "end": "2026-12-23",
+          "total_return": 0.29567,
+          "cagr": 0.02929,
+          "max_drawdown": -0.10792,
+          "volatility": 0.03861,
+          "sharpe_xeon": 0.5008,
+          "trades": 3
+        },
+        "relative_zscore": {
+          "start": "2018-01-02",
+          "end": "2026-12-23",
+          "total_return": -0.03583,
+          "cagr": -0.00406,
+          "max_drawdown": -0.2411,
+          "volatility": 0.05401,
+          "sharpe_xeon": -0.2331,
+          "trades": 16
+        },
+        "walking_band": {
+          "start": "2018-01-02",
+          "end": "2026-12-23",
+          "total_return": 0.02452,
+          "cagr": 0.0027,
+          "max_drawdown": -0.23234,
+          "volatility": 0.05356,
+          "sharpe_xeon": -0.1108,
+          "trades": 37
+        }
+      },
+      "recent_trades": {
+        "relative_bollinger": [
+          {
+            "date": "2022-05-03 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2022-07-19 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2023-03-20 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2023-03-29 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2023-10-06 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2023-11-01 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2024-04-03 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2024-05-07 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2024-06-18 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2024-06-24 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2025-01-14 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2025-01-17 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2025-04-10 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2025-04-23 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2025-10-14 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2025-10-21 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2026-03-04 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-04-08 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2026-09-17 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-11-04 00:00:00",
+            "signal": "SELL"
+          }
+        ],
+        "relative_drawdown": [
+          {
+            "date": "2020-03-20 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2020-06-03 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2022-03-17 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2022-08-01 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2022-10-03 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2022-11-11 00:00:00",
+            "signal": "SELL"
+          }
+        ],
+        "relative_zscore": [
+          {
+            "date": "2021-11-29 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2021-12-07 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2022-02-01 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2022-07-21 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2023-03-16 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2023-03-29 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2023-10-10 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2023-11-01 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2024-04-22 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2024-05-15 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2025-04-14 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2025-04-23 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2025-10-14 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2025-10-21 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2025-10-27 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2025-11-03 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2026-03-04 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-04-15 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2026-09-17 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-11-10 00:00:00",
+            "signal": "SELL"
+          }
+        ],
+        "walking_band": [
+          {
+            "date": "2025-09-24 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2025-09-25 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2025-10-14 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2025-10-21 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2025-11-12 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2025-11-25 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2025-11-26 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2025-12-08 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2026-03-17 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-04-08 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2026-07-30 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-08-06 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2026-08-19 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-08-20 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2026-08-21 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-08-25 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2026-09-17 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-11-04 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2026-11-26 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-11-27 00:00:00",
+            "signal": "SELL"
+          }
+        ]
+      }
+    },
+    {
       "ticker": "LDCU.MI",
       "name": "PIMCO Advantage US Low Duration Corporate Bond UCITS ETF Dist",
       "category": "pimco_eur_listed",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 91.769997,
       "ratio": 113.69090971930798,
-      "bb_mid": 110.91012849758208,
-      "bb_lower": 106.76126921068008,
-      "bb_upper": 115.05898778448407,
+      "bb_mid": 110.75535515720938,
+      "bb_lower": 106.57033573017026,
+      "bb_upper": 114.9403745842485,
       "drawdown_relative": -0.014349501275810028,
-      "zscore": 1.6380314781898224,
+      "zscore": 1.6956296599241931,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -10919,17 +10919,17 @@
       "backtests": {
         "relative_bollinger": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.23715,
           "cagr": 0.024,
           "max_drawdown": -0.05953,
-          "volatility": 0.03307,
-          "sharpe_xeon": 0.4128,
+          "volatility": 0.03308,
+          "sharpe_xeon": 0.4129,
           "trades": 19
         },
         "relative_drawdown": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.10228,
           "cagr": 0.01091,
           "max_drawdown": -0.06443,
@@ -10939,22 +10939,22 @@
         },
         "relative_zscore": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.15027,
-          "cagr": 0.01572,
+          "cagr": 0.01573,
           "max_drawdown": -0.06447,
-          "volatility": 0.02971,
-          "sharpe_xeon": 0.1945,
+          "volatility": 0.02972,
+          "sharpe_xeon": 0.1946,
           "trades": 11
         },
         "walking_band": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.14815,
-          "cagr": 0.01551,
+          "cagr": 0.01552,
           "max_drawdown": -0.06254,
-          "volatility": 0.03609,
-          "sharpe_xeon": 0.158,
+          "volatility": 0.0361,
+          "sharpe_xeon": 0.1581,
           "trades": 27
         }
       },
@@ -11253,14 +11253,14 @@
       "ticker": "IUSU.DE",
       "name": "iShares USD Treasury Bond 1-3yr UCITS ETF",
       "category": "short_government",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 118.415001,
-      "ratio": 108.43544589511713,
-      "bb_mid": 106.04037524575195,
-      "bb_lower": 102.71940916380268,
-      "bb_upper": 109.36134132770121,
+      "ratio": 108.43542966283282,
+      "bb_mid": 105.92343806178265,
+      "bb_lower": 102.6191399241901,
+      "bb_upper": 109.2277361993752,
       "drawdown_relative": -0.002807853978694652,
-      "zscore": 1.7287035174981327,
+      "zscore": 1.8030287071112125,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -11271,7 +11271,7 @@
       "backtests": {
         "relative_bollinger": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.05969,
           "cagr": 0.00648,
           "max_drawdown": -0.11325,
@@ -11281,31 +11281,31 @@
         },
         "relative_drawdown": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.08208,
           "cagr": 0.00883,
           "max_drawdown": -0.06815,
-          "volatility": 0.02596,
+          "volatility": 0.02597,
           "sharpe_xeon": -0.04,
           "trades": 4
         },
         "relative_zscore": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.01366,
           "cagr": 0.00151,
           "max_drawdown": -0.13393,
-          "volatility": 0.03114,
-          "sharpe_xeon": -0.2599,
+          "volatility": 0.03115,
+          "sharpe_xeon": -0.26,
           "trades": 11
         },
         "walking_band": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.08432,
           "cagr": 0.00906,
           "max_drawdown": -0.09299,
-          "volatility": 0.03056,
+          "volatility": 0.03057,
           "sharpe_xeon": -0.0223,
           "trades": 24
         }
@@ -11605,14 +11605,14 @@
       "ticker": "VAGY.DE",
       "name": "Vanguard USD Corporate 1-3 Year Bond UCITS ETF Acc",
       "category": "us_corporate_acc",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 58.422001,
       "ratio": 106.5236519814607,
-      "bb_mid": 104.17675060552824,
-      "bb_lower": 100.99365856213166,
-      "bb_upper": 107.35984264892483,
+      "bb_mid": 104.06379394137173,
+      "bb_lower": 100.90177181604193,
+      "bb_upper": 107.22581606670153,
       "drawdown_relative": -0.0019484856783194004,
-      "zscore": 1.7570375421887432,
+      "zscore": 1.8247000086398224,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -11623,42 +11623,42 @@
       "backtests": {
         "relative_bollinger": {
           "start": "2023-03-09",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.1851,
-          "cagr": 0.04577,
+          "cagr": 0.0458,
           "max_drawdown": -0.05946,
-          "volatility": 0.02629,
-          "sharpe_xeon": 0.6147,
+          "volatility": 0.0263,
+          "sharpe_xeon": 0.615,
           "trades": 8
         },
         "relative_drawdown": {
           "start": "2023-03-09",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.10623,
-          "cagr": 0.02696,
+          "cagr": 0.02698,
           "max_drawdown": -0.04721,
-          "volatility": 0.02308,
+          "volatility": 0.0231,
           "sharpe_xeon": -0.0772,
           "trades": 1
         },
         "relative_zscore": {
           "start": "2023-03-09",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.12476,
-          "cagr": 0.03147,
+          "cagr": 0.03149,
           "max_drawdown": -0.07159,
-          "volatility": 0.02928,
-          "sharpe_xeon": 0.0917,
+          "volatility": 0.0293,
+          "sharpe_xeon": 0.0918,
           "trades": 5
         },
         "walking_band": {
           "start": "2023-03-09",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.20345,
-          "cagr": 0.05001,
+          "cagr": 0.05005,
           "max_drawdown": -0.05946,
-          "volatility": 0.02719,
-          "sharpe_xeon": 0.7411,
+          "volatility": 0.02721,
+          "sharpe_xeon": 0.7415,
           "trades": 12
         }
       },
@@ -11869,37 +11869,37 @@
       "ticker": "EUGO.MI",
       "name": "PIMCO Advantage Euro Government Bond UCITS ETF Acc",
       "category": "pimco_eur_listed",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 24.955,
       "ratio": 98.13421086419007,
-      "bb_mid": 97.0045477499491,
-      "bb_lower": 95.5152759041475,
-      "bb_upper": 98.4938195957507,
+      "bb_mid": 96.93987395198815,
+      "bb_lower": 95.42735974181535,
+      "bb_upper": 98.45238816216094,
       "drawdown_relative": -0.0011929025055719134,
-      "zscore": 1.76131842114568,
+      "zscore": 1.8336372850831255,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
         "drawdown": "SELL",
         "zscore": "NEUTRAL",
-        "walking_band": "WATCH"
+        "walking_band": "SELL"
       },
       "backtests": {
         "relative_bollinger": {
           "start": "2026-01-05",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.02945,
-          "cagr": 0.03049,
+          "cagr": 0.03058,
           "max_drawdown": -0.0033,
-          "volatility": 0.01103,
-          "sharpe_xeon": 0.7249,
+          "volatility": 0.01105,
+          "sharpe_xeon": 0.7264,
           "trades": 1
         },
         "relative_drawdown": {
           "start": "2026-01-05",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.02124,
-          "cagr": 0.02199,
+          "cagr": 0.02205,
           "max_drawdown": -0.00028,
           "volatility": 0.00182,
           "sharpe_xeon": null,
@@ -11907,22 +11907,22 @@
         },
         "relative_zscore": {
           "start": "2026-01-05",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.00323,
-          "cagr": 0.00334,
+          "cagr": 0.00335,
           "max_drawdown": -0.03157,
-          "volatility": 0.02127,
-          "sharpe_xeon": -0.827,
+          "volatility": 0.02132,
+          "sharpe_xeon": -0.8287,
           "trades": 1
         },
         "walking_band": {
           "start": "2026-01-05",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": -0.00583,
-          "cagr": -0.00604,
+          "cagr": -0.00605,
           "max_drawdown": -0.03709,
-          "volatility": 0.02348,
-          "sharpe_xeon": -1.1293,
+          "volatility": 0.02353,
+          "sharpe_xeon": -1.1316,
           "trades": 4
         }
       },
@@ -11988,14 +11988,14 @@
       "ticker": "MINT.MI",
       "name": "PIMCO US Dollar Short Maturity UCITS ETF Dist",
       "category": "pimco_eur_listed",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 94.0,
       "ratio": 117.61741026516913,
-      "bb_mid": 114.75950891750128,
-      "bb_lower": 110.9944707484466,
-      "bb_upper": 118.52454708655596,
+      "bb_mid": 114.62458627296837,
+      "bb_lower": 110.89305706636993,
+      "bb_upper": 118.35611547956681,
       "drawdown_relative": 0.0,
-      "zscore": 1.8228895165895418,
+      "zscore": 1.9044762201430538,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -12006,37 +12006,37 @@
       "backtests": {
         "relative_bollinger": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.13383,
-          "cagr": 0.01409,
+          "cagr": 0.0141,
           "max_drawdown": -0.07637,
-          "volatility": 0.02968,
-          "sharpe_xeon": 0.1404,
+          "volatility": 0.02969,
+          "sharpe_xeon": 0.1405,
           "trades": 20
         },
         "relative_drawdown": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.04567,
           "cagr": 0.00499,
           "max_drawdown": -0.08948,
-          "volatility": 0.03134,
+          "volatility": 0.03135,
           "sharpe_xeon": -0.1456,
           "trades": 4
         },
         "relative_zscore": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.15932,
           "cagr": 0.01661,
           "max_drawdown": -0.07272,
-          "volatility": 0.03317,
+          "volatility": 0.03318,
           "sharpe_xeon": 0.2017,
           "trades": 13
         },
         "walking_band": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.11483,
           "cagr": 0.01219,
           "max_drawdown": -0.09019,
@@ -12348,14 +12348,14 @@
       "ticker": "EMLI.MI",
       "name": "PIMCO Advantage Emerging Markets Local Bond UCITS ETF Dist",
       "category": "pimco_eur_listed",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 58.689999,
-      "ratio": 125.22122455610976,
-      "bb_mid": 122.70645979297346,
-      "bb_lower": 119.90432165606518,
-      "bb_upper": 125.50859792988174,
+      "ratio": 125.22133520024595,
+      "bb_mid": 122.60178415323188,
+      "bb_lower": 119.87293253792683,
+      "bb_upper": 125.33063576853692,
       "drawdown_relative": 0.0,
-      "zscore": 1.924434748726702,
+      "zscore": 2.0189841936080053,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -12366,42 +12366,42 @@
       "backtests": {
         "relative_bollinger": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.04783,
           "cagr": 0.00522,
           "max_drawdown": -0.18279,
-          "volatility": 0.05136,
+          "volatility": 0.05137,
           "sharpe_xeon": -0.0686,
           "trades": 21
         },
         "relative_drawdown": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.23299,
-          "cagr": 0.02361,
+          "cagr": 0.02362,
           "max_drawdown": -0.07782,
-          "volatility": 0.03555,
+          "volatility": 0.03556,
           "sharpe_xeon": 0.3759,
           "trades": 5
         },
         "relative_zscore": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.01016,
           "cagr": 0.00113,
-          "max_drawdown": -0.15429,
-          "volatility": 0.05226,
-          "sharpe_xeon": -0.1427,
+          "max_drawdown": -0.1543,
+          "volatility": 0.05227,
+          "sharpe_xeon": -0.1428,
           "trades": 14
         },
         "walking_band": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
-          "total_return": 0.30771,
-          "cagr": 0.03034,
+          "end": "2026-12-23",
+          "total_return": 0.3077,
+          "cagr": 0.03035,
           "max_drawdown": -0.15291,
-          "volatility": 0.0449,
-          "sharpe_xeon": 0.4494,
+          "volatility": 0.04491,
+          "sharpe_xeon": 0.4495,
           "trades": 35
         }
       },
@@ -12705,112 +12705,17 @@
       }
     },
     {
-      "ticker": "LDIG.MI",
-      "name": "PIMCO Advantage Euro Low Duration Corporate Bond UCITS ETF Acc",
-      "category": "pimco_eur_listed",
-      "date": "2026-12-24",
-      "price": 100.209999,
-      "ratio": 100.22264398510347,
-      "bb_mid": 99.65160128148607,
-      "bb_lower": 98.91718780484902,
-      "bb_upper": 100.38601475812311,
-      "drawdown_relative": -0.0008727479083823209,
-      "zscore": 1.9604747247142806,
-      "above_sma200": null,
-      "signals": {
-        "bb": "NEUTRAL",
-        "drawdown": "SELL",
-        "zscore": "NEUTRAL",
-        "walking_band": "WATCH"
-      },
-      "backtests": {
-        "relative_bollinger": {
-          "start": "2026-03-27",
-          "end": "2026-12-24",
-          "total_return": 0.00742,
-          "cagr": 0.00998,
-          "max_drawdown": -0.01315,
-          "volatility": 0.01356,
-          "sharpe_xeon": -0.9002,
-          "trades": 1
-        },
-        "relative_drawdown": {
-          "start": "2026-03-27",
-          "end": "2026-12-24",
-          "total_return": 0.01686,
-          "cagr": 0.02271,
-          "max_drawdown": -0.00019,
-          "volatility": 0.0016,
-          "sharpe_xeon": null,
-          "trades": 0
-        },
-        "relative_zscore": {
-          "start": "2026-03-27",
-          "end": "2026-12-24",
-          "total_return": 0.0245,
-          "cagr": 0.03303,
-          "max_drawdown": -0.00293,
-          "volatility": 0.01043,
-          "sharpe_xeon": 0.9473,
-          "trades": 1
-        },
-        "walking_band": {
-          "start": "2026-03-27",
-          "end": "2026-12-24",
-          "total_return": 0.00271,
-          "cagr": 0.00364,
-          "max_drawdown": -0.0168,
-          "volatility": 0.01492,
-          "sharpe_xeon": -1.2338,
-          "trades": 1
-        }
-      },
-      "recent_trades": {
-        "relative_bollinger": [
-          {
-            "date": "2026-09-08 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-11-03 00:00:00",
-            "signal": "SELL"
-          }
-        ],
-        "relative_drawdown": [],
-        "relative_zscore": [
-          {
-            "date": "2026-09-25 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-11-23 00:00:00",
-            "signal": "SELL"
-          }
-        ],
-        "walking_band": [
-          {
-            "date": "2026-07-27 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-11-03 00:00:00",
-            "signal": "SELL"
-          }
-        ]
-      }
-    },
-    {
       "ticker": "IEMB.MI",
       "name": "iShares J.P. Morgan USD Emerging Markets Bond UCITS ETF (Dist)",
       "category": "emerging_markets",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 81.349998,
-      "ratio": 111.41355373687287,
-      "bb_mid": 109.18345242828143,
-      "bb_lower": 106.92067790844126,
-      "bb_upper": 111.44622694812159,
+      "ratio": 111.41356537730826,
+      "bb_mid": 109.10314340401041,
+      "bb_lower": 106.9392015367402,
+      "bb_upper": 111.26708527128062,
       "drawdown_relative": 0.0,
-      "zscore": 1.9709829483674894,
+      "zscore": 2.0264927331805027,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -12821,42 +12726,42 @@
       "backtests": {
         "relative_bollinger": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
-          "total_return": 0.25701,
-          "cagr": 0.02581,
+          "end": "2026-12-23",
+          "total_return": 0.25702,
+          "cagr": 0.02582,
           "max_drawdown": -0.1051,
-          "volatility": 0.05031,
-          "sharpe_xeon": 0.3261,
+          "volatility": 0.05032,
+          "sharpe_xeon": 0.3262,
           "trades": 26
         },
         "relative_drawdown": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.23955,
           "cagr": 0.02422,
           "max_drawdown": -0.10132,
-          "volatility": 0.04877,
-          "sharpe_xeon": 0.3035,
+          "volatility": 0.04878,
+          "sharpe_xeon": 0.3036,
           "trades": 5
         },
         "relative_zscore": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.08939,
           "cagr": 0.00959,
           "max_drawdown": -0.13192,
-          "volatility": 0.04974,
+          "volatility": 0.04975,
           "sharpe_xeon": 0.0123,
           "trades": 12
         },
         "walking_band": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.25682,
           "cagr": 0.0258,
           "max_drawdown": -0.11583,
-          "volatility": 0.05027,
-          "sharpe_xeon": 0.3259,
+          "volatility": 0.05028,
+          "sharpe_xeon": 0.326,
           "trades": 30
         }
       },
@@ -13160,17 +13065,112 @@
       }
     },
     {
+      "ticker": "LDIG.MI",
+      "name": "PIMCO Advantage Euro Low Duration Corporate Bond UCITS ETF Acc",
+      "category": "pimco_eur_listed",
+      "date": "2026-12-23",
+      "price": 100.209999,
+      "ratio": 100.22264398510347,
+      "bb_mid": 99.62536250954045,
+      "bb_lower": 98.89970580358232,
+      "bb_upper": 100.35101921549858,
+      "drawdown_relative": -0.0008727479083823209,
+      "zscore": 2.062293721783829,
+      "above_sma200": null,
+      "signals": {
+        "bb": "NEUTRAL",
+        "drawdown": "SELL",
+        "zscore": "NEUTRAL",
+        "walking_band": "SELL"
+      },
+      "backtests": {
+        "relative_bollinger": {
+          "start": "2026-03-27",
+          "end": "2026-12-23",
+          "total_return": 0.00742,
+          "cagr": 0.01001,
+          "max_drawdown": -0.01315,
+          "volatility": 0.0136,
+          "sharpe_xeon": -0.9026,
+          "trades": 1
+        },
+        "relative_drawdown": {
+          "start": "2026-03-27",
+          "end": "2026-12-23",
+          "total_return": 0.01686,
+          "cagr": 0.02279,
+          "max_drawdown": -0.00019,
+          "volatility": 0.0016,
+          "sharpe_xeon": null,
+          "trades": 0
+        },
+        "relative_zscore": {
+          "start": "2026-03-27",
+          "end": "2026-12-23",
+          "total_return": 0.0245,
+          "cagr": 0.03315,
+          "max_drawdown": -0.00293,
+          "volatility": 0.01046,
+          "sharpe_xeon": 0.9498,
+          "trades": 1
+        },
+        "walking_band": {
+          "start": "2026-03-27",
+          "end": "2026-12-23",
+          "total_return": 0.00271,
+          "cagr": 0.00366,
+          "max_drawdown": -0.0168,
+          "volatility": 0.01496,
+          "sharpe_xeon": -1.237,
+          "trades": 1
+        }
+      },
+      "recent_trades": {
+        "relative_bollinger": [
+          {
+            "date": "2026-09-08 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-11-03 00:00:00",
+            "signal": "SELL"
+          }
+        ],
+        "relative_drawdown": [],
+        "relative_zscore": [
+          {
+            "date": "2026-09-25 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-11-23 00:00:00",
+            "signal": "SELL"
+          }
+        ],
+        "walking_band": [
+          {
+            "date": "2026-07-27 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-11-03 00:00:00",
+            "signal": "SELL"
+          }
+        ]
+      }
+    },
+    {
       "ticker": "EMLB.MI",
       "name": "PIMCO Advantage Emerging Markets Local Bond UCITS ETF Acc",
       "category": "pimco_eur_listed",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 118.949997,
       "ratio": 111.23862292810782,
-      "bb_mid": 108.96452727204023,
-      "bb_lower": 106.52252550371688,
-      "bb_upper": 111.40652904036358,
+      "bb_mid": 108.87252114684938,
+      "bb_lower": 106.50587203744081,
+      "bb_upper": 111.23917025625795,
       "drawdown_relative": 0.0,
-      "zscore": 1.9904151803141543,
+      "zscore": 2.0798774790850074,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -13181,19 +13181,19 @@
       "backtests": {
         "relative_bollinger": {
           "start": "2025-09-09",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.05561,
-          "cagr": 0.04286,
+          "cagr": 0.04295,
           "max_drawdown": -0.00332,
-          "volatility": 0.01537,
-          "sharpe_xeon": 1.2996,
+          "volatility": 0.01539,
+          "sharpe_xeon": 1.3015,
           "trades": 3
         },
         "relative_drawdown": {
           "start": "2025-09-09",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.02808,
-          "cagr": 0.02171,
+          "cagr": 0.02175,
           "max_drawdown": -0.00028,
           "volatility": 0.00192,
           "sharpe_xeon": null,
@@ -13201,9 +13201,9 @@
         },
         "relative_zscore": {
           "start": "2025-09-09",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.02808,
-          "cagr": 0.02171,
+          "cagr": 0.02175,
           "max_drawdown": -0.00028,
           "volatility": 0.00192,
           "sharpe_xeon": null,
@@ -13211,12 +13211,12 @@
         },
         "walking_band": {
           "start": "2025-09-09",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.05833,
-          "cagr": 0.04495,
+          "cagr": 0.04504,
           "max_drawdown": -0.00461,
-          "volatility": 0.01647,
-          "sharpe_xeon": 1.3364,
+          "volatility": 0.0165,
+          "sharpe_xeon": 1.3385,
           "trades": 6
         }
       },
@@ -13305,60 +13305,60 @@
       "ticker": "IHYU.DE",
       "name": "iShares USD High Yield Corp Bond EUR Hedged UCITS ETF",
       "category": "high_yield",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 84.230003,
       "ratio": 135.13047734675374,
-      "bb_mid": 132.4166484732788,
-      "bb_lower": 129.42701541334884,
-      "bb_upper": 135.40628153320876,
+      "bb_mid": 132.31232225638124,
+      "bb_lower": 129.42160007232835,
+      "bb_upper": 135.20304444043413,
       "drawdown_relative": -0.0001262242407628067,
-      "zscore": 2.0129159735645117,
+      "zscore": 2.1031538274220267,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
         "drawdown": "SELL",
         "zscore": "NEUTRAL",
-        "walking_band": "WATCH"
+        "walking_band": "SELL"
       },
       "backtests": {
         "relative_bollinger": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.2342,
-          "cagr": 0.02372,
+          "cagr": 0.02373,
           "max_drawdown": -0.18456,
-          "volatility": 0.05514,
-          "sharpe_xeon": 0.2621,
+          "volatility": 0.05516,
+          "sharpe_xeon": 0.2622,
           "trades": 21
         },
         "relative_drawdown": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.14148,
-          "cagr": 0.01485,
+          "cagr": 0.01486,
           "max_drawdown": -0.10633,
-          "volatility": 0.04957,
+          "volatility": 0.04958,
           "sharpe_xeon": 0.1141,
           "trades": 4
         },
         "relative_zscore": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.3068,
-          "cagr": 0.03026,
+          "cagr": 0.03027,
           "max_drawdown": -0.07941,
-          "volatility": 0.04494,
-          "sharpe_xeon": 0.4513,
+          "volatility": 0.04495,
+          "sharpe_xeon": 0.4514,
           "trades": 13
         },
         "walking_band": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.51555,
-          "cagr": 0.04742,
+          "cagr": 0.04743,
           "max_drawdown": -0.07941,
-          "volatility": 0.04478,
-          "sharpe_xeon": 0.8145,
+          "volatility": 0.04479,
+          "sharpe_xeon": 0.8146,
           "trades": 31
         }
       },
@@ -13657,14 +13657,14 @@
       "ticker": "STHY.MI",
       "name": "PIMCO US Short-Term High Yield Corporate Bond UCITS ETF Dist",
       "category": "pimco_eur_listed",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "price": 83.639999,
-      "ratio": 141.39620938981568,
-      "bb_mid": 138.02052303250156,
-      "bb_lower": 134.3333885683285,
-      "bb_upper": 141.7076574966746,
+      "ratio": 141.39618854951078,
+      "bb_mid": 137.88853498856764,
+      "bb_lower": 134.32115555944657,
+      "bb_upper": 141.45591441768872,
       "drawdown_relative": 0.0,
-      "zscore": 2.1163552647721553,
+      "zscore": 2.2301905696052455,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -13675,42 +13675,42 @@
       "backtests": {
         "relative_bollinger": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.1912,
           "cagr": 0.01969,
           "max_drawdown": -0.18835,
-          "volatility": 0.05216,
+          "volatility": 0.05218,
           "sharpe_xeon": 0.2012,
           "trades": 20
         },
         "relative_drawdown": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.10729,
           "cagr": 0.01142,
-          "max_drawdown": -0.12734,
-          "volatility": 0.04404,
+          "max_drawdown": -0.12735,
+          "volatility": 0.04405,
           "sharpe_xeon": 0.048,
           "trades": 4
         },
         "relative_zscore": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.22536,
-          "cagr": 0.0229,
+          "cagr": 0.02291,
           "max_drawdown": -0.08064,
-          "volatility": 0.03979,
-          "sharpe_xeon": 0.3292,
+          "volatility": 0.0398,
+          "sharpe_xeon": 0.3293,
           "trades": 12
         },
         "walking_band": {
           "start": "2018-01-02",
-          "end": "2026-12-24",
+          "end": "2026-12-23",
           "total_return": 0.42178,
-          "cagr": 0.03999,
+          "cagr": 0.04,
           "max_drawdown": -0.08064,
-          "volatility": 0.03729,
-          "sharpe_xeon": 0.7862,
+          "volatility": 0.0373,
+          "sharpe_xeon": 0.7863,
           "trades": 28
         }
       },
