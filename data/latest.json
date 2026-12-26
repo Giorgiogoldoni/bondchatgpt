@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T16:54:39+00:00",
+  "generated_at": "2026-12-26T01:59:49+00:00",
   "provider": "Yahoo Finance via yfinance",
   "price_basis": "auto_adjust=True (adjusted OHLC; volume as reported)",
   "symbols_requested": 49,
@@ -17,7 +17,7 @@
       "ohlcv_rows": 2538,
       "first": "2016-12-23",
       "last": "2026-12-23",
-      "stale_days": 2,
+      "stale_days": 3,
       "duplicate_dates": 0,
       "missing_ohlc": 0
     },
@@ -31,7 +31,7 @@
       "ohlcv_rows": 2540,
       "first": "2016-12-23",
       "last": "2026-12-23",
-      "stale_days": 2,
+      "stale_days": 3,
       "duplicate_dates": 0,
       "missing_ohlc": 0
     },
@@ -45,7 +45,7 @@
       "ohlcv_rows": 2536,
       "first": "2016-12-23",
       "last": "2026-12-23",
-      "stale_days": 2,
+      "stale_days": 3,
       "duplicate_dates": 0,
       "missing_ohlc": 0
     },
@@ -59,7 +59,7 @@
       "ohlcv_rows": 2555,
       "first": "2016-12-27",
       "last": "2026-12-24",
-      "stale_days": 1,
+      "stale_days": 2,
       "duplicate_dates": 0,
       "missing_ohlc": 0
     },
@@ -73,7 +73,7 @@
       "ohlcv_rows": 2536,
       "first": "2016-12-23",
       "last": "2026-12-23",
-      "stale_days": 2,
+      "stale_days": 3,
       "duplicate_dates": 0,
       "missing_ohlc": 0
     },
@@ -87,7 +87,7 @@
       "ohlcv_rows": 2536,
       "first": "2016-12-23",
       "last": "2026-12-23",
-      "stale_days": 2,
+      "stale_days": 3,
       "duplicate_dates": 0,
       "missing_ohlc": 0
     },
@@ -101,7 +101,7 @@
       "ohlcv_rows": 2536,
       "first": "2016-12-23",
       "last": "2026-12-23",
-      "stale_days": 2,
+      "stale_days": 3,
       "duplicate_dates": 0,
       "missing_ohlc": 0
     },
@@ -115,7 +115,7 @@
       "ohlcv_rows": 2536,
       "first": "2016-12-23",
       "last": "2026-12-23",
-      "stale_days": 2,
+      "stale_days": 3,
       "duplicate_dates": 0,
       "missing_ohlc": 0
     },
@@ -129,7 +129,7 @@
       "ohlcv_rows": 2536,
       "first": "2016-12-23",
       "last": "2026-12-23",
-      "stale_days": 2,
+      "stale_days": 3,
       "duplicate_dates": 0,
       "missing_ohlc": 0
     },
@@ -143,7 +143,7 @@
       "ohlcv_rows": 2500,
       "first": "2016-12-23",
       "last": "2026-12-23",
-      "stale_days": 2,
+      "stale_days": 3,
       "duplicate_dates": 0,
       "missing_ohlc": 0
     },
@@ -157,7 +157,7 @@
       "ohlcv_rows": 2430,
       "first": "2017-04-19",
       "last": "2026-12-23",
-      "stale_days": 2,
+      "stale_days": 3,
       "duplicate_dates": 0,
       "missing_ohlc": 0
     }
