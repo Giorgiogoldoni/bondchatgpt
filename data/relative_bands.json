@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T20:27:33.291523+00:00",
+  "generated_at": "2026-12-29T04:08:29.771035+00:00",
   "as_of": "2026-12-28",
   "benchmark": "XEON.DE",
   "method": "Signals use adjusted-price proxy. Triggers evaluated after close and assumed executed next session. Relative Bollinger: ratio ETF/XEON rebased to 100; 40d SMA +/-2 SD; enter after lower-band undercut/reclaim; exit on center reclaim. Relative Drawdown: 60d relative peak, -4% drawdown and rebound 1.5% from rolling trough; exit near 60d high. Relative Z-Score: 60d ratio, enter on reclaim -2, exit reclaim 0. Walking on the Band: 3 prior sessions within 1% of a declining lower band, then an up-close reclaim; upper-band mirror reversal is an early exit. While flat strategy earns XEON; while invested ETF replaces XEON. No costs, taxes, slippage; survivorship and feed limitations.",
@@ -247,12 +247,12 @@
       "category": "emerging_markets",
       "date": "2026-12-28",
       "price": 63.400002,
-      "ratio": 96.93111512615327,
-      "bb_mid": 97.49418532612465,
-      "bb_lower": 95.84452164405786,
-      "bb_upper": 99.14384900819144,
+      "ratio": 96.93119588951308,
+      "bb_mid": 97.4942665586366,
+      "bb_lower": 95.84460150206006,
+      "bb_upper": 99.14393161521313,
       "drawdown_relative": -0.024472797231652743,
-      "zscore": -0.9015887965248919,
+      "zscore": -0.9015887965273314,
       "above_sma200": false,
       "signals": {
         "bb": "NEUTRAL",
@@ -264,7 +264,7 @@
         "relative_bollinger": {
           "start": "2018-01-02",
           "end": "2026-12-28",
-          "total_return": 0.06533,
+          "total_return": 0.06532,
           "cagr": 0.00707,
           "max_drawdown": -0.2184,
           "volatility": 0.05165,
@@ -619,12 +619,12 @@
       "category": "pimco_eur_listed",
       "date": "2026-12-28",
       "price": 67.730003,
-      "ratio": 117.01689145783625,
-      "bb_mid": 117.2545552625306,
-      "bb_lower": 116.21820397262685,
-      "bb_upper": 118.29090655243435,
+      "ratio": 117.01680551945441,
+      "bb_mid": 117.25446914960608,
+      "bb_lower": 116.21811862085049,
+      "bb_upper": 118.29081967836167,
       "drawdown_relative": -0.012033242950162837,
-      "zscore": -0.8158902690984614,
+      "zscore": -0.8158902690780792,
       "above_sma200": false,
       "signals": {
         "bb": "NEUTRAL",
@@ -2447,11 +2447,11 @@
       "date": "2026-12-28",
       "price": 106.614998,
       "ratio": 88.06716366420973,
-      "bb_mid": 88.14696752167204,
-      "bb_lower": 87.05922420818554,
-      "bb_upper": 89.23471083515854,
+      "bb_mid": 88.14696752167202,
+      "bb_lower": 87.05922420815298,
+      "bb_upper": 89.23471083519107,
       "drawdown_relative": -0.012549099146675569,
-      "zscore": 0.42116083663531895,
+      "zscore": 0.42116083662537357,
       "above_sma200": false,
       "signals": {
         "bb": "NEUTRAL",
@@ -2463,7 +2463,7 @@
         "relative_bollinger": {
           "start": "2018-01-02",
           "end": "2026-12-28",
-          "total_return": 0.15259,
+          "total_return": 0.1526,
           "cagr": 0.01593,
           "max_drawdown": -0.13772,
           "volatility": 0.03359,
@@ -3216,398 +3216,6 @@
       }
     },
     {
-      "ticker": "IS01.DE",
-      "name": "iShares USD Corporate Bond UCITS ETF Acc",
-      "category": "us_corporate_acc",
-      "date": "2026-12-28",
-      "price": 5.647,
-      "ratio": 110.77122635036596,
-      "bb_mid": 110.52493600751056,
-      "bb_lower": 106.96214625146237,
-      "bb_upper": 114.08772576355875,
-      "drawdown_relative": -0.024999302150661817,
-      "zscore": 0.6059084243657686,
-      "above_sma200": true,
-      "signals": {
-        "bb": "NEUTRAL",
-        "drawdown": "NEUTRAL",
-        "zscore": "NEUTRAL",
-        "walking_band": "SELL"
-      },
-      "backtests": {
-        "relative_bollinger": {
-          "start": "2018-01-02",
-          "end": "2026-12-28",
-          "total_return": 0.44219,
-          "cagr": 0.04159,
-          "max_drawdown": -0.08887,
-          "volatility": 0.0643,
-          "sharpe_xeon": 0.502,
-          "trades": 25
-        },
-        "relative_drawdown": {
-          "start": "2018-01-02",
-          "end": "2026-12-28",
-          "total_return": 0.56335,
-          "cagr": 0.05098,
-          "max_drawdown": -0.10833,
-          "volatility": 0.12639,
-          "sharpe_xeon": 0.3715,
-          "trades": 14
-        },
-        "relative_zscore": {
-          "start": "2018-01-02",
-          "end": "2026-12-28",
-          "total_return": 0.89003,
-          "cagr": 0.07342,
-          "max_drawdown": -0.08887,
-          "volatility": 0.07653,
-          "sharpe_xeon": 0.8208,
-          "trades": 21
-        },
-        "walking_band": {
-          "start": "2018-01-02",
-          "end": "2026-12-28",
-          "total_return": 0.21611,
-          "cagr": 0.02201,
-          "max_drawdown": -0.08887,
-          "volatility": 0.06411,
-          "sharpe_xeon": 0.211,
-          "trades": 25
-        }
-      },
-      "recent_trades": {
-        "relative_bollinger": [
-          {
-            "date": "2024-04-18 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2024-05-07 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2024-08-27 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2024-08-28 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2024-11-06 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2024-11-07 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2025-01-02 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2025-01-16 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2025-03-17 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2025-06-04 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2025-07-02 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2025-07-28 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2025-12-11 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-01-13 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2026-02-02 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-02-16 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2026-08-04 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-09-18 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2026-10-01 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-10-05 00:00:00",
-            "signal": "SELL"
-          }
-        ],
-        "relative_drawdown": [
-          {
-            "date": "2020-04-23 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2020-12-21 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2021-01-14 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2021-06-18 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2022-02-18 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2022-03-07 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2022-03-18 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2022-07-08 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2022-09-22 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2022-12-07 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2023-01-03 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2023-04-06 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2023-05-30 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2023-09-27 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2023-11-02 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2023-12-04 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2025-03-20 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2025-09-08 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2026-09-18 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-10-23 00:00:00",
-            "signal": "SELL"
-          }
-        ],
-        "relative_zscore": [
-          {
-            "date": "2023-07-20 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2023-08-22 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2023-10-05 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2023-10-09 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2023-10-25 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2023-11-17 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2024-04-29 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2024-05-07 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2024-05-13 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2024-05-21 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2024-05-29 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2024-06-05 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2025-03-10 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2025-07-29 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2025-12-17 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-01-14 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2026-02-02 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-02-17 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2026-08-14 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-10-09 00:00:00",
-            "signal": "SELL"
-          }
-        ],
-        "walking_band": [
-          {
-            "date": "2024-02-23 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2024-03-19 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2024-04-15 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2024-05-07 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2024-05-30 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2024-06-04 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2025-03-17 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2025-06-04 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2025-06-27 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2025-07-28 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2025-12-11 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-01-13 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2026-02-02 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-02-16 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2026-04-20 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-05-22 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2026-08-04 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-09-18 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2026-10-01 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-10-05 00:00:00",
-            "signal": "SELL"
-          }
-        ]
-      }
-    },
-    {
       "ticker": "IBCI.DE",
       "name": "iShares \u20ac Inflation Linked Govt Bond UCITS ETF",
       "category": "inflation_linked",
@@ -3965,12 +3573,12 @@
       "category": "at1_coco",
       "date": "2026-12-28",
       "price": 15.532,
-      "ratio": 112.29803807378691,
-      "bb_mid": 112.1919339549249,
-      "bb_lower": 111.3930460024697,
-      "bb_upper": 112.99082190738011,
+      "ratio": 112.29805590870984,
+      "bb_mid": 112.19195177299665,
+      "bb_lower": 111.39306369369683,
+      "bb_upper": 112.99083985229646,
       "drawdown_relative": -0.0064446632561018236,
-      "zscore": 0.6885579836262015,
+      "zscore": 0.6885579836287142,
       "above_sma200": false,
       "signals": {
         "bb": "SELL",
@@ -3982,7 +3590,7 @@
         "relative_bollinger": {
           "start": "2018-06-22",
           "end": "2026-12-28",
-          "total_return": 0.14099,
+          "total_return": 0.14098,
           "cagr": 0.01561,
           "max_drawdown": -0.28874,
           "volatility": 0.08311,
@@ -3992,7 +3600,7 @@
         "relative_drawdown": {
           "start": "2018-06-22",
           "end": "2026-12-28",
-          "total_return": 0.07788,
+          "total_return": 0.07787,
           "cagr": 0.00884,
           "max_drawdown": -0.19222,
           "volatility": 0.08021,
@@ -4303,10 +3911,10 @@
       "price": 100.815002,
       "ratio": 102.74552733110967,
       "bb_mid": 102.69502823677513,
-      "bb_lower": 102.56234347819758,
-      "bb_upper": 102.82771299535268,
+      "bb_lower": 102.56234347821224,
+      "bb_upper": 102.82771299533802,
       "drawdown_relative": -0.0010662018152831632,
-      "zscore": 0.7719136607667278,
+      "zscore": 0.7719136608802522,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -4612,12 +4220,12 @@
       "category": "pimco_eur_listed",
       "date": "2026-12-28",
       "price": 103.599998,
-      "ratio": 97.01714154796413,
-      "bb_mid": 96.89980790063578,
-      "bb_lower": 96.26885028312765,
-      "bb_upper": 97.53076551814391,
+      "ratio": 97.0171484797021,
+      "bb_mid": 96.89981482399044,
+      "bb_lower": 96.2688571613894,
+      "bb_upper": 97.53077248659147,
       "drawdown_relative": -0.00530426057938338,
-      "zscore": 0.8156903998114132,
+      "zscore": 0.8156903997908431,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -4940,12 +4548,12 @@
       "category": "investment_grade",
       "date": "2026-12-28",
       "price": 117.669998,
-      "ratio": 100.18582337550592,
-      "bb_mid": 100.04975909678238,
-      "bb_lower": 99.41828872970376,
-      "bb_upper": 100.681229463861,
-      "drawdown_relative": -0.003942452011098996,
-      "zscore": 0.8448787407357138,
+      "ratio": 100.18579455409542,
+      "bb_mid": 100.04973031451479,
+      "bb_lower": 99.41826012910636,
+      "bb_upper": 100.68120049992322,
+      "drawdown_relative": -0.003942452011098774,
+      "zscore": 0.844878740733245,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -5277,11 +4885,11 @@
       "date": "2026-12-28",
       "price": 140.589996,
       "ratio": 95.90242874002942,
-      "bb_mid": 95.82159042338725,
-      "bb_lower": 95.53450136316654,
-      "bb_upper": 96.10867948360796,
+      "bb_mid": 95.82159042338724,
+      "bb_lower": 95.53450136317025,
+      "bb_upper": 96.10867948360422,
       "drawdown_relative": -0.0021172775189324256,
-      "zscore": 0.9635570449139067,
+      "zscore": 0.9635570449255194,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -5902,6 +5510,125 @@
       }
     },
     {
+      "ticker": "EAT1.MI",
+      "name": "Invesco EUR AT1 CoCo Bond UCITS ETF Dist",
+      "category": "at1_coco",
+      "date": "2026-12-28",
+      "price": 4.9855,
+      "ratio": 99.14752645118575,
+      "bb_mid": 98.8074318394691,
+      "bb_lower": 97.91101491204624,
+      "bb_upper": 99.70384876689197,
+      "drawdown_relative": -0.011506875375363657,
+      "zscore": 1.0601769102804108,
+      "above_sma200": true,
+      "signals": {
+        "bb": "NEUTRAL",
+        "drawdown": "NEUTRAL",
+        "zscore": "NEUTRAL",
+        "walking_band": "NEUTRAL"
+      },
+      "backtests": {
+        "relative_bollinger": {
+          "start": "2026-02-09",
+          "end": "2026-12-28",
+          "total_return": 0.02567,
+          "cagr": 0.02917,
+          "max_drawdown": -0.00795,
+          "volatility": 0.01394,
+          "sharpe_xeon": 0.4794,
+          "trades": 1
+        },
+        "relative_drawdown": {
+          "start": "2026-02-09",
+          "end": "2026-12-28",
+          "total_return": 0.01957,
+          "cagr": 0.02223,
+          "max_drawdown": -0.00022,
+          "volatility": 0.00171,
+          "sharpe_xeon": null,
+          "trades": 0
+        },
+        "relative_zscore": {
+          "start": "2026-02-09",
+          "end": "2026-12-28",
+          "total_return": 0.04371,
+          "cagr": 0.04972,
+          "max_drawdown": -0.00795,
+          "volatility": 0.01905,
+          "sharpe_xeon": 1.3689,
+          "trades": 2
+        },
+        "walking_band": {
+          "start": "2026-02-09",
+          "end": "2026-12-28",
+          "total_return": 0.03207,
+          "cagr": 0.03646,
+          "max_drawdown": -0.00795,
+          "volatility": 0.01895,
+          "sharpe_xeon": 0.72,
+          "trades": 3
+        }
+      },
+      "recent_trades": {
+        "relative_bollinger": [
+          {
+            "date": "2026-10-06 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-11-04 00:00:00",
+            "signal": "SELL"
+          }
+        ],
+        "relative_drawdown": [],
+        "relative_zscore": [
+          {
+            "date": "2026-09-09 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-09-10 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2026-10-06 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-11-09 00:00:00",
+            "signal": "SELL"
+          }
+        ],
+        "walking_band": [
+          {
+            "date": "2026-08-19 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-08-20 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2026-09-01 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-09-10 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2026-10-06 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-11-04 00:00:00",
+            "signal": "SELL"
+          }
+        ]
+      }
+    },
+    {
       "ticker": "LDIG.MI",
       "name": "PIMCO Advantage Euro Low Duration Corporate Bond UCITS ETF Acc",
       "category": "pimco_eur_listed",
@@ -6338,12 +6065,12 @@
       "category": "high_yield",
       "date": "2026-12-28",
       "price": 88.010002,
-      "ratio": 119.46753509182074,
-      "bb_mid": 119.00211214677518,
-      "bb_lower": 118.14048198141603,
-      "bb_upper": 119.86374231213432,
+      "ratio": 119.46749443791005,
+      "bb_mid": 119.00207165124445,
+      "bb_lower": 118.14044177905852,
+      "bb_upper": 119.86370152343038,
       "drawdown_relative": -0.0033867063827666133,
-      "zscore": 1.156236130786659,
+      "zscore": 1.1562361307630011,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -6355,7 +6082,7 @@
         "relative_bollinger": {
           "start": "2018-01-02",
           "end": "2026-12-28",
-          "total_return": 0.03116,
+          "total_return": 0.03117,
           "cagr": 0.00342,
           "max_drawdown": -0.25139,
           "volatility": 0.05481,
@@ -6669,17 +6396,112 @@
       }
     },
     {
+      "ticker": "EATA.MI",
+      "name": "Invesco EUR AT1 CoCo Bond UCITS ETF Acc",
+      "category": "at1_coco",
+      "date": "2026-12-28",
+      "price": 5.186,
+      "ratio": 98.87169554271998,
+      "bb_mid": 98.50366434384748,
+      "bb_lower": 97.73221960143132,
+      "bb_upper": 99.27510908626363,
+      "drawdown_relative": -0.0016807895071480061,
+      "zscore": 1.1781986708279113,
+      "above_sma200": true,
+      "signals": {
+        "bb": "NEUTRAL",
+        "drawdown": "SELL",
+        "zscore": "NEUTRAL",
+        "walking_band": "NEUTRAL"
+      },
+      "backtests": {
+        "relative_bollinger": {
+          "start": "2026-02-09",
+          "end": "2026-12-28",
+          "total_return": 0.0028,
+          "cagr": 0.00318,
+          "max_drawdown": -0.03176,
+          "volatility": 0.0245,
+          "sharpe_xeon": -0.7374,
+          "trades": 1
+        },
+        "relative_drawdown": {
+          "start": "2026-02-09",
+          "end": "2026-12-28",
+          "total_return": 0.01957,
+          "cagr": 0.02223,
+          "max_drawdown": -0.00022,
+          "volatility": 0.00171,
+          "sharpe_xeon": null,
+          "trades": 0
+        },
+        "relative_zscore": {
+          "start": "2026-02-09",
+          "end": "2026-12-28",
+          "total_return": 0.01511,
+          "cagr": 0.01716,
+          "max_drawdown": -0.02443,
+          "volatility": 0.02232,
+          "sharpe_xeon": -0.2068,
+          "trades": 1
+        },
+        "walking_band": {
+          "start": "2026-02-09",
+          "end": "2026-12-28",
+          "total_return": -0.0016,
+          "cagr": -0.00181,
+          "max_drawdown": -0.03565,
+          "volatility": 0.02509,
+          "sharpe_xeon": -0.9147,
+          "trades": 1
+        }
+      },
+      "recent_trades": {
+        "relative_bollinger": [
+          {
+            "date": "2026-09-03 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-11-04 00:00:00",
+            "signal": "SELL"
+          }
+        ],
+        "relative_drawdown": [],
+        "relative_zscore": [
+          {
+            "date": "2026-09-17 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-11-05 00:00:00",
+            "signal": "SELL"
+          }
+        ],
+        "walking_band": [
+          {
+            "date": "2026-08-28 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-11-04 00:00:00",
+            "signal": "SELL"
+          }
+        ]
+      }
+    },
+    {
       "ticker": "PJS1.MI",
       "name": "PIMCO Euro Short Maturity UCITS ETF Dist",
       "category": "pimco_eur_listed",
       "date": "2026-12-28",
       "price": 97.178001,
-      "ratio": 99.73937440705475,
-      "bb_mid": 99.66690752494006,
-      "bb_lower": 99.54309839659926,
-      "bb_upper": 99.79071665328085,
-      "drawdown_relative": -0.00032534524461647063,
-      "zscore": 1.3734476295383993,
+      "ratio": 99.73938221740045,
+      "bb_mid": 99.66691496917899,
+      "bb_lower": 99.54310478657032,
+      "bb_upper": 99.79072515178765,
+      "drawdown_relative": -0.00032534524461658165,
+      "zscore": 1.3734435031268775,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -6985,12 +6807,12 @@
       "category": "investment_grade",
       "date": "2026-12-28",
       "price": 89.349998,
-      "ratio": 112.53911187647654,
-      "bb_mid": 110.63100288067176,
-      "bb_lower": 107.26766539850061,
-      "bb_upper": 113.9943403628429,
-      "drawdown_relative": -0.006468029946816056,
-      "zscore": 1.3752472501307909,
+      "ratio": 112.53907634224045,
+      "bb_mid": 110.63096794892127,
+      "bb_lower": 107.26763152871797,
+      "bb_upper": 113.99430436912456,
+      "drawdown_relative": -0.006468029946816167,
+      "zscore": 1.3752472501315636,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -7353,12 +7175,12 @@
       "category": "pimco_eur_listed",
       "date": "2026-12-28",
       "price": 98.910004,
-      "ratio": 102.16340436240732,
-      "bb_mid": 101.86353152967351,
-      "bb_lower": 101.29700029334259,
-      "bb_upper": 102.43006276600443,
-      "drawdown_relative": -0.0027471373824932144,
-      "zscore": 1.386266214228394,
+      "ratio": 102.16343886714733,
+      "bb_mid": 101.86356593313427,
+      "bb_lower": 101.29703450546504,
+      "bb_upper": 102.4300973608035,
+      "drawdown_relative": -0.0027471373824931034,
+      "zscore": 1.3862662142443314,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -7400,7 +7222,7 @@
         "walking_band": {
           "start": "2018-01-02",
           "end": "2026-12-28",
-          "total_return": 0.07089,
+          "total_return": 0.0709,
           "cagr": 0.00765,
           "max_drawdown": -0.08546,
           "volatility": 0.0171,
@@ -7668,136 +7490,17 @@
       }
     },
     {
-      "ticker": "EAT1.MI",
-      "name": "Invesco EUR AT1 CoCo Bond UCITS ETF Dist",
-      "category": "at1_coco",
-      "date": "2026-12-28",
-      "price": 4.999,
-      "ratio": 99.41598319961861,
-      "bb_mid": 98.82754828025753,
-      "bb_lower": 97.88901323844443,
-      "bb_upper": 99.76608332207063,
-      "drawdown_relative": -0.00883018152671633,
-      "zscore": 1.396070120043808,
-      "above_sma200": true,
-      "signals": {
-        "bb": "NEUTRAL",
-        "drawdown": "NEUTRAL",
-        "zscore": "NEUTRAL",
-        "walking_band": "WATCH"
-      },
-      "backtests": {
-        "relative_bollinger": {
-          "start": "2026-02-09",
-          "end": "2026-12-28",
-          "total_return": 0.02567,
-          "cagr": 0.02917,
-          "max_drawdown": -0.00795,
-          "volatility": 0.01394,
-          "sharpe_xeon": 0.4794,
-          "trades": 1
-        },
-        "relative_drawdown": {
-          "start": "2026-02-09",
-          "end": "2026-12-28",
-          "total_return": 0.01957,
-          "cagr": 0.02223,
-          "max_drawdown": -0.00022,
-          "volatility": 0.00171,
-          "sharpe_xeon": null,
-          "trades": 0
-        },
-        "relative_zscore": {
-          "start": "2026-02-09",
-          "end": "2026-12-28",
-          "total_return": 0.04371,
-          "cagr": 0.04972,
-          "max_drawdown": -0.00795,
-          "volatility": 0.01905,
-          "sharpe_xeon": 1.3689,
-          "trades": 2
-        },
-        "walking_band": {
-          "start": "2026-02-09",
-          "end": "2026-12-28",
-          "total_return": 0.03207,
-          "cagr": 0.03646,
-          "max_drawdown": -0.00795,
-          "volatility": 0.01895,
-          "sharpe_xeon": 0.72,
-          "trades": 3
-        }
-      },
-      "recent_trades": {
-        "relative_bollinger": [
-          {
-            "date": "2026-10-06 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-11-04 00:00:00",
-            "signal": "SELL"
-          }
-        ],
-        "relative_drawdown": [],
-        "relative_zscore": [
-          {
-            "date": "2026-09-09 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-09-10 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2026-10-06 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-11-09 00:00:00",
-            "signal": "SELL"
-          }
-        ],
-        "walking_band": [
-          {
-            "date": "2026-08-19 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-08-20 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2026-09-01 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-09-10 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2026-10-06 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-11-04 00:00:00",
-            "signal": "SELL"
-          }
-        ]
-      }
-    },
-    {
       "ticker": "IBTM.DE",
       "name": "iShares USD Treasury Bond 7-10yr UCITS ETF",
       "category": "intermediate_government",
       "date": "2026-12-28",
       "price": 154.270004,
-      "ratio": 100.57233545152758,
-      "bb_mid": 98.55949894702431,
-      "bb_lower": 95.19586015934384,
-      "bb_upper": 101.92313773470478,
-      "drawdown_relative": -0.010079827914202255,
-      "zscore": 1.4029993000384757,
+      "ratio": 100.57232401741727,
+      "bb_mid": 98.55948774175422,
+      "bb_lower": 95.19584933648653,
+      "bb_upper": 101.92312614702192,
+      "drawdown_relative": -0.010079827914202477,
+      "zscore": 1.4029993000368994,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -7809,17 +7512,17 @@
         "relative_bollinger": {
           "start": "2018-01-02",
           "end": "2026-12-28",
-          "total_return": 0.04219,
-          "cagr": 0.00461,
-          "max_drawdown": -0.14926,
-          "volatility": 0.04044,
-          "sharpe_xeon": -0.1159,
+          "total_return": 0.03794,
+          "cagr": 0.00415,
+          "max_drawdown": -0.15272,
+          "volatility": 0.04041,
+          "sharpe_xeon": -0.1271,
           "trades": 25
         },
         "relative_drawdown": {
           "start": "2018-01-02",
           "end": "2026-12-28",
-          "total_return": 0.09284,
+          "total_return": 0.09283,
           "cagr": 0.00993,
           "max_drawdown": -0.13997,
           "volatility": 0.04877,
@@ -8168,12 +7871,12 @@
       "category": "pimco_eur_listed",
       "date": "2026-12-28",
       "price": 9.083,
-      "ratio": 113.1603261979532,
-      "bb_mid": 112.57330149831287,
-      "bb_lower": 111.81709370121021,
-      "bb_upper": 113.32950929541553,
-      "drawdown_relative": -0.000431770372588014,
-      "zscore": 1.5145017555575364,
+      "ratio": 113.16029532254225,
+      "bb_mid": 112.57327078306965,
+      "bb_lower": 111.81706319232327,
+      "bb_upper": 113.32947837381602,
+      "drawdown_relative": -0.00043177037258823603,
+      "zscore": 1.514501755542522,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -8187,7 +7890,7 @@
           "end": "2026-12-28",
           "total_return": 0.03213,
           "cagr": 0.00353,
-          "max_drawdown": -0.22927,
+          "max_drawdown": -0.22926,
           "volatility": 0.05009,
           "sharpe_xeon": -0.1056,
           "trades": 23
@@ -8207,7 +7910,7 @@
           "end": "2026-12-28",
           "total_return": 0.14668,
           "cagr": 0.01535,
-          "max_drawdown": -0.12761,
+          "max_drawdown": -0.1276,
           "volatility": 0.03383,
           "sharpe_xeon": 0.1649,
           "trades": 14
@@ -8485,101 +8188,6 @@
           },
           {
             "date": "2026-12-03 00:00:00",
-            "signal": "SELL"
-          }
-        ]
-      }
-    },
-    {
-      "ticker": "EATA.MI",
-      "name": "Invesco EUR AT1 CoCo Bond UCITS ETF Acc",
-      "category": "at1_coco",
-      "date": "2026-12-28",
-      "price": 5.199,
-      "ratio": 99.11954206066356,
-      "bb_mid": 98.52225348782301,
-      "bb_lower": 97.70415967089795,
-      "bb_upper": 99.34034730474806,
-      "drawdown_relative": -5.2862969088907086e-05,
-      "zscore": 1.5371044270480907,
-      "above_sma200": true,
-      "signals": {
-        "bb": "NEUTRAL",
-        "drawdown": "SELL",
-        "zscore": "NEUTRAL",
-        "walking_band": "WATCH"
-      },
-      "backtests": {
-        "relative_bollinger": {
-          "start": "2026-02-09",
-          "end": "2026-12-28",
-          "total_return": 0.0028,
-          "cagr": 0.00318,
-          "max_drawdown": -0.03176,
-          "volatility": 0.0245,
-          "sharpe_xeon": -0.7374,
-          "trades": 1
-        },
-        "relative_drawdown": {
-          "start": "2026-02-09",
-          "end": "2026-12-28",
-          "total_return": 0.01957,
-          "cagr": 0.02223,
-          "max_drawdown": -0.00022,
-          "volatility": 0.00171,
-          "sharpe_xeon": null,
-          "trades": 0
-        },
-        "relative_zscore": {
-          "start": "2026-02-09",
-          "end": "2026-12-28",
-          "total_return": 0.01511,
-          "cagr": 0.01716,
-          "max_drawdown": -0.02443,
-          "volatility": 0.02232,
-          "sharpe_xeon": -0.2068,
-          "trades": 1
-        },
-        "walking_band": {
-          "start": "2026-02-09",
-          "end": "2026-12-28",
-          "total_return": -0.0016,
-          "cagr": -0.00181,
-          "max_drawdown": -0.03565,
-          "volatility": 0.02509,
-          "sharpe_xeon": -0.9147,
-          "trades": 1
-        }
-      },
-      "recent_trades": {
-        "relative_bollinger": [
-          {
-            "date": "2026-09-03 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-11-04 00:00:00",
-            "signal": "SELL"
-          }
-        ],
-        "relative_drawdown": [],
-        "relative_zscore": [
-          {
-            "date": "2026-09-17 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-11-05 00:00:00",
-            "signal": "SELL"
-          }
-        ],
-        "walking_band": [
-          {
-            "date": "2026-08-28 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-11-04 00:00:00",
             "signal": "SELL"
           }
         ]
@@ -8908,6 +8516,398 @@
           },
           {
             "date": "2026-11-04 00:00:00",
+            "signal": "SELL"
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "IS01.DE",
+      "name": "iShares USD Corporate Bond UCITS ETF Acc",
+      "category": "us_corporate_acc",
+      "date": "2026-12-28",
+      "price": 5.759,
+      "ratio": 112.96821189158095,
+      "bb_mid": 110.57986064604094,
+      "bb_lower": 106.934707767216,
+      "bb_upper": 114.22501352486589,
+      "drawdown_relative": -0.005661586875449154,
+      "zscore": 1.5405993068463524,
+      "above_sma200": true,
+      "signals": {
+        "bb": "NEUTRAL",
+        "drawdown": "NEUTRAL",
+        "zscore": "NEUTRAL",
+        "walking_band": "SELL"
+      },
+      "backtests": {
+        "relative_bollinger": {
+          "start": "2018-01-02",
+          "end": "2026-12-28",
+          "total_return": 0.44219,
+          "cagr": 0.04159,
+          "max_drawdown": -0.08887,
+          "volatility": 0.0643,
+          "sharpe_xeon": 0.502,
+          "trades": 25
+        },
+        "relative_drawdown": {
+          "start": "2018-01-02",
+          "end": "2026-12-28",
+          "total_return": 0.56335,
+          "cagr": 0.05098,
+          "max_drawdown": -0.10833,
+          "volatility": 0.12639,
+          "sharpe_xeon": 0.3715,
+          "trades": 14
+        },
+        "relative_zscore": {
+          "start": "2018-01-02",
+          "end": "2026-12-28",
+          "total_return": 0.89003,
+          "cagr": 0.07342,
+          "max_drawdown": -0.08887,
+          "volatility": 0.07653,
+          "sharpe_xeon": 0.8208,
+          "trades": 21
+        },
+        "walking_band": {
+          "start": "2018-01-02",
+          "end": "2026-12-28",
+          "total_return": 0.21611,
+          "cagr": 0.02201,
+          "max_drawdown": -0.08887,
+          "volatility": 0.06411,
+          "sharpe_xeon": 0.211,
+          "trades": 25
+        }
+      },
+      "recent_trades": {
+        "relative_bollinger": [
+          {
+            "date": "2024-04-18 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2024-05-07 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2024-08-27 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2024-08-28 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2024-11-06 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2024-11-07 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2025-01-02 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2025-01-16 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2025-03-17 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2025-06-04 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2025-07-02 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2025-07-28 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2025-12-11 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-01-13 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2026-02-02 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-02-16 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2026-08-04 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-09-18 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2026-10-01 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-10-05 00:00:00",
+            "signal": "SELL"
+          }
+        ],
+        "relative_drawdown": [
+          {
+            "date": "2020-04-23 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2020-12-21 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2021-01-14 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2021-06-18 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2022-02-18 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2022-03-07 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2022-03-18 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2022-07-08 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2022-09-22 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2022-12-07 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2023-01-03 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2023-04-06 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2023-05-30 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2023-09-27 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2023-11-02 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2023-12-04 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2025-03-20 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2025-09-08 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2026-09-18 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-10-23 00:00:00",
+            "signal": "SELL"
+          }
+        ],
+        "relative_zscore": [
+          {
+            "date": "2023-07-20 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2023-08-22 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2023-10-05 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2023-10-09 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2023-10-25 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2023-11-17 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2024-04-29 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2024-05-07 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2024-05-13 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2024-05-21 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2024-05-29 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2024-06-05 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2025-03-10 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2025-07-29 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2025-12-17 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-01-14 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2026-02-02 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-02-17 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2026-08-14 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-10-09 00:00:00",
+            "signal": "SELL"
+          }
+        ],
+        "walking_band": [
+          {
+            "date": "2024-02-23 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2024-03-19 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2024-04-15 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2024-05-07 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2024-05-30 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2024-06-04 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2025-03-17 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2025-06-04 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2025-06-27 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2025-07-28 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2025-12-11 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-01-13 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2026-02-02 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-02-16 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2026-04-20 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-05-22 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2026-08-04 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-09-18 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2026-10-01 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-10-05 00:00:00",
             "signal": "SELL"
           }
         ]
@@ -9599,12 +9599,12 @@
       "category": "at1_coco",
       "date": "2026-12-28",
       "price": 17.360001,
-      "ratio": 126.53510221321356,
-      "bb_mid": 123.73805323790195,
-      "bb_lower": 119.77924832685277,
-      "bb_upper": 127.69685814895114,
+      "ratio": 126.53511235469503,
+      "bb_mid": 123.73806315520676,
+      "bb_lower": 119.77925792687454,
+      "bb_upper": 127.69686838353898,
       "drawdown_relative": 0.0,
-      "zscore": 1.5959299606134374,
+      "zscore": 1.5959299606133963,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -9951,12 +9951,12 @@
       "category": "pimco_eur_listed",
       "date": "2026-12-28",
       "price": 58.549999,
-      "ratio": 124.92362048363783,
-      "bb_mid": 122.82908242804851,
-      "bb_lower": 120.00003562164852,
-      "bb_upper": 125.6581292344485,
-      "drawdown_relative": -0.0024381518014219283,
-      "zscore": 1.6060648978022218,
+      "ratio": 124.92360886302455,
+      "bb_mid": 122.82907143049786,
+      "bb_lower": 120.0000254278146,
+      "bb_upper": 125.65811743318112,
+      "drawdown_relative": -0.0024381518014220394,
+      "zscore": 1.6060652581717658,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -9990,7 +9990,7 @@
           "end": "2026-12-28",
           "total_return": 0.01021,
           "cagr": 0.00113,
-          "max_drawdown": -0.15429,
+          "max_drawdown": -0.1543,
           "volatility": 0.05225,
           "sharpe_xeon": -0.1427,
           "trades": 14
@@ -9998,7 +9998,7 @@
         "walking_band": {
           "start": "2018-01-02",
           "end": "2026-12-28",
-          "total_return": 0.30777,
+          "total_return": 0.30778,
           "cagr": 0.03031,
           "max_drawdown": -0.15291,
           "volatility": 0.04489,
@@ -10674,358 +10674,6 @@
       }
     },
     {
-      "ticker": "LDCU.MI",
-      "name": "PIMCO Advantage US Low Duration Corporate Bond UCITS ETF Dist",
-      "category": "pimco_eur_listed",
-      "date": "2026-12-28",
-      "price": 91.709999,
-      "ratio": 113.56857222048285,
-      "bb_mid": 110.96795747202005,
-      "bb_lower": 107.0696807555587,
-      "bb_upper": 114.8662341884814,
-      "drawdown_relative": -0.015045976771835279,
-      "zscore": 1.6152427129822424,
-      "above_sma200": true,
-      "signals": {
-        "bb": "NEUTRAL",
-        "drawdown": "NEUTRAL",
-        "zscore": "NEUTRAL",
-        "walking_band": "NEUTRAL"
-      },
-      "backtests": {
-        "relative_bollinger": {
-          "start": "2018-01-02",
-          "end": "2026-12-28",
-          "total_return": 0.23722,
-          "cagr": 0.02397,
-          "max_drawdown": -0.05953,
-          "volatility": 0.03306,
-          "sharpe_xeon": 0.4127,
-          "trades": 19
-        },
-        "relative_drawdown": {
-          "start": "2018-01-02",
-          "end": "2026-12-28",
-          "total_return": 0.10234,
-          "cagr": 0.0109,
-          "max_drawdown": -0.06443,
-          "volatility": 0.02925,
-          "sharpe_xeon": 0.0373,
-          "trades": 4
-        },
-        "relative_zscore": {
-          "start": "2018-01-02",
-          "end": "2026-12-28",
-          "total_return": 0.15033,
-          "cagr": 0.01571,
-          "max_drawdown": -0.06447,
-          "volatility": 0.02971,
-          "sharpe_xeon": 0.1945,
-          "trades": 11
-        },
-        "walking_band": {
-          "start": "2018-01-02",
-          "end": "2026-12-28",
-          "total_return": 0.14821,
-          "cagr": 0.0155,
-          "max_drawdown": -0.06254,
-          "volatility": 0.03608,
-          "sharpe_xeon": 0.158,
-          "trades": 27
-        }
-      },
-      "recent_trades": {
-        "relative_bollinger": [
-          {
-            "date": "2023-04-03 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2023-05-11 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2023-07-20 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2023-08-02 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2023-11-24 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2023-12-15 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2024-05-22 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2024-06-14 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2024-08-28 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2024-09-09 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2025-03-17 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2025-06-20 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2025-07-03 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2025-08-05 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2025-12-30 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-01-15 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2026-01-30 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-02-19 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2026-08-26 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-09-22 00:00:00",
-            "signal": "SELL"
-          }
-        ],
-        "relative_drawdown": [
-          {
-            "date": "2017-10-02 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2017-10-26 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2018-02-08 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2018-05-08 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2020-04-14 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2020-11-10 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2023-01-10 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2023-03-08 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2025-04-30 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2025-09-18 00:00:00",
-            "signal": "SELL"
-          }
-        ],
-        "relative_zscore": [
-          {
-            "date": "2020-04-02 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2020-04-21 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2020-09-04 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2020-10-06 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2020-12-08 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2021-01-18 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2022-02-14 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2022-02-24 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2022-10-27 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2023-02-23 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2023-04-03 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2023-05-11 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2023-07-21 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2023-08-24 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2023-11-29 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2023-12-15 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2025-03-20 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2025-08-05 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2026-02-03 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-02-19 00:00:00",
-            "signal": "SELL"
-          }
-        ],
-        "walking_band": [
-          {
-            "date": "2024-09-19 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2024-09-25 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2024-10-01 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2024-10-08 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2025-03-17 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2025-06-20 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2025-07-03 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2025-08-05 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2025-10-09 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2025-10-17 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2025-12-17 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2025-12-18 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2025-12-30 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-01-15 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2026-02-03 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-02-19 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2026-04-28 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-05-19 00:00:00",
-            "signal": "SELL"
-          },
-          {
-            "date": "2026-08-19 00:00:00",
-            "signal": "BUY"
-          },
-          {
-            "date": "2026-09-22 00:00:00",
-            "signal": "SELL"
-          }
-        ]
-      }
-    },
-    {
       "ticker": "AT1.MI",
       "name": "Invesco USD AT1 CoCo Bond UCITS ETF Acc",
       "category": "at1_coco",
@@ -11394,6 +11042,358 @@
       }
     },
     {
+      "ticker": "LDCU.MI",
+      "name": "PIMCO Advantage US Low Duration Corporate Bond UCITS ETF Dist",
+      "category": "pimco_eur_listed",
+      "date": "2026-12-28",
+      "price": 91.769997,
+      "ratio": 113.64285814236293,
+      "bb_mid": 110.97351805009598,
+      "bb_lower": 107.05979581622955,
+      "bb_upper": 114.8872402839624,
+      "drawdown_relative": -0.014401605687656582,
+      "zscore": 1.640983101137202,
+      "above_sma200": true,
+      "signals": {
+        "bb": "NEUTRAL",
+        "drawdown": "NEUTRAL",
+        "zscore": "NEUTRAL",
+        "walking_band": "NEUTRAL"
+      },
+      "backtests": {
+        "relative_bollinger": {
+          "start": "2018-01-02",
+          "end": "2026-12-28",
+          "total_return": 0.23722,
+          "cagr": 0.02397,
+          "max_drawdown": -0.05953,
+          "volatility": 0.03306,
+          "sharpe_xeon": 0.4127,
+          "trades": 19
+        },
+        "relative_drawdown": {
+          "start": "2018-01-02",
+          "end": "2026-12-28",
+          "total_return": 0.10234,
+          "cagr": 0.0109,
+          "max_drawdown": -0.06443,
+          "volatility": 0.02925,
+          "sharpe_xeon": 0.0373,
+          "trades": 4
+        },
+        "relative_zscore": {
+          "start": "2018-01-02",
+          "end": "2026-12-28",
+          "total_return": 0.15033,
+          "cagr": 0.01571,
+          "max_drawdown": -0.06447,
+          "volatility": 0.02971,
+          "sharpe_xeon": 0.1945,
+          "trades": 11
+        },
+        "walking_band": {
+          "start": "2018-01-02",
+          "end": "2026-12-28",
+          "total_return": 0.14821,
+          "cagr": 0.0155,
+          "max_drawdown": -0.06254,
+          "volatility": 0.03608,
+          "sharpe_xeon": 0.158,
+          "trades": 27
+        }
+      },
+      "recent_trades": {
+        "relative_bollinger": [
+          {
+            "date": "2023-04-03 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2023-05-11 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2023-07-20 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2023-08-02 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2023-11-24 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2023-12-15 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2024-05-22 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2024-06-14 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2024-08-28 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2024-09-09 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2025-03-17 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2025-06-20 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2025-07-03 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2025-08-05 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2025-12-30 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-01-15 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2026-01-30 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-02-19 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2026-08-26 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-09-22 00:00:00",
+            "signal": "SELL"
+          }
+        ],
+        "relative_drawdown": [
+          {
+            "date": "2017-10-02 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2017-10-26 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2018-02-08 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2018-05-08 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2020-04-14 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2020-11-10 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2023-01-10 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2023-03-08 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2025-04-30 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2025-09-18 00:00:00",
+            "signal": "SELL"
+          }
+        ],
+        "relative_zscore": [
+          {
+            "date": "2020-04-02 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2020-04-21 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2020-09-04 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2020-10-06 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2020-12-08 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2021-01-18 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2022-02-14 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2022-02-24 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2022-10-27 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2023-02-23 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2023-04-03 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2023-05-11 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2023-07-21 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2023-08-24 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2023-11-29 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2023-12-15 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2025-03-20 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2025-08-05 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2026-02-03 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-02-19 00:00:00",
+            "signal": "SELL"
+          }
+        ],
+        "walking_band": [
+          {
+            "date": "2024-09-19 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2024-09-25 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2024-10-01 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2024-10-08 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2025-03-17 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2025-06-20 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2025-07-03 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2025-08-05 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2025-10-09 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2025-10-17 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2025-12-17 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2025-12-18 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2025-12-30 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-01-15 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2026-02-03 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-02-19 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2026-04-28 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-05-19 00:00:00",
+            "signal": "SELL"
+          },
+          {
+            "date": "2026-08-19 00:00:00",
+            "signal": "BUY"
+          },
+          {
+            "date": "2026-09-22 00:00:00",
+            "signal": "SELL"
+          }
+        ]
+      }
+    },
+    {
       "ticker": "EUGO.MI",
       "name": "PIMCO Advantage Euro Government Bond UCITS ETF Acc",
       "category": "pimco_eur_listed",
@@ -11518,12 +11518,12 @@
       "category": "short_government",
       "date": "2026-12-28",
       "price": 118.510002,
-      "ratio": 107.9792974373472,
-      "bb_mid": 105.63242643683643,
-      "bb_lower": 102.31466635336847,
-      "bb_upper": 108.95018652030438,
-      "drawdown_relative": -0.0020605918044636073,
-      "zscore": 1.7018581820095728,
+      "ratio": 107.97931459480368,
+      "bb_mid": 105.63244322138499,
+      "bb_lower": 102.31468261073803,
+      "bb_upper": 108.95020383203195,
+      "drawdown_relative": -0.0020605918044634963,
+      "zscore": 1.701858182009041,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -11537,7 +11537,7 @@
           "end": "2026-12-28",
           "total_return": 0.05975,
           "cagr": 0.00648,
-          "max_drawdown": -0.11325,
+          "max_drawdown": -0.11326,
           "volatility": 0.02961,
           "sharpe_xeon": -0.1097,
           "trades": 17
@@ -11870,12 +11870,12 @@
       "category": "pimco_eur_listed",
       "date": "2026-12-28",
       "price": 93.93,
-      "ratio": 116.88803518182283,
-      "bb_mid": 114.27419895457633,
-      "bb_lower": 110.52253294402409,
-      "bb_upper": 118.02586496512858,
-      "drawdown_relative": -0.0007975044541117526,
-      "zscore": 1.706191498225897,
+      "ratio": 116.88805896303607,
+      "bb_mid": 114.27422220399694,
+      "bb_lower": 110.52255543016567,
+      "bb_upper": 118.02588897782822,
+      "drawdown_relative": -0.0007975044541118637,
+      "zscore": 1.7061914546903727,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -11917,7 +11917,7 @@
         "walking_band": {
           "start": "2018-01-02",
           "end": "2026-12-28",
-          "total_return": 0.11488,
+          "total_return": 0.11489,
           "cagr": 0.01218,
           "max_drawdown": -0.09019,
           "volatility": 0.03235,
@@ -12230,12 +12230,12 @@
       "category": "emerging_markets",
       "date": "2026-12-28",
       "price": 81.099998,
-      "ratio": 110.27504208120513,
-      "bb_mid": 108.48238847311666,
-      "bb_lower": 106.22062532402595,
-      "bb_upper": 110.74415162220737,
+      "ratio": 110.27495546163699,
+      "bb_mid": 108.48230326165393,
+      "bb_lower": 106.22054188913924,
+      "bb_upper": 110.74406463416861,
       "drawdown_relative": -0.0031258413391401785,
-      "zscore": 1.7117783756560978,
+      "zscore": 1.7117783756563958,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -12853,13 +12853,13 @@
       "name": "PIMCO Advantage Emerging Markets Local Bond UCITS ETF Acc",
       "category": "pimco_eur_listed",
       "date": "2026-12-28",
-      "price": 118.879997,
-      "ratio": 111.16728399397388,
-      "bb_mid": 109.06375664676023,
-      "bb_lower": 106.57266190491474,
-      "bb_upper": 111.55485138860571,
-      "drawdown_relative": -5.286296908901811e-05,
-      "zscore": 1.8412704473928132,
+      "price": 118.949997,
+      "ratio": 111.23274252422249,
+      "bb_mid": 109.06866620955464,
+      "bb_lower": 106.56034643440654,
+      "bb_upper": 111.57698598470273,
+      "drawdown_relative": -5.2862969088796063e-05,
+      "zscore": 1.8858992316209202,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -12996,12 +12996,12 @@
       "category": "pimco_eur_listed",
       "date": "2026-12-28",
       "price": 83.599998,
-      "ratio": 140.51580653831104,
-      "bb_mid": 137.38680956463207,
-      "bb_lower": 133.6359927326264,
-      "bb_upper": 141.13762639663776,
-      "drawdown_relative": -0.000531089725504752,
-      "zscore": 1.9655455062199048,
+      "ratio": 140.51586574611835,
+      "bb_mid": 137.38686745400372,
+      "bb_lower": 133.63604904153118,
+      "bb_upper": 141.13768586647626,
+      "drawdown_relative": -0.000531089725504863,
+      "zscore": 1.9655455062082834,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -13013,9 +13013,9 @@
         "relative_bollinger": {
           "start": "2018-01-02",
           "end": "2026-12-28",
-          "total_return": 0.19127,
+          "total_return": 0.19126,
           "cagr": 0.01967,
-          "max_drawdown": -0.18835,
+          "max_drawdown": -0.18834,
           "volatility": 0.05215,
           "sharpe_xeon": 0.2011,
           "trades": 20
@@ -13023,9 +13023,9 @@
         "relative_drawdown": {
           "start": "2018-01-02",
           "end": "2026-12-28",
-          "total_return": 0.10735,
+          "total_return": 0.10734,
           "cagr": 0.01141,
-          "max_drawdown": -0.12734,
+          "max_drawdown": -0.12735,
           "volatility": 0.04403,
           "sharpe_xeon": 0.048,
           "trades": 4
@@ -13348,12 +13348,12 @@
       "category": "high_yield",
       "date": "2026-12-28",
       "price": 84.360001,
-      "ratio": 134.4823108642722,
-      "bb_mid": 131.7174472432874,
-      "bb_lower": 128.6453952688471,
-      "bb_upper": 134.78949921772772,
+      "ratio": 134.48233656783842,
+      "bb_mid": 131.71747241840598,
+      "bb_lower": 128.64541985681262,
+      "bb_upper": 134.78952497999933,
       "drawdown_relative": 0.0,
-      "zscore": 2.0100232739914583,
+      "zscore": 2.0100232739846033,
       "above_sma200": true,
       "signals": {
         "bb": "NEUTRAL",
@@ -13396,7 +13396,7 @@
           "start": "2018-01-02",
           "end": "2026-12-28",
           "total_return": 0.51563,
-          "cagr": 0.04736,
+          "cagr": 0.04737,
           "max_drawdown": -0.07941,
           "volatility": 0.04477,
           "sharpe_xeon": 0.8143,

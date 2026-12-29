@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-28T20:27:59+00:00",
-  "prices_generated_at": "2026-12-28T20:25:33+00:00",
+  "generated_at": "2026-12-29T04:08:56+00:00",
+  "prices_generated_at": "2026-12-29T04:06:50+00:00",
   "as_of": "2026-12-28",
   "benchmark": "XEON.DE",
   "status_policy": "STABLE 0-1; WATCH 2-3; STRESS >=4. Scores are monitoring alerts, not buy/sell signals.",
@@ -176,7 +176,7 @@
       "relative_return_pct": {
         "1m": 0.8090781241139711,
         "3m": -0.0472125595723627,
-        "6m": -2.2634767302081693,
+        "6m": -2.2634705083933393,
         "12m": -2.1677572201337036
       },
       "relative_drawdown_6m_pct": -2.8612564113523087,
@@ -198,18 +198,20 @@
       "date": "2026-12-23",
       "observations": 223,
       "relative_return_pct": {
-        "1m": 0.836880717456201,
-        "3m": 1.349720719226255,
-        "6m": -1.2716221412979567,
+        "1m": 0.5847400270682757,
+        "3m": 1.096297682228764,
+        "6m": -1.5184905606407395,
         "12m": null
       },
-      "relative_drawdown_6m_pct": -1.8411225223098127,
-      "relative_volatility_63d_pct": 4.534017165948896,
+      "relative_drawdown_6m_pct": -2.0865669168491308,
+      "relative_volatility_63d_pct": 4.514082063556833,
       "below_ma50": false,
-      "below_ma200": false,
-      "score": 0,
+      "below_ma200": true,
+      "score": 1,
       "status": "SHORT_HISTORY",
-      "reasons": [],
+      "reasons": [
+        "sottoperformance relativa 6 mesi"
+      ],
       "spread_data": null,
       "method": "Prezzi rettificati ETF/XEON; proxy di mercato, non spread creditizio"
     },
@@ -220,15 +222,15 @@
       "date": "2026-12-23",
       "observations": 223,
       "relative_return_pct": {
-        "1m": 1.1921217260449923,
-        "3m": 1.3355742828351946,
-        "6m": -1.1505642877441602,
+        "1m": 0.9188483427080119,
+        "3m": 1.0619135001150193,
+        "6m": -1.4175111535403961,
         "12m": null
       },
-      "relative_drawdown_6m_pct": -1.6744429396249871,
-      "relative_volatility_63d_pct": 5.745073202614908,
+      "relative_drawdown_6m_pct": -1.9399750501100765,
+      "relative_volatility_63d_pct": 5.716304792731801,
       "below_ma50": false,
-      "below_ma200": false,
+      "below_ma200": true,
       "score": 0,
       "status": "SHORT_HISTORY",
       "reasons": [],
