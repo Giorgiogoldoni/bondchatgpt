@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T17:37:25+00:00",
+  "generated_at": "2026-12-30T02:24:04+00:00",
   "isin": "IT0005441883",
   "provider": "ConfrontoBTP.it",
   "provider_url": "https://www.confrontobtp.it/?storico=IT0005441883",
@@ -7,8 +7,8 @@
   "points": [
     {
       "date": "2026-12-29",
-      "source_timestamp": "29/12/2026 12:43",
-      "price": 53.53,
+      "source_timestamp": "29/12/2026 17:35",
+      "price": 53.56,
       "estimated_net_ytm_pct": 3.97
     },
     {
