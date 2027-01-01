@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-01T02:25:33+00:00",
-  "prices_generated_at": "2027-01-01T02:22:55+00:00",
+  "generated_at": "2027-01-01T17:51:39+00:00",
+  "prices_generated_at": "2027-01-01T17:48:23+00:00",
   "as_of": "2026-12-30",
   "benchmark": "XEON.DE",
   "status_policy": "STABLE 0-1; WATCH 2-3; STRESS >=4. Scores are monitoring alerts, not buy/sell signals.",
