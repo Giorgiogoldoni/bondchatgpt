@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-01T17:51:39+00:00",
-  "prices_generated_at": "2027-01-01T17:48:23+00:00",
+  "generated_at": "2027-01-02T02:25:57+00:00",
+  "prices_generated_at": "2027-01-02T02:23:37+00:00",
   "as_of": "2026-12-30",
   "benchmark": "XEON.DE",
   "status_policy": "STABLE 0-1; WATCH 2-3; STRESS >=4. Scores are monitoring alerts, not buy/sell signals.",
@@ -99,7 +99,7 @@
         "1m": 0.9775196855346557,
         "3m": 0.23937558568847273,
         "6m": -1.8555839442553346,
-        "12m": -1.3452375825196317
+        "12m": -1.3452466082009007
       },
       "relative_drawdown_6m_pct": -2.017927015437948,
       "relative_volatility_63d_pct": 4.802152737768489,
